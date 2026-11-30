@@ -87,3 +87,19 @@ To connect a live Firebase cloud backend so data syncs across all devices and br
    partners/js/firebase-config.js
    ```
 6. The app will automatically detect your keys and switch to live Firebase cloud sync!
+
+---
+
+## 📊 Software Details Dossier & Financial Analytics
+
+- **Software Product Dossier**:
+  - Detailed product overview, core architecture, and capability checklists with SVG indicators.
+  - Full enterprise market audience profiling and technology infrastructure stack.
+  - Complete financial commercial metrics: License fee, units sold, gross sales, R&D cost, net profit, and margin %.
+  - Live links to client case studies and portfolio presentations.
+  - In-place Admin editing capability for every software parameter.
+
+- **Financial Growth Trajectory**:
+  - Interactive Chart.js area chart with spline gradients.
+  - Dynamic timeframe filters: `1M` (weekly breakdown), `2M`, `5M`, `1Y` (full 12 months historical), and custom Date Range picker.
+  - Segmented asset allocation breakdown deck for Software licensing vs. SaaS run-rate vs. Custom Enterprise engineering.
