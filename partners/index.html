@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner & Investor Terminal — Lems Technologies</title>
+  <meta name="description" content="Lems Technologies exclusive executive partner terminal for equity tracking, software portfolio, and SaaS operations.">
+  <link rel="shortcut icon" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" type="image/x-icon">
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Terminal Styling -->
+  <link rel="stylesheet" href="css/dashboard.css">
+  
+  <!-- Chart.js for High-Precision Financial Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  <!-- Optional Live Firebase SDK (Loads seamlessly if configured) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. AUTHENTICATION SECTION (Clean Luxury Light Card)
+       ======================================================================= -->
+  <section id="auth-section" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img src="../668525e68e9b4ae1b28c228f/6685431bed5e6888ba2fb037_Logo-Black.svg" alt="Lems Technologies" class="auth-logo-img">
+        <div>
+          <span class="auth-pill">Executive Partner Portal</span>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Partner Terminal</h1>
+      <p class="auth-desc">Secure gateway for Lems Technologies partners, investors, and leadership.</p>
+
+      <div id="login-alert" class="form-alert"></div>
+
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Partner Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="e.g. investor@apexcapital.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Terminal Access Key / Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="auth-btn">
+          Authorize Terminal Access
+        </button>
+      </form>
+
+      <!-- Quick Demo Switcher -->
+      <div class="demo-credentials-box">
+        <div class="demo-title">
+          <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          Instant Verified Profiles:
+        </div>
+        <div class="demo-chips">
+          <button class="demo-chip" data-email="admin@lemstechnologies.com" data-pass="admin">
+            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            Admin (Full Control)
+          </button>
+          <button class="demo-chip" data-email="investor@apexcapital.com" data-pass="partner">
+            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            Apex Capital (12.5% Equity)
+          </button>
+          <button class="demo-chip" data-email="partner@heliosventures.com" data-pass="partner">
+            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Helios (8.0% Equity)
+          </button>
+          <button class="demo-chip" data-email="david@investorlems.com" data-pass="partner">
+            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+            David (5.0% Equity)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       2. SLICK TERMINAL LAYOUT (Sidebar + Main Workspace)
+       ======================================================================= -->
+  <div id="terminal-layout" class="terminal-layout" style="display:none;">
+    
+    <!-- Left Sleek Sidebar -->
+    <aside class="sidebar">
+      <div>
+        
+        <!-- Header / Brand -->
+        <div class="sidebar-header">
+          <a href="../index.html" class="sidebar-brand" title="Back to main website">
+            <img src="../668525e68e9b4ae1b28c228f/6685431bed5e6888ba2fb037_Logo-Black.svg" alt="Lems Technologies" class="sidebar-logo">
+            <span class="terminal-pill">Terminal</span>
+          </a>
+        </div>
+
+        <!-- Navigation Group: Core Portfolio -->
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-title">PORTFOLIO & ANALYTICS</div>
+          
+          <div class="nav-item active" data-pane="pane-overview">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            </span>
+            <span>Overview</span>
+          </div>
+
+          <div class="nav-item" data-pane="pane-software">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
+            </span>
+            <span>Software Lab</span>
+          </div>
+
+          <div class="nav-item" data-pane="pane-saas">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+            </span>
+            <span>SaaS Fleet</span>
+          </div>
+
+          <div class="nav-item" data-pane="pane-statement">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            </span>
+            <span>Dividend Ledger</span>
+          </div>
+        </div>
+
+        <!-- Navigation Group: Administration (Visible Only to Admin) -->
+        <div id="admin-nav-group" class="sidebar-nav-group" style="display:none;">
+          <div class="sidebar-nav-title">ADMIN MANAGEMENT</div>
+          
+          <div class="nav-item admin-only" data-pane="pane-admin-partners">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            </span>
+            <span>Partner Roster</span>
+          </div>
+
+          <div class="nav-item admin-only" data-pane="pane-admin-software">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.04a4.5 4.5 0 004.486-6.32l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.32 4.486c.147.58.124 1.193-.04 1.743l-4.72 4.72"/></svg>
+            </span>
+            <span>Software Inventory</span>
+          </div>
+
+          <div class="nav-item admin-only" data-pane="pane-admin-saas">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+            </span>
+            <span>SaaS Operations</span>
+          </div>
+
+          <div class="nav-item admin-only" data-pane="pane-admin-financials">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <span>Global Financials</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar Footer (Currency Switcher default NGN + User Profile) -->
+      <div class="sidebar-footer">
+        
+        <!-- Currency Bar (Default NGN) -->
+        <div class="currency-bar">
+          <label for="currency-select">
+            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+            CURRENCY
+          </label>
+          <select id="currency-select">
+            <option value="NGN" selected>NGN (₦)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+
+        <!-- Partner User Card -->
+        <div class="partner-profile-pill">
+          <div class="partner-profile-info">
+            <div id="sidebar-user-avatar" class="avatar-badge">P</div>
+            <div class="profile-texts">
+              <div id="sidebar-user-name" class="profile-name">Partner</div>
+              <div id="sidebar-user-tag" class="profile-tag">10% Equity</div>
+            </div>
+          </div>
+          <button id="logout-btn" class="logout-icon-btn" title="Sign Out">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      
+      <!-- Top Contextual Bar -->
+      <header class="workspace-topbar">
+        <div class="workspace-title-box">
+          <h1 id="page-title">Executive Growth Overview</h1>
+          <p id="page-subtitle">Real-time financial performance and portfolio indicators</p>
+        </div>
+
+        <div class="workspace-actions">
+          <div class="live-pulse-chip">
+            <span class="pulse-dot"></span>
+            <span>Live Sync Active</span>
+          </div>
+          <!-- Dynamic Primary Context Action Button -->
+          <button id="top-action-btn" class="btn-action-primary" style="display:none;"></button>
+        </div>
+      </header>
+
+      <!-- Main Body Container -->
+      <div class="workspace-body">
+
+        <!-- ===================================================================
+             PANE 1: OVERVIEW (WITH REAL-TIME CHARTS & EXECUTIVE BULLETINS)
+             =================================================================== -->
+        <div id="pane-overview" class="tab-pane active">
+          
+          <!-- 4-Column High-Signal Metric Cards (Hick's Law) -->
+          <div class="metrics-row">
+            
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-label">Company Net Profit</span>
+                <div class="metric-icon-bubble">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                </div>
+              </div>
+              <div id="ov-company-profit" class="metric-value">₦0</div>
+              <div class="metric-footnote">
+                <span class="tag-bubble emerald">Audited</span> Software & SaaS yield
+              </div>
+            </div>
+
+            <div class="metric-card hero-dividend">
+              <div class="metric-top">
+                <span id="ov-partner-label" class="metric-label">Your Accrued Return</span>
+                <div class="metric-icon-bubble">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+              </div>
+              <div id="ov-partner-earnings" class="metric-value">₦0</div>
+              <div id="ov-partner-sub" class="metric-footnote">Allocated by equity stake</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-label">Software Licenses Sold</span>
+                <div class="metric-icon-bubble">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+                </div>
+              </div>
+              <div id="ov-software-sold" class="metric-value">0 units</div>
+              <div id="ov-software-sub" class="metric-footnote">Commercial architectures</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-top">
+                <span class="metric-label">SaaS Monthly Run-Rate</span>
+                <div class="metric-icon-bubble">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                </div>
+              </div>
+              <div id="ov-saas-mrr" class="metric-value">₦0</div>
+              <div id="ov-saas-sub" class="metric-footnote">Active subscriptions</div>
+            </div>
+
+          </div>
+
+          <!-- INTERACTIVE CHARTS & ALLOCATION MATRIX -->
+          <div class="charts-grid-row">
+            
+            <!-- Chart 1: Revenue & Profit Trajectory Area Chart -->
+            <div class="chart-card-panel">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title-wrap">
+                    <h3>Financial Growth Trajectory</h3>
+                    <p>Monthly software licensing volume vs. net distributable margins</p>
+                  </div>
+                  <div class="chart-metric-callout">
+                    <span id="chart-hero-runrate" class="chart-big-num">₦0</span>
+                    <span class="tag-bubble emerald" style="font-size:11px; padding:3px 9px;">
+                      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+                      +38.4% Net Growth
+                    </span>
+                  </div>
+                </div>
+
+                <div class="timeframe-wrapper">
+                  <div class="timeframe-pill-group">
+                    <button class="timeframe-btn" data-period="1M">1M</button>
+                    <button class="timeframe-btn" data-period="2M">2M</button>
+                    <button class="timeframe-btn" data-period="5M">5M</button>
+                    <button class="timeframe-btn active" data-period="1Y">1Y</button>
+                    <button id="toggle-custom-date-btn" class="timeframe-btn" data-period="DATE" type="button" title="Custom Date Range">
+                      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-1px; margin-right:3px;"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.253 18.75m3-15h18m-18 3h18M6 7.5h12M6 10.5h12M6 13.5h12"/></svg>
+                      Date
+                    </button>
+                  </div>
+                  <div id="chart-custom-date-bar" class="custom-date-flyout" style="display:none;">
+                    <div class="date-flyout-field">
+                      <span class="flyout-lbl">From:</span>
+                      <input type="month" id="date-range-from" class="flyout-input" value="2025-12" min="2025-12" max="2026-11">
+                    </div>
+                    <div class="date-flyout-field">
+                      <span class="flyout-lbl">To:</span>
+                      <input type="month" id="date-range-to" class="flyout-input" value="2026-11" min="2025-12" max="2026-11">
+                    </div>
+                    <button id="btn-apply-custom-dates" type="button" class="btn-flyout-apply">Filter</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-canvas-container">
+                <canvas id="growthChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 2: Luxury Segmented Asset Allocation Deck -->
+            <div class="chart-card-panel">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title-wrap">
+                    <h3>Portfolio Revenue Breakdown</h3>
+                    <p>Asset mix across commercial software, recurring SaaS, & custom engines</p>
+                  </div>
+                </div>
+                <span class="tag-bubble cobalt" style="font-size:11px; font-weight:600;">Diversified</span>
+              </div>
+
+              <!-- Visual Segmented Bar -->
+              <div class="allocation-bar-track">
+                <div id="alloc-bar-sw" class="allocation-bar-segment sw" style="width: 52%;" title="Software Licenses"></div>
+                <div id="alloc-bar-saas" class="allocation-bar-segment saas" style="width: 32%;" title="SaaS ARR"></div>
+                <div id="alloc-bar-custom" class="allocation-bar-segment custom" style="width: 16%;" title="Custom Solutions"></div>
+              </div>
+
+              <!-- Detailed Asset Streams -->
+              <div class="asset-streams-list">
+                
+                <div class="asset-stream-card">
+                  <div class="stream-left">
+                    <span class="stream-indicator-dot sw"></span>
+                    <div>
+                      <div class="stream-title">Software Commercial Licenses</div>
+                      <div class="stream-sub">Direct Enterprise IP sales (Caren, PayBridge, Webify)</div>
+                    </div>
+                  </div>
+                  <div class="stream-right">
+                    <div id="alloc-val-sw" class="stream-amount">₦0</div>
+                    <span id="alloc-pct-sw" class="stream-share-pill sw">52% Share</span>
+                  </div>
+                </div>
+
+                <div class="asset-stream-card">
+                  <div class="stream-left">
+                    <span class="stream-indicator-dot saas"></span>
+                    <div>
+                      <div class="stream-title">SaaS Recurring Platform Fleet</div>
+                      <div class="stream-sub">Monthly subscription run-rate (Cloud MRR)</div>
+                    </div>
+                  </div>
+                  <div class="stream-right">
+                    <div id="alloc-val-saas" class="stream-amount">₦0</div>
+                    <span id="alloc-pct-saas" class="stream-share-pill saas">32% Share</span>
+                  </div>
+                </div>
+
+                <div class="asset-stream-card">
+                  <div class="stream-left">
+                    <span class="stream-indicator-dot custom"></span>
+                    <div>
+                      <div class="stream-title">Enterprise Custom Deployments</div>
+                      <div class="stream-sub">Bespoke SLA maintenance & integrations</div>
+                    </div>
+                  </div>
+                  <div class="stream-right">
+                    <div id="alloc-val-custom" class="stream-amount">₦0</div>
+                    <span id="alloc-pct-custom" class="stream-share-pill custom">16% Share</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Split Bottom: Top Software Performers & Bespoke Executive Bulletins Feed -->
+          <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:24px;">
+            
+            <!-- Top Software Performers Table -->
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <div>
+                  <h2 class="panel-title">Top Software Commercial Performers</h2>
+                  <div class="panel-sub">Solutions actively generating software licensing revenue</div>
+                </div>
+                <button class="btn-action-secondary" onclick="document.querySelector('[data-pane=pane-software]').click()">
+                  View Full Lab →
+                </button>
+              </div>
+
+              <div class="slick-table-wrap">
+                <table class="slick-table">
+                  <thead>
+                    <tr>
+                      <th>Software Solution</th>
+                      <th>Units Sold</th>
+                      <th>License Price</th>
+                      <th>Net Profit</th>
+                      <th>State</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ov-software-preview-tbody">
+                    <!-- Injected by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bespoke Executive Bulletins Feed (ENHANCED DESIGN) -->
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <div>
+                  <h2 class="panel-title">
+                    <svg class="icon-svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
+                    Executive Bulletins
+                  </h2>
+                  <div class="panel-sub">Official Lems Technologies leadership dispatches</div>
+                </div>
+              </div>
+              
+              <div id="ov-announcements-list" class="bulletin-feed-container">
+                <!-- Injected by JS with rich styling -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 2: SOFTWARE LAB
+             =================================================================== -->
+        <div id="pane-software" class="tab-pane">
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <div>
+                <h2 class="panel-title">Software Commercial Catalog</h2>
+                <div class="panel-sub">Full breakdown of proprietary software solutions, pricing, and volume</div>
+              </div>
+            </div>
+
+            <div class="slick-table-wrap">
+              <table class="slick-table">
+                <thead>
+                  <tr>
+                    <th>Software Solution</th>
+                    <th>Category</th>
+                    <th>Unit Price</th>
+                    <th>Sold</th>
+                    <th>Gross Sales</th>
+                    <th>Net Profit</th>
+                    <th>Status</th>
+                    <th>Product Dossier</th>
+                  </tr>
+                </thead>
+                <tbody id="software-catalog-tbody">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 3: SAAS FLEET
+             =================================================================== -->
+        <div id="pane-saas" class="tab-pane">
+          <div id="saas-fleet-container" class="saas-fleet-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 4: DIVIDEND STATEMENT (LEDGER + ACCRUAL CHART)
+             =================================================================== -->
+        <div id="pane-statement" class="tab-pane">
+          <div class="dividend-ledger-box">
+            
+            <div class="ledger-header">
+              <div>
+                <img src="../668525e68e9b4ae1b28c228f/6685431bed5e6888ba2fb037_Logo-Black.svg" alt="Lems Technologies" style="height:26px; margin-bottom:6px;">
+                <div style="font-size:12px; color:var(--text-muted);">Executive Partner Dividend Statement</div>
+                <div style="font-size:12px; color:var(--text-muted);">Fiscal Period: <strong id="ledger-fiscal-period" style="color:var(--text-secondary);">Q4 2026</strong></div>
+              </div>
+              <div style="text-align:right;">
+                <div id="ledger-partner-name" style="font-size:16px; font-weight:700;">Partner Name</div>
+                <div id="ledger-partner-email" style="font-size:12px; color:var(--text-muted);">partner@email.com</div>
+                <span id="ledger-partner-share" class="tag-bubble violet" style="margin-top:6px; font-size:11px;">10% Stake</span>
+              </div>
+            </div>
+
+            <!-- Mathematical Breakdown Steps -->
+            <div class="ledger-steps-grid">
+              
+              <div class="ledger-step-card">
+                <div class="step-title">1. Combined Net Profit</div>
+                <div id="ledger-gross-profit" class="step-amount">₦0</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Software net + SaaS ARR net</div>
+              </div>
+
+              <div class="ledger-step-card">
+                <div class="step-title">2. Operational Growth Reserve</div>
+                <div id="ledger-reserve-amount" class="step-amount" style="color:var(--text-muted);">₦0</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Reinvested for infrastructure & R&D</div>
+              </div>
+
+              <div class="ledger-step-card">
+                <div class="step-title">3. Net Disbursable Pool</div>
+                <div id="ledger-disbursable-pool" class="step-amount" style="color:var(--cobalt-dark);">₦0</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Audited pool for investor allocation</div>
+              </div>
+
+            </div>
+
+            <!-- Total Partner Dividend Banner -->
+            <div class="dividend-banner-dark">
+              <div>
+                <div class="title">YOUR ACCRUED DIVIDEND RETURN</div>
+                <div style="font-size:11px; color:rgba(255,255,255,0.7); margin-top:3px;">
+                  Calculated based on your verified equity stake percentage
+                </div>
+              </div>
+              <div id="ledger-final-total" class="sum">₦0</div>
+            </div>
+
+            <!-- Partner Accrual Chart -->
+            <div style="background:var(--bg-card-subtle); border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:24px; margin-bottom:24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <div>
+                  <h4 style="font-size:14px; font-weight:600;">Dividend Accrual Timeline</h4>
+                  <p style="font-size:11px; color:var(--text-muted);">Historical accumulation of quarterly dividends</p>
+                </div>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="partnerDividendChart" height="90"></canvas>
+              </div>
+            </div>
+
+            <!-- Interactive Growth Projector -->
+            <div style="background:var(--bg-surface-elevated); border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:24px;">
+              <h3 style="font-size:15px; font-weight:600; margin-bottom:4px;">Interactive Dividend Growth Projector</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
+                Simulate potential earnings if Lems Technologies scales license volume and SaaS ARR.
+              </p>
+
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px;">
+                <span style="color:var(--text-secondary);">Company Run-Rate Multiplier:</span>
+                <span id="projector-multiplier-lbl" style="font-weight:700; color:var(--emerald-dark);">100% run-rate</span>
+              </div>
+              <input type="range" id="projector-scale-slider" min="50" max="400" value="100" step="10" style="width:100%; accent-color:var(--text-primary); margin-bottom:16px;">
+
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:12px;">
+                <span style="font-size:13px; color:var(--text-secondary);">Projected Partner Return:</span>
+                <span id="projector-payout-result" style="font-size:22px; font-weight:700; color:var(--emerald-dark);">₦0</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 5: ADMIN - PARTNERS ROSTER (FULL EDITING DOWN TO ALL FIELDS)
+             =================================================================== -->
+        <div id="pane-admin-partners" class="tab-pane">
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <div>
+                <h2 class="panel-title">Partner & Investor Roster</h2>
+                <div class="panel-sub">Complete administrative editing of partner names, emails, passwords, shares, and status</div>
+              </div>
+              <button class="btn-action-primary" onclick="openCreatePartnerModal()">
+                <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                Onboard New Partner
+              </button>
+            </div>
+
+            <div class="slick-table-wrap">
+              <table class="slick-table">
+                <thead>
+                  <tr>
+                    <th>Partner Entity & Email</th>
+                    <th>Equity Share %</th>
+                    <th>Initial Investment</th>
+                    <th>Current Accrued Return</th>
+                    <th>Account Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-partners-table-body">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 6: ADMIN - SOFTWARE INVENTORY (FULL EDITING)
+             =================================================================== -->
+        <div id="pane-admin-software" class="tab-pane">
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <div>
+                <h2 class="panel-title">Software Commercial Inventory</h2>
+                <div class="panel-sub">Edit pricing, units sold, development cost, and commercial release state</div>
+              </div>
+              <button class="btn-action-primary" onclick="openCreateSoftwareModal()">
+                <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                New Software Product
+              </button>
+            </div>
+
+            <div class="slick-table-wrap">
+              <table class="slick-table">
+                <thead>
+                  <tr>
+                    <th>Software Product</th>
+                    <th>Units Sold</th>
+                    <th>Unit License Price</th>
+                    <th>R&D Cost</th>
+                    <th>Net Profit</th>
+                    <th>State</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-software-table-body">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 7: ADMIN - SAAS FLEET OPERATIONS (FULL EDITING)
+             =================================================================== -->
+        <div id="pane-admin-saas" class="tab-pane">
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <div>
+                <h2 class="panel-title">SaaS Fleet Operations</h2>
+                <div class="panel-sub">Edit live/beta states, subscriber metrics, monthly recurring revenue, and URLs</div>
+              </div>
+              <button class="btn-action-primary" onclick="openCreateSaasModal()">
+                <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                New SaaS Asset
+              </button>
+            </div>
+
+            <div class="slick-table-wrap">
+              <table class="slick-table">
+                <thead>
+                  <tr>
+                    <th>SaaS Asset</th>
+                    <th>State</th>
+                    <th>Monthly MRR</th>
+                    <th>Active Users</th>
+                    <th>Uptime SLA</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-saas-table-body">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 8: ADMIN - GLOBAL FINANCIALS & ANNOUNCEMENTS
+             =================================================================== -->
+        <div id="pane-admin-financials" class="tab-pane">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+            
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <div>
+                  <h2 class="panel-title">Financial Model Settings</h2>
+                  <div class="panel-sub">Set operational growth reserve percentage and fiscal period</div>
+                </div>
+              </div>
+              <button class="btn-action-primary" onclick="openFinancialsModal()">
+                <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/></svg>
+                Edit Global Parameters
+              </button>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <div>
+                  <h2 class="panel-title">Publish Executive Bulletin</h2>
+                  <div class="panel-sub">Broadcast growth updates to all partner dashboards</div>
+                </div>
+              </div>
+              <button class="btn-action-primary" onclick="openAnnouncementModal()">
+                <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                Post New Bulletin
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =======================================================================
+       3. MODAL EDIT DRAWERS (FULL EDITING FOR EVERYTHING)
+       ======================================================================= -->
+  
+  <!-- Partner Modal (Complete Edit Capabilities) -->
+  <div id="partner-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3 id="partner-modal-title">Partner Account Details</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="partner-form">
+        <div class="form-group">
+          <label class="form-label" for="partner-name">Partner / Entity Name</label>
+          <input type="text" id="partner-name" class="form-input" placeholder="e.g. Apex Strategic Fund" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="partner-email">Login Email</label>
+          <input type="email" id="partner-email" class="form-input" placeholder="investor@apexcapital.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="partner-password">Password / Access Key</label>
+          <input type="text" id="partner-password" class="form-input" value="partner123" required>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="partner-share">Equity / Share %</label>
+            <input type="number" id="partner-share" class="form-input" step="0.1" min="0.1" max="100" placeholder="12.5" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="partner-investment">Initial Investment ($ USD)</label>
+            <input type="number" id="partner-investment" class="form-input" placeholder="50000">
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="partner-contact">Contact Person</label>
+            <input type="text" id="partner-contact" class="form-input" placeholder="Marcus Vance">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="partner-status">Account Status</label>
+            <select id="partner-status" class="form-input">
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Save Partner Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Software Modal (Complete Edit Capabilities) -->
+  <div id="software-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3 id="sw-modal-title">Software Product</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="software-form">
+        <div class="form-group">
+          <label class="form-label" for="sw-name">Software Title</label>
+          <input type="text" id="sw-name" class="form-input" placeholder="e.g. Caren Auto Diagnostic Suite" required>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="sw-category">Category</label>
+            <input type="text" id="sw-category" class="form-input" placeholder="e.g. Automotive & Telematics" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sw-release">Release Period</label>
+            <input type="text" id="sw-release" class="form-input" placeholder="2025-01">
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="sw-price">Unit License Price ($ USD)</label>
+            <input type="number" id="sw-price" class="form-input" placeholder="2800" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sw-sold">Units Sold</label>
+            <input type="number" id="sw-sold" class="form-input" placeholder="64" required>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="sw-cost">R&D / Dev Cost ($ USD)</label>
+            <input type="number" id="sw-cost" class="form-input" placeholder="24000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sw-status">Commercial State</label>
+            <select id="sw-status" class="form-input">
+              <option value="Active">Active & Commercialized</option>
+              <option value="In Development">In Development</option>
+              <option value="Sunset">Sunset / Archived</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sw-desc">Product Overview & What It Does</label>
+          <textarea id="sw-desc" class="form-input" rows="3" placeholder="Explain what problem this software solves and its market utility..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sw-features-input">Core Features (One per line)</label>
+          <textarea id="sw-features-input" class="form-input" rows="3" placeholder="Real-time telemetry&#10;AI-assisted diagnostic engine&#10;Instant quotation generator"></textarea>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="sw-tech-input">Tech Stack (Comma-separated)</label>
+            <input type="text" id="sw-tech-input" class="form-input" placeholder="React, Python, PostgreSQL, Rust">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sw-target-input">Target Enterprise Market</label>
+            <input type="text" id="sw-target-input" class="form-input" placeholder="e.g. Commercial fleets, Auto repair networks">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sw-casestudy-input">Case Study / Portfolio Link</label>
+          <input type="text" id="sw-casestudy-input" class="form-input" placeholder="../portfolio/caren.html or https://...">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Save Software Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Software Details Dossier Modal (For Partners & Investors) -->
+  <div id="software-details-modal" class="modal-backdrop">
+    <div class="modal-window modal-wide">
+      <div class="modal-top">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <h3 id="det-sw-name" style="font-size:20px; font-weight:700;">Software Name</h3>
+          <span id="det-sw-status" class="status-badge live">Active</span>
+        </div>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+
+      <!-- Hero Badge & Metadata -->
+      <div class="details-hero-badge">
+        <span id="det-sw-category" class="tag-bubble cobalt" style="font-size:11px; padding:4px 10px;">Category</span>
+        <span style="font-size:12px; color:var(--text-muted);">Released: <strong id="det-sw-release" style="color:var(--text-primary);">2024</strong></span>
+        <span style="font-size:12px; color:var(--text-muted);">IP Ownership: <strong style="color:var(--text-primary);">Lems Technologies Venture Lab</strong></span>
+      </div>
+
+      <!-- What This Software Does -->
+      <div class="detail-section-title">
+        <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+        Product Overview & What It Does
+      </div>
+      <div class="details-desc-box">
+        <p id="det-sw-desc" class="details-desc-text"></p>
+      </div>
+
+      <!-- Target Enterprise Market -->
+      <div class="detail-section-title">
+        <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+        Target Enterprise Client Base
+      </div>
+      <div id="det-sw-target" class="target-audience-callout"></div>
+
+      <!-- Core Capabilities -->
+      <div class="detail-section-title">
+        <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Core Architecture & Key Capabilities
+      </div>
+      <div id="det-sw-features" class="detail-features-list"></div>
+
+      <!-- Technology Stack -->
+      <div class="detail-section-title">
+        <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+        Technology & Infrastructure Stack
+      </div>
+      <div id="det-sw-tech" class="tech-stack-wrap"></div>
+
+      <!-- Commercial Performance Matrix -->
+      <div class="detail-section-title">
+        <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Commercial Financial Performance
+      </div>
+      <div class="roi-stats-matrix">
+        <div class="roi-stat-box">
+          <div class="lbl">License Price</div>
+          <div id="det-sw-price" class="val">₦0</div>
+        </div>
+        <div class="roi-stat-box">
+          <div class="lbl">Commercial Units Sold</div>
+          <div id="det-sw-sold" class="val">0 units</div>
+        </div>
+        <div class="roi-stat-box">
+          <div class="lbl">Gross Sales Revenue</div>
+          <div id="det-sw-gross" class="val">₦0</div>
+        </div>
+        <div class="roi-stat-box">
+          <div class="lbl">R&D Dev Cost</div>
+          <div id="det-sw-cost" class="val">₦0</div>
+        </div>
+        <div class="roi-stat-box">
+          <div class="lbl">Net Profit Contribution</div>
+          <div id="det-sw-profit" class="val" style="color:var(--emerald-dark);">₦0</div>
+        </div>
+        <div class="roi-stat-box">
+          <div class="lbl">Profit Margin</div>
+          <div id="det-sw-margin" class="val" style="color:var(--cobalt-dark);">0%</div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content:space-between;">
+        <a id="det-sw-link" href="#" target="_blank" class="btn-action-secondary" style="text-decoration:none; display:none;">
+          View Live Platform / Portfolio ↗
+        </a>
+        <div style="display:flex; gap:10px;">
+          <button id="det-sw-admin-edit-btn" type="button" class="btn-action-secondary" style="display:none;">
+            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+            Edit Software Record
+          </button>
+          <button type="button" class="btn-action-primary modal-cancel-btn">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SaaS Modal (Complete Edit Capabilities) -->
+  <div id="saas-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3 id="saas-modal-title">SaaS Asset</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="saas-form">
+        <div class="form-group">
+          <label class="form-label" for="saas-name">Platform Name</label>
+          <input type="text" id="saas-name" class="form-input" placeholder="e.g. Caren Cloud" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="saas-tagline">Tagline / Mission</label>
+          <input type="text" id="saas-tagline" class="form-input" placeholder="Automotive shop management platform" required>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="saas-status">Current State</label>
+            <select id="saas-status" class="form-input">
+              <option value="live">Live & Monetized</option>
+              <option value="scaling">Scaling Rapidly</option>
+              <option value="beta">Beta Testing</option>
+              <option value="development">In Development</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="saas-url">Platform URL</label>
+            <input type="url" id="saas-url" class="form-input" placeholder="https://caren.lemstechnologies.com" required>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="saas-mrr">Monthly Recurring Revenue ($ USD)</label>
+            <input type="number" id="saas-mrr" class="form-input" placeholder="21500" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="saas-users">Active Subscribers</label>
+            <input type="number" id="saas-users" class="form-input" placeholder="1480" required>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="saas-uptime">Uptime SLA</label>
+            <input type="text" id="saas-uptime" class="form-input" value="99.98% uptime">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="saas-growth">Growth Metric</label>
+            <input type="text" id="saas-growth" class="form-input" value="+14% MoM">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Save SaaS Platform</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Financials Modal -->
+  <div id="financials-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3>Company Financial Parameters</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="financials-form">
+        <div class="form-group">
+          <label class="form-label" for="fin-reserve">Operational Reserve Reinvestment (%)</label>
+          <input type="number" id="fin-reserve" class="form-input" min="0" max="100" step="1" value="15" required>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+            Portion of company profits retained for server infrastructure, R&D, and expansion.
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fin-period">Fiscal Period Label</label>
+          <input type="text" id="fin-period" class="form-input" value="Q4 2026 / Fiscal Year" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Update Parameters</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Announcements Modal -->
+  <div id="announcement-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3>Post Executive Bulletin</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="announcement-form">
+        <div class="form-group">
+          <label class="form-label" for="ann-title">Bulletin Headline</label>
+          <input type="text" id="ann-title" class="form-input" placeholder="e.g. Commercial Expansion in Europe" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ann-category">Category</label>
+          <select id="ann-category" class="form-input">
+            <option value="FINANCIAL MILESTONE">Financial Milestone</option>
+            <option value="PLATFORM EFFICIENCY">Platform Efficiency</option>
+            <option value="VENTURE EXPANSION">Venture Expansion</option>
+            <option value="BOARD RESOLUTION">Board Resolution</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ann-body">Announcement Details</label>
+          <textarea id="ann-body" class="form-input" rows="4" placeholder="Write update for partners and investors..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Broadcast Bulletin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
