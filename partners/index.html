@@ -7,13 +7,13 @@
   <meta name="description" content="Lems Technologies exclusive executive partner terminal for equity tracking, software portfolio, and SaaS operations.">
   <link rel="shortcut icon" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" type="image/x-icon">
   
-  <!-- Typography -->
+  <!-- Typography (matched to Lems Technologies main website) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Terminal Styling -->
-  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Portal Styling -->
+  <link rel="stylesheet" href="css/dashboard.css?v=5">
   
   <!-- Chart.js for High-Precision Financial Analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -22,66 +22,71 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 </head>
 <body>
 
   <!-- =======================================================================
-       1. AUTHENTICATION SECTION (Clean Luxury Light Card)
+       1. AUTHENTICATION SECTION (Split Editorial Layout)
        ======================================================================= -->
   <section id="auth-section" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-logo-wrap">
-        <img src="../668525e68e9b4ae1b28c228f/6685431bed5e6888ba2fb037_Logo-Black.svg" alt="Lems Technologies" class="auth-logo-img">
-        <div>
-          <span class="auth-pill">Executive Partner Portal</span>
-        </div>
+    <!-- Left Brand Showcase (Deep Navy) -->
+    <div class="auth-showcase">
+      <div class="auth-showcase__top">
+        <a href="/" aria-label="Lems Technologies Home">
+          <img src="../668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" class="auth-showcase__logo">
+        </a>
+        <a href="/" class="auth-showcase__back">← Main site</a>
       </div>
 
-      <h1 class="auth-title">Partner Terminal</h1>
-      <p class="auth-desc">Secure gateway for Lems Technologies partners, investors, and leadership.</p>
+      <div class="auth-showcase__center">
+        <span class="auth-showcase__eyebrow">Partners &amp; Investors</span>
+        <h2 class="auth-showcase__headline">Capital, tracked <span>clearly.</span></h2>
+        <p class="auth-showcase__copy">
+          Monitor live software licensing performance, SaaS recurring revenue, and your exact equity dividend allocation across Lems Technologies.
+        </p>
+      </div>
 
-      <div id="login-alert" class="form-alert"></div>
-
-      <form id="login-form" class="auth-form">
-        <div class="form-group">
-          <label class="form-label" for="login-email">Partner Email Address</label>
-          <input type="email" id="login-email" class="form-input" placeholder="e.g. investor@apexcapital.com" required>
+      <div class="auth-showcase__metrics">
+        <div class="auth-showcase__metric">
+          <b>NGN / USD</b>
+          <span>Live multi-currency reporting</span>
         </div>
-
-        <div class="form-group">
-          <label class="form-label" for="login-password">Terminal Access Key / Password</label>
-          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        <div class="auth-showcase__metric">
+          <b>Real-time</b>
+          <span>Software &amp; SaaS ledger</span>
         </div>
-
-        <button type="submit" class="auth-btn">
-          Authorize Terminal Access
-        </button>
-      </form>
-
-      <!-- Quick Demo Switcher -->
-      <div class="demo-credentials-box">
-        <div class="demo-title">
-          <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-          Instant Verified Profiles:
+        <div class="auth-showcase__metric">
+          <b>Audited</b>
+          <span>Equity dividend breakdown</span>
         </div>
-        <div class="demo-chips">
-          <button class="demo-chip" data-email="admin@lemstechnologies.com" data-pass="admin">
-            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-            Admin (Full Control)
+      </div>
+    </div>
+
+    <!-- Right Clean Login Panel -->
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-eyebrow">Executive Portal</div>
+        <h1 class="auth-title">Sign in to continue.</h1>
+        <p class="auth-desc">Use the partner email and access password issued by Lems Technologies.</p>
+
+        <div id="login-alert" class="form-alert"></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Partner Email Address</label>
+            <input type="email" id="login-email" class="form-input" placeholder="investor@apexcapital.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="auth-btn">
+            Sign in to Terminal →
           </button>
-          <button class="demo-chip" data-email="investor@apexcapital.com" data-pass="partner">
-            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
-            Apex Capital (12.5% Equity)
-          </button>
-          <button class="demo-chip" data-email="partner@heliosventures.com" data-pass="partner">
-            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Helios (8.0% Equity)
-          </button>
-          <button class="demo-chip" data-email="david@investorlems.com" data-pass="partner">
-            <svg class="icon-svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-            David (5.0% Equity)
-          </button>
-        </div>
+        </form>
       </div>
     </div>
   </section>
@@ -90,17 +95,18 @@
   <!-- =======================================================================
        2. SLICK TERMINAL LAYOUT (Sidebar + Main Workspace)
        ======================================================================= -->
+  <div id="portal-backdrop" class="portal-backdrop" aria-hidden="true"></div>
   <div id="terminal-layout" class="terminal-layout" style="display:none;">
     
-    <!-- Left Sleek Sidebar -->
-    <aside class="sidebar">
+    <!-- Deep-Navy Architectural Sidebar -->
+    <aside class="sidebar" id="portal-sidebar">
       <div>
         
         <!-- Header / Brand -->
         <div class="sidebar-header">
-          <a href="../index.html" class="sidebar-brand" title="Back to main website">
-            <img src="../668525e68e9b4ae1b28c228f/6685431bed5e6888ba2fb037_Logo-Black.svg" alt="Lems Technologies" class="sidebar-logo">
-            <span class="terminal-pill">Terminal</span>
+          <a href="/" class="sidebar-brand" title="Back to main website">
+            <img src="../668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" class="sidebar-logo">
+            <span class="terminal-pill">Portal</span>
           </a>
         </div>
 
@@ -134,6 +140,20 @@
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
             </span>
             <span>Dividend Ledger</span>
+          </div>
+
+          <div class="nav-item" data-pane="pane-pipeline">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+            </span>
+            <span>Product Roadmap</span>
+          </div>
+
+          <div class="nav-item" data-pane="pane-documents">
+            <span class="nav-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+            </span>
+            <span>Document Vault</span>
           </div>
         </div>
 
@@ -211,12 +231,18 @@
       
       <!-- Top Contextual Bar -->
       <header class="workspace-topbar">
-        <div class="workspace-title-box">
-          <h1 id="page-title">Executive Growth Overview</h1>
-          <p id="page-subtitle">Real-time financial performance and portfolio indicators</p>
+        <div class="workspace-topbar-left">
+          <button type="button" id="portal-menu-btn" class="portal-menu-btn" aria-label="Open menu">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="workspace-title-box">
+            <h1 id="page-title">Executive Growth Overview</h1>
+            <p id="page-subtitle">Real-time financial performance and portfolio indicators</p>
+          </div>
         </div>
 
         <div class="workspace-actions">
+          <span id="last-updated-tag" class="last-updated-tag"></span>
           <div class="live-pulse-chip">
             <span class="pulse-dot"></span>
             <span>Live Sync Active</span>
@@ -405,7 +431,7 @@
           </div>
 
           <!-- Split Bottom: Top Software Performers & Bespoke Executive Bulletins Feed -->
-          <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:24px;">
+          <div class="overview-bottom-grid">
             
             <!-- Top Software Performers Table -->
             <div class="card-panel">
@@ -517,10 +543,15 @@
                 <div style="font-size:12px; color:var(--text-muted);">Executive Partner Dividend Statement</div>
                 <div style="font-size:12px; color:var(--text-muted);">Fiscal Period: <strong id="ledger-fiscal-period" style="color:var(--text-secondary);">Q4 2026</strong></div>
               </div>
-              <div style="text-align:right;">
+              <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
                 <div id="ledger-partner-name" style="font-size:16px; font-weight:700;">Partner Name</div>
                 <div id="ledger-partner-email" style="font-size:12px; color:var(--text-muted);">partner@email.com</div>
-                <span id="ledger-partner-share" class="tag-bubble violet" style="margin-top:6px; font-size:11px;">10% Stake</span>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                  <span id="ledger-partner-share" class="tag-bubble violet" style="font-size:11px;">10% Stake</span>
+                  <button type="button" class="btn-action-secondary no-print" onclick="window.print()" style="padding:0.35rem 0.8rem; font-size:0.75rem;">
+                    Print / Save PDF
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -572,7 +603,7 @@
             </div>
 
             <!-- Interactive Growth Projector -->
-            <div style="background:var(--bg-surface-elevated); border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:24px;">
+            <div class="no-print" style="background:var(--bg-surface-elevated); border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:24px; margin-bottom:24px;">
               <h3 style="font-size:15px; font-weight:600; margin-bottom:4px;">Interactive Dividend Growth Projector</h3>
               <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
                 Simulate potential earnings if Lems Technologies scales license volume and SaaS ARR.
@@ -590,6 +621,87 @@
               </div>
             </div>
 
+            <!-- Payout History & Receipts -->
+            <div style="border-top:1px solid var(--line); padding-top:24px;">
+              <div class="card-panel-header" style="margin-bottom:1rem;">
+                <div>
+                  <h3 class="panel-title">Payout History &amp; Receipts</h3>
+                  <div class="panel-sub">Disbursements paid out vs. remaining accrued balance</div>
+                </div>
+                <button type="button" id="ledger-log-payout-btn" class="btn-action-primary no-print admin-only-inline" style="display:none;" onclick="openPayoutModal()">
+                  + Log Payout
+                </button>
+              </div>
+              <div class="payout-summary-strip">
+                <div class="payout-mini-card">
+                  <span>Total Accrued</span>
+                  <strong id="payout-sum-accrued">₦0</strong>
+                </div>
+                <div class="payout-mini-card">
+                  <span>Paid Out</span>
+                  <strong id="payout-sum-paid" style="color:var(--mint-dark);">₦0</strong>
+                </div>
+                <div class="payout-mini-card">
+                  <span>Pending Balance</span>
+                  <strong id="payout-sum-pending" style="color:var(--blue);">₦0</strong>
+                </div>
+              </div>
+              <div class="slick-table-wrap">
+                <table class="slick-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Partner</th>
+                      <th>Reference</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th>Note</th>
+                      <th class="no-print">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payout-history-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 4B: PRODUCT ROADMAP / PIPELINE
+             =================================================================== -->
+        <div id="pane-pipeline" class="tab-pane">
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <div>
+                <h2 class="panel-title">Product Roadmap &amp; Pipeline</h2>
+                <div class="panel-sub">Upcoming software and SaaS builds from discovery to commercial launch</div>
+              </div>
+              <button type="button" id="pipeline-add-btn" class="btn-action-primary" style="display:none;" onclick="openPipelineModal()">
+                + Add Initiative
+              </button>
+            </div>
+            <div id="pipeline-board-container" class="pipeline-board"></div>
+          </div>
+        </div>
+
+
+        <!-- ===================================================================
+             PANE 4C: DOCUMENT VAULT
+             =================================================================== -->
+        <div id="pane-documents" class="tab-pane">
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <div>
+                <h2 class="panel-title">Investor Document Vault</h2>
+                <div class="panel-sub">MOUs, quarterly reports, pitch decks, and partner filings</div>
+              </div>
+              <button type="button" id="document-add-btn" class="btn-action-primary" style="display:none;" onclick="openDocumentModal()">
+                + Add Document
+              </button>
+            </div>
+            <div id="documents-grid-container" class="docs-grid"></div>
           </div>
         </div>
 
@@ -609,6 +721,9 @@
                 Onboard New Partner
               </button>
             </div>
+
+            <!-- Admin Cap Table Ownership Summary -->
+            <div id="cap-table-container" class="cap-table-box"></div>
 
             <div class="slick-table-wrap">
               <table class="slick-table">
@@ -710,7 +825,7 @@
              PANE 8: ADMIN - GLOBAL FINANCIALS & ANNOUNCEMENTS
              =================================================================== -->
         <div id="pane-admin-financials" class="tab-pane">
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+          <div class="admin-grid-2">
             
             <div class="card-panel">
               <div class="card-panel-header">
@@ -732,10 +847,51 @@
                   <div class="panel-sub">Broadcast growth updates to all partner dashboards</div>
                 </div>
               </div>
-              <button class="btn-action-primary" onclick="openAnnouncementModal()">
-                <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                Post New Bulletin
-              </button>
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                <button class="btn-action-primary" onclick="openAnnouncementModal()">
+                  <svg class="icon-svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                  Post New Bulletin
+                </button>
+                <button class="btn-action-secondary" onclick="openPayoutModal()">+ Log Payout</button>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <div>
+                  <h2 class="panel-title">Custom Exchange Rates</h2>
+                  <div class="panel-sub">Conversion rates applied per 1 USD across all views</div>
+                </div>
+              </div>
+              <form id="fx-rates-form" style="display:grid; gap:0.85rem;">
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label" for="fx-ngn">NGN (₦)</label>
+                    <input type="number" step="0.01" id="fx-ngn" class="form-input" required>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label" for="fx-eur">EUR (€)</label>
+                    <input type="number" step="0.01" id="fx-eur" class="form-input" required>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label" for="fx-gbp">GBP (£)</label>
+                    <input type="number" step="0.01" id="fx-gbp" class="form-input" required>
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="btn-action-primary">Save Exchange Rates</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Audit Log</h2>
+                  <div class="panel-sub">Latest admin updates across financials &amp; records</div>
+                </div>
+              </div>
+              <div id="audit-log-container" class="audit-list"></div>
             </div>
 
           </div>
@@ -989,6 +1145,23 @@
       </div>
       <form id="saas-form">
         <div class="form-group">
+          <label class="form-label" for="saas-logo-file">Platform Logo</label>
+          <div class="logo-upload-row">
+            <div id="saas-logo-preview" class="logo-preview-box">
+              <span>Logo</span>
+            </div>
+            <div class="logo-upload-controls">
+              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <label for="saas-logo-file" class="btn-action-secondary" style="padding:0.42rem 0.85rem; font-size:0.78rem;">Upload Image</label>
+                <button type="button" id="saas-logo-clear" class="btn-icon-action danger" style="display:none;">Remove</button>
+              </div>
+              <input type="file" id="saas-logo-file" accept="image/*" style="display:none;">
+              <input type="url" id="saas-logo-url" class="form-input" placeholder="Or paste logo image URL (https://...)" style="margin-top:0.5rem; padding:0.48rem 0.7rem; font-size:0.82rem;">
+              <input type="hidden" id="saas-logo-data" value="">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
           <label class="form-label" for="saas-name">Platform Name</label>
           <input type="text" id="saas-name" class="form-input" placeholder="e.g. Caren Cloud" required>
         </div>
@@ -1067,11 +1240,11 @@
     </div>
   </div>
 
-  <!-- Announcements Modal -->
+  <!-- Announcements Modal (Create / Edit / Pin) -->
   <div id="announcement-modal" class="modal-backdrop">
     <div class="modal-window">
       <div class="modal-top">
-        <h3>Post Executive Bulletin</h3>
+        <h3 id="ann-modal-title">Post Executive Bulletin</h3>
         <button class="btn-close-modal">&times;</button>
       </div>
       <form id="announcement-form">
@@ -1092,19 +1265,177 @@
           <label class="form-label" for="ann-body">Announcement Details</label>
           <textarea id="ann-body" class="form-input" rows="4" placeholder="Write update for partners and investors..." required></textarea>
         </div>
+        <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; color:var(--ink-2); cursor:pointer;">
+          <input type="checkbox" id="ann-pinned" style="accent-color:var(--blue);"> Pin this bulletin to the top
+        </label>
         <div class="modal-footer">
           <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
-          <button type="submit" class="btn-action-primary">Broadcast Bulletin</button>
+          <button type="submit" class="btn-action-primary">Save Bulletin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payout Modal (Admin) -->
+  <div id="payout-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3>Log Partner Payout</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="payout-form">
+        <div class="form-group">
+          <label class="form-label" for="pay-partner">Partner</label>
+          <select id="pay-partner" class="form-input" required></select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="pay-amount">Amount ($ USD)</label>
+            <input type="number" step="0.01" id="pay-amount" class="form-input" placeholder="10000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pay-date">Date</label>
+            <input type="date" id="pay-date" class="form-input" required>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="pay-ref">Reference / Receipt ID</label>
+            <input type="text" id="pay-ref" class="form-input" placeholder="LT-DIV-2026-Q4-01">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pay-status">Status</label>
+            <select id="pay-status" class="form-input">
+              <option value="Paid">Paid</option>
+              <option value="Processing">Processing</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pay-note">Note</label>
+          <input type="text" id="pay-note" class="form-input" placeholder="e.g. Q4 2026 wire settlement">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Save Payout Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Document Vault Modal (Admin) -->
+  <div id="document-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3 id="doc-modal-title">Add Investor Document</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="document-form">
+        <div class="form-group">
+          <label class="form-label" for="doc-title">Document Title</label>
+          <input type="text" id="doc-title" class="form-input" placeholder="e.g. Q4 2026 Shareholder Report" required>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="doc-category">Category</label>
+            <select id="doc-category" class="form-input">
+              <option>Quarterly Report</option>
+              <option>MOU</option>
+              <option>Share Certificate</option>
+              <option>Pitch Deck</option>
+              <option>Filing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-date">Date</label>
+            <input type="date" id="doc-date" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doc-file">Upload File (PDF, DOCX, XLSX, Image)</label>
+          <div class="logo-upload-row" style="align-items:center;">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <label for="doc-file" class="btn-action-secondary" style="padding:0.42rem 0.85rem; font-size:0.78rem;">Choose File</label>
+                <span id="doc-file-name" style="font-size:0.78rem; color:var(--ink-2);">No file selected</span>
+                <button type="button" id="doc-file-clear" class="btn-icon-action danger" style="display:none;">Remove</button>
+              </div>
+              <input type="file" id="doc-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp" style="display:none;">
+              <div style="font-size:0.72rem; color:var(--ink-3); margin-top:4px;">Uploads to Firebase Storage when live, or stores locally (max 2 MB) in demo mode.</div>
+            </div>
+          </div>
+          <input type="hidden" id="doc-file-data" value="">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doc-url">Or External Link URL (Optional if file uploaded)</label>
+          <input type="url" id="doc-url" class="form-input" placeholder="https://drive.google.com/...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doc-summary">Short Summary</label>
+          <textarea id="doc-summary" class="form-input" rows="3" placeholder="Brief description of what this document covers..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Save Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pipeline / Roadmap Modal (Admin) -->
+  <div id="pipeline-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3 id="pipe-modal-title">Add Pipeline Initiative</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <form id="pipeline-form">
+        <div class="form-group">
+          <label class="form-label" for="pipe-name">Product / Initiative Name</label>
+          <input type="text" id="pipe-name" class="form-input" placeholder="e.g. AgroLedger OS" required>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="pipe-category">Sector / Category</label>
+            <input type="text" id="pipe-category" class="form-input" placeholder="e.g. Agriculture" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pipe-stage">Stage</label>
+            <select id="pipe-stage" class="form-input">
+              <option>Discovery</option>
+              <option>In Build</option>
+              <option>Beta</option>
+              <option>Launching</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="pipe-launch">Target Launch</label>
+            <input type="text" id="pipe-launch" class="form-input" placeholder="e.g. Q1 2027">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pipe-rev">Est. Monthly Revenue ($ USD)</label>
+            <input type="number" id="pipe-rev" class="form-input" placeholder="12000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pipe-summary">Summary</label>
+          <textarea id="pipe-summary" class="form-input" rows="3" placeholder="What problem does it solve?"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-action-primary">Save Initiative</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Core Scripts -->
-  <script src="js/firebase-config.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/firebase-config.js?v=3"></script>
+  <script src="js/store.js?v=4"></script>
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/app.js?v=5"></script>
 
 </body>
 </html>

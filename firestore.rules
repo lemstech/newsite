@@ -1,0 +1,559 @@
+rules_version = '2';
+
+// ===============================================================
+// Lems Technologies — Cloud Firestore Security Rules
+// Firebase Project: lems-technologies
+// ===============================================================
+//
+// IMPORTANT — Admin & Blog Editor Email Verification:
+//   isAdmin() and isBlogEditor() intentionally omit the `email_verified` check
+//   because all user accounts are manually provisioned by the admin in Firebase
+//   Console (self-signup is disabled). This prevents blocking manually created
+//   Console users whose `email_verified` flag is `false`.
+//   For further hardening, consider enabling email verification or assigning
+//   Firebase Auth custom claims (e.g., admin: true) via the Firebase Admin SDK.
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: blogEditors
+// Document ID: editorEmail (lowercase email address)
+// Fields:
+//   - email: string (required, valid email, <= 254 chars, must match editorEmail)
+//   - name: string (optional, <= 120 chars)
+//   - addedAt: string | timestamp (optional, <= 64 chars if string)
+//
+// Collection: publicContent
+// Document ID: docId (specifically 'blogPosts')
+// Fields (for 'blogPosts'):
+//   - posts: list (required, max 100 items) - Published/draft blog posts for / and /insights
+//   - updatedAt: string | timestamp (required, <= 64 chars if string) - Last sync time
+//
+// Collection: users
+// Document ID: userId (matches Firebase Auth UID for partners/admin)
+// Fields:
+//   - id: string (optional, <= 128 chars)
+//   - name: string (required, 1..120 chars)
+//   - email: string (required, valid email, <= 254 chars)
+//   - role: string (required, 'admin' | 'partner')
+//   - equityShare: number (required, 0..100)
+//   - initialInvestment: number (optional, >= 0)
+//   - contactPerson: string (optional, <= 120 chars)
+//   - status: string (optional, 'Active' | 'Suspended' | 'Archived')
+//   - joinedDate: string | timestamp (optional, <= 40 chars if string)
+//   - createdAt: string | timestamp (optional, immutable on update if set)
+//   - updatedAt: string | timestamp (optional)
+//   NOTE: Plaintext passwords must NEVER be stored in Firestore.
+//
+// Collection: payouts
+// Document ID: payoutId
+// Fields:
+//   - id: string (optional, <= 128 chars)
+//   - partnerId: string (optional, <= 128 chars)
+//   - partnerUid: string (optional, <= 128 chars) - Firebase Auth UID of partner
+//   - partnerEmail: string (optional, valid email, <= 254 chars)
+//   - partnerName: string (required, 1..120 chars)
+//   - amount: number (required, >= 0)
+//   - date: string | timestamp (required, <= 40 chars if string)
+//   - reference: string (required, 1..100 chars)
+//   - status: string (required, 'Paid' | 'Processing' | 'Pending' | 'Cancelled')
+//   - note: string (optional, <= 1000 chars)
+//   - createdAt: string | timestamp (optional)
+//   - updatedAt: string | timestamp (optional)
+//
+// Collection: softwareProducts
+// Document ID: id
+// Fields:
+//   - id, name (required, 1..150), category (required, 1..100),
+//     devCost (>= 0), unitPrice (>= 0), unitsSold (>= 0),
+//     totalRevenue (>= 0), netProfit (>= 0), status, releaseDate,
+//     caseStudyUrl, description (<= 5000), features (list <= 50),
+//     techStack (list <= 50), targetAudience (<= 500), createdAt, updatedAt
+//
+// Collection: saasProducts
+// Document ID: id
+// Fields:
+//   - id, name (required, 1..150), tagline (<= 300),
+//     status ('live' | 'scaling' | 'beta' | 'development' | 'maintenance'),
+//     url, logo, mrr (>= 0), arr (>= 0), activeUsers (>= 0),
+//     uptime (<= 60), growthRate (<= 60), createdAt, updatedAt
+//
+// Collection: pipeline
+// Document ID: id
+// Fields:
+//   - id, name (required, 1..150), category (<= 100),
+//     stage ('Discovery' | 'In Build' | 'Beta' | 'Launching' | 'Launched' | 'On Hold'),
+//     targetLaunch (<= 40), estMonthlyRevenue (>= 0), summary (<= 2000),
+//     createdAt, updatedAt
+//
+// Collection: documents
+// Document ID: id
+// Fields:
+//   - id, title (required, 1..200), category (<= 100), date,
+//     url, fileName (<= 255), summary (<= 2000), createdAt, updatedAt
+//
+// Collection: announcements
+// Document ID: id
+// Fields:
+//   - id, date, title (required, 1..200), category (<= 80),
+//     badgeColor (<= 40), author (<= 120), authorRole (<= 120),
+//     readTime (<= 40), isPinned (bool), body (required, 1..10000),
+//     createdAt, updatedAt
+//
+// Collection: financials
+// Document ID: id
+// Fields:
+//   - retainedEarningsPercentage (0..100), fiscalPeriod (<= 100),
+//     lastAuditedDate (<= 60), currency (<= 10), currencies (map),
+//     monthlyGrowth (list <= 60), weeklyBreakdownNov (list <= 16),
+//     createdAt, updatedAt
+//
+// Collection: auditLog
+// Document ID: id
+// Fields:
+//   - id, action (required, 1..500), actor (required, 1..120),
+//     timestamp (required, string | timestamp), details (<= 2000), createdAt
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
+    // Admin check — email verification intentionally omitted because accounts are
+    // manually provisioned by the admin in Firebase Console (self-signup is disabled).
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'ile.achimugu@gmail.com';
+    }
+
+    // Blog Editor check — admin or email listed in blogEditors/{email}.
+    // Email verification intentionally omitted because accounts are manually
+    // provisioned by the admin in Firebase Console (self-signup is disabled).
+    function isBlogEditor() {
+      return isAdmin() || (
+        isAuthenticated()
+        && request.auth.token.email is string
+        && exists(/databases/$(database)/documents/blogEditors/$(request.auth.token.email))
+      );
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data)
+        || request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data)
+        || request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data)
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 254
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) || isValidEmail(data[field]);
+    }
+
+    // Allows empty string, '#', relative paths, or http(s) URLs (blocks javascript:/data:)
+    function isValidOptionalUrl(data, field) {
+      return !(field in data)
+        || (data[field] is string
+            && data[field].size() <= 2048
+            && (data[field] == ''
+                || data[field] == '#'
+                || data[field].matches("^https://.*")
+                || data[field].matches("^http://.*")
+                || data[field].matches("^/.*")));
+    }
+
+    function isValidDateOrTimestamp(val) {
+      return val is timestamp || (val is string && val.size() <= 64);
+    }
+
+    function isValidOptionalDateOrTimestamp(data, field) {
+      return !(field in data) || isValidDateOrTimestamp(data[field]);
+    }
+
+    function isNonNegativeNumber(val) {
+      return val is number && val >= 0;
+    }
+
+    function isValidOptionalNonNegativeNumber(data, field) {
+      return !(field in data) || isNonNegativeNumber(data[field]);
+    }
+
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidBlogEditor(editorEmail, data) {
+      return hasOnlyAllowedFields(['email', 'name', 'addedAt'])
+        && hasRequiredFields(['email'])
+        && isValidEmail(data.email)
+        && data.email == editorEmail
+        && isValidOptionalString(data, 'name', 120)
+        && isValidOptionalDateOrTimestamp(data, 'addedAt');
+    }
+
+    function isValidBlogPostsDoc(data) {
+      return hasOnlyAllowedFields(['posts', 'updatedAt'])
+        && hasRequiredFields(['posts', 'updatedAt'])
+        && isValidList(data.posts, 100)
+        && isValidDateOrTimestamp(data.updatedAt);
+    }
+
+    function isValidPublicContent(docId, data) {
+      return (docId == 'blogPosts' && isValidBlogPostsDoc(data))
+        || (docId != 'blogPosts'
+            && data.keys().size() <= 20
+            && isValidOptionalDateOrTimestamp(data, 'updatedAt'));
+    }
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields([
+          'id', 'name', 'email', 'role', 'equityShare',
+          'initialInvestment', 'contactPerson', 'status',
+          'joinedDate', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['name', 'email', 'role', 'equityShare'])
+        && isValidOptionalString(data, 'id', 128)
+        && isNonEmptyString(data.name, 120)
+        && isValidEmail(data.email)
+        && data.role in ['admin', 'partner']
+        && data.equityShare is number
+        && data.equityShare >= 0
+        && data.equityShare <= 100
+        && isValidOptionalNonNegativeNumber(data, 'initialInvestment')
+        && isValidOptionalString(data, 'contactPerson', 120)
+        && (!( 'status' in data ) || data.status in ['Active', 'Suspended', 'Archived'])
+        && isValidOptionalDateOrTimestamp(data, 'joinedDate')
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidPayout(data) {
+      return hasOnlyAllowedFields([
+          'id', 'partnerId', 'partnerUid', 'partnerEmail', 'partnerName',
+          'amount', 'date', 'reference', 'status', 'note',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['partnerName', 'amount', 'date', 'reference', 'status'])
+        && isValidOptionalString(data, 'id', 128)
+        && isValidOptionalString(data, 'partnerId', 128)
+        && isValidOptionalString(data, 'partnerUid', 128)
+        && isValidOptionalEmail(data, 'partnerEmail')
+        && isNonEmptyString(data.partnerName, 120)
+        && isNonNegativeNumber(data.amount)
+        && isValidDateOrTimestamp(data.date)
+        && isNonEmptyString(data.reference, 100)
+        && data.status in ['Paid', 'Processing', 'Pending', 'Cancelled']
+        && isValidOptionalString(data, 'note', 1000)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidSoftwareProduct(data) {
+      return hasOnlyAllowedFields([
+          'id', 'name', 'category', 'devCost', 'unitPrice', 'unitsSold',
+          'totalRevenue', 'netProfit', 'status', 'releaseDate', 'caseStudyUrl',
+          'description', 'features', 'techStack', 'targetAudience',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['name', 'category'])
+        && isValidOptionalString(data, 'id', 128)
+        && isNonEmptyString(data.name, 150)
+        && isNonEmptyString(data.category, 100)
+        && isValidOptionalNonNegativeNumber(data, 'devCost')
+        && isValidOptionalNonNegativeNumber(data, 'unitPrice')
+        && isValidOptionalNonNegativeNumber(data, 'unitsSold')
+        && isValidOptionalNonNegativeNumber(data, 'totalRevenue')
+        && isValidOptionalNonNegativeNumber(data, 'netProfit')
+        && isValidOptionalString(data, 'status', 60)
+        && isValidOptionalDateOrTimestamp(data, 'releaseDate')
+        && isValidOptionalUrl(data, 'caseStudyUrl')
+        && isValidOptionalString(data, 'description', 5000)
+        && (!( 'features' in data ) || isValidList(data.features, 50))
+        && (!( 'techStack' in data ) || isValidList(data.techStack, 50))
+        && isValidOptionalString(data, 'targetAudience', 500)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidSaasProduct(data) {
+      return hasOnlyAllowedFields([
+          'id', 'name', 'tagline', 'status', 'url', 'logo',
+          'mrr', 'arr', 'activeUsers', 'uptime', 'growthRate',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['name', 'status'])
+        && isValidOptionalString(data, 'id', 128)
+        && isNonEmptyString(data.name, 150)
+        && isValidOptionalString(data, 'tagline', 300)
+        && data.status in ['live', 'scaling', 'beta', 'development', 'maintenance']
+        && isValidOptionalUrl(data, 'url')
+        && isValidOptionalUrl(data, 'logo')
+        && isValidOptionalNonNegativeNumber(data, 'mrr')
+        && isValidOptionalNonNegativeNumber(data, 'arr')
+        && isValidOptionalNonNegativeNumber(data, 'activeUsers')
+        && isValidOptionalString(data, 'uptime', 60)
+        && isValidOptionalString(data, 'growthRate', 60)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidPipelineItem(data) {
+      return hasOnlyAllowedFields([
+          'id', 'name', 'category', 'stage', 'targetLaunch',
+          'estMonthlyRevenue', 'summary', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['name', 'stage'])
+        && isValidOptionalString(data, 'id', 128)
+        && isNonEmptyString(data.name, 150)
+        && isValidOptionalString(data, 'category', 100)
+        && data.stage in ['Discovery', 'In Build', 'Beta', 'Launching', 'Launched', 'On Hold']
+        && isValidOptionalString(data, 'targetLaunch', 40)
+        && isValidOptionalNonNegativeNumber(data, 'estMonthlyRevenue')
+        && isValidOptionalString(data, 'summary', 2000)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidDocumentItem(data) {
+      return hasOnlyAllowedFields([
+          'id', 'title', 'category', 'date', 'url', 'fileName',
+          'summary', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['title'])
+        && isValidOptionalString(data, 'id', 128)
+        && isNonEmptyString(data.title, 200)
+        && isValidOptionalString(data, 'category', 100)
+        && isValidOptionalDateOrTimestamp(data, 'date')
+        && isValidOptionalUrl(data, 'url')
+        && isValidOptionalString(data, 'fileName', 255)
+        && isValidOptionalString(data, 'summary', 2000)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidAnnouncement(data) {
+      return hasOnlyAllowedFields([
+          'id', 'date', 'title', 'category', 'badgeColor',
+          'author', 'authorRole', 'readTime', 'isPinned', 'body',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(['title', 'body'])
+        && isValidOptionalString(data, 'id', 128)
+        && isValidOptionalDateOrTimestamp(data, 'date')
+        && isNonEmptyString(data.title, 200)
+        && isValidOptionalString(data, 'category', 80)
+        && isValidOptionalString(data, 'badgeColor', 40)
+        && isValidOptionalString(data, 'author', 120)
+        && isValidOptionalString(data, 'authorRole', 120)
+        && isValidOptionalString(data, 'readTime', 40)
+        && (!( 'isPinned' in data ) || data.isPinned is bool)
+        && isNonEmptyString(data.body, 10000)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidFinancials(data) {
+      return hasOnlyAllowedFields([
+          'retainedEarningsPercentage', 'fiscalPeriod', 'lastAuditedDate',
+          'currency', 'currencies', 'monthlyGrowth', 'weeklyBreakdownNov',
+          'createdAt', 'updatedAt'
+        ])
+        && (!( 'retainedEarningsPercentage' in data )
+            || (data.retainedEarningsPercentage is number
+                && data.retainedEarningsPercentage >= 0
+                && data.retainedEarningsPercentage <= 100))
+        && isValidOptionalString(data, 'fiscalPeriod', 100)
+        && isValidOptionalString(data, 'lastAuditedDate', 60)
+        && isValidOptionalString(data, 'currency', 10)
+        && (!( 'currencies' in data )
+            || (data.currencies is map && data.currencies.keys().size() <= 20))
+        && (!( 'monthlyGrowth' in data ) || isValidList(data.monthlyGrowth, 60))
+        && (!( 'weeklyBreakdownNov' in data ) || isValidList(data.weeklyBreakdownNov, 16))
+        && isValidOptionalDateOrTimestamp(data, 'createdAt')
+        && isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidAuditLogEntry(data) {
+      return hasOnlyAllowedFields([
+          'id', 'action', 'actor', 'timestamp', 'details', 'createdAt'
+        ])
+        && hasRequiredFields(['action', 'actor', 'timestamp'])
+        && isValidOptionalString(data, 'id', 128)
+        && isNonEmptyString(data.action, 500)
+        && isNonEmptyString(data.actor, 120)
+        && isValidDateOrTimestamp(data.timestamp)
+        && isValidOptionalString(data, 'details', 2000)
+        && isValidOptionalDateOrTimestamp(data, 'createdAt');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Authorized Blog Editors (admin manages; editor can verify own access)
+    match /blogEditors/{editorEmail} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && request.auth.token.email == editorEmail);
+      allow create, update: if isAdmin()
+        && isValidBlogEditor(editorEmail, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Public site content (explicitly requested public read for blogPosts / publicContent)
+    match /publicContent/{docId} {
+      allow read: if true;
+      allow create, update: if (isAdmin() || (docId == 'blogPosts' && isBlogEditor()))
+        && isValidPublicContent(docId, request.resource.data);
+      allow delete: if isAdmin() || (docId == 'blogPosts' && isBlogEditor());
+    }
+
+    // Partner & Admin user profiles (contains PII — owner or admin read only)
+    match /users/{userId} {
+      allow read: if isAdmin() || isOwner(userId);
+      allow create: if isAdmin() && isValidUser(request.resource.data);
+      allow update: if isAdmin()
+        && isValidUser(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Partner dividend payouts (readable by admin or matching partner UID / verified email)
+    match /payouts/{payoutId} {
+      allow read: if isAdmin()
+        || (isAuthenticated()
+            && (('partnerUid' in resource.data
+                 && resource.data.partnerUid == request.auth.uid)
+                || (isEmailVerified()
+                    && 'partnerEmail' in resource.data
+                    && resource.data.partnerEmail == request.auth.token.email)));
+      allow create: if isAdmin() && isValidPayout(request.resource.data);
+      allow update: if isAdmin()
+        && isValidPayout(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Shared Partner Portal collections (authenticated read, admin-only write)
+    match /softwareProducts/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidSoftwareProduct(request.resource.data);
+      allow update: if isAdmin()
+        && isValidSoftwareProduct(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /saasProducts/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidSaasProduct(request.resource.data);
+      allow update: if isAdmin()
+        && isValidSaasProduct(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /pipeline/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidPipelineItem(request.resource.data);
+      allow update: if isAdmin()
+        && isValidPipelineItem(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /documents/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidDocumentItem(request.resource.data);
+      allow update: if isAdmin()
+        && isValidDocumentItem(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /announcements/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidAnnouncement(request.resource.data);
+      allow update: if isAdmin()
+        && isValidAnnouncement(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /financials/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidFinancials(request.resource.data);
+      allow update: if isAdmin()
+        && isValidFinancials(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Internal admin audit log
+    match /auditLog/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidAuditLogEntry(request.resource.data);
+      allow update: if isAdmin()
+        && isValidAuditLogEntry(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

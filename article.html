@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Article — Lems Technologies</title>
+  <meta name="description" content="Insights and engineering updates from Lems Technologies." />
+  <link rel="shortcut icon" href="668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=20" />
+  <style>
+    .article-shell {
+      width: min(100% - 2 * var(--gutter), 820px);
+      margin-inline: auto;
+      padding: clamp(7.5rem, 12vw, 9.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+    }
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 1.75rem;
+      transition: color var(--fast);
+    }
+    .article-back:hover { color: var(--blue); }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-bottom: 1rem;
+    }
+    .article-meta .cat {
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 1.15rem;
+    }
+    .article-excerpt {
+      font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin-bottom: 2rem;
+    }
+    .article-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--line);
+    }
+    .article-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .article-prose {
+      font-size: 1.08rem;
+      line-height: 1.82;
+      color: var(--ink);
+    }
+    .article-prose p { margin-bottom: 1.25rem; }
+    .article-prose h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 2.2rem 0 0.75rem;
+    }
+    .article-prose h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.75rem 0 0.55rem;
+    }
+    .article-prose blockquote {
+      border-left: 3px solid var(--blue);
+      padding: 0.75rem 1.25rem;
+      margin: 1.5rem 0;
+      background: var(--white);
+      color: var(--ink-2);
+      font-style: italic;
+      border-radius: 0 12px 12px 0;
+    }
+    .article-prose ul, .article-prose ol {
+      padding-left: 1.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .article-prose li { margin-bottom: 0.45rem; }
+    .article-prose a { color: var(--blue); text-decoration: underline; }
+    .article-cta-box {
+      margin-top: 3rem;
+      padding: 1.85rem 2rem;
+      border-radius: 18px;
+      background: var(--navy-deep);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .article-cta-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .article-cta-box p { color: rgba(255,255,255,0.72); font-size: 0.94rem; margin-top: 0.25rem; }
+    .more-articles {
+      border-top: 1px solid var(--line);
+      padding: clamp(3.5rem, 6vw, 5rem) 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/" class="brand-logo" aria-label="Lems Technologies Home">
+        <img src="668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="/services" class="nav-link">Services</a>
+        <a href="/technologies" class="nav-link">Technologies</a>
+        <a href="/industries" class="nav-link">Industries</a>
+        <a href="/products" class="nav-link">Products</a>
+        <a href="/company" class="nav-link">Company</a>
+        <a href="/insights" class="nav-link">Insights</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/contact" class="btn btn-primary btn-header-cta">
+          Let’s discuss your project
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__head">
+        <a href="/" class="brand-logo"><img src="668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" /></a>
+        <button type="button" class="menu-toggle" id="menuClose" style="display:inline-flex;" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer__links">
+        <a href="/services">Services <span>→</span></a>
+        <a href="/technologies">Technologies <span>→</span></a>
+        <a href="/industries">Industries <span>→</span></a>
+        <a href="/projects">Projects <span>→</span></a>
+        <a href="/company">Company <span>→</span></a>
+        <a href="/insights">Insights <span>→</span></a>
+        <a href="/contact">Contact <span>→</span></a>
+        <a href="/partners" style="color: var(--mint);">Partners Portal <span>↗</span></a>
+      </div>
+    </div>
+    <div class="mobile-drawer__actions">
+      <a href="https://calendly.com/lemstech/30min" target="_blank" rel="noopener" class="btn btn-primary">Book a discovery call</a>
+    </div>
+  </aside>
+
+  <main>
+    <article class="article-shell" id="articleContainer">
+      <a href="/insights" class="article-back">← All articles</a>
+      <div class="article-meta">
+        <span class="cat" id="artCat">Insights</span>
+        <span id="artDate"></span>
+      </div>
+      <h1 class="article-title" id="artTitle">Loading article…</h1>
+      <p class="article-excerpt" id="artExcerpt"></p>
+      <div class="article-cover" id="artCover" style="display:none;"><img id="artImg" src="" alt="" /></div>
+      <div class="article-prose" id="artBody"></div>
+
+      <div class="article-cta-box">
+        <div>
+          <h3>Have a project in mind?</h3>
+          <p>Talk directly with our engineering team about what you're building.</p>
+        </div>
+        <a id="artCtaBtn" href="/contact" class="btn btn-primary">Let’s discuss your project →</a>
+      </div>
+    </article>
+
+    <section class="more-articles">
+      <div class="container">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:2rem; flex-wrap:wrap;">
+          <h2 class="h-md">More from Lems</h2>
+          <a href="/insights" class="hover-line" style="font-size:0.9rem; font-weight:600;">All articles →</a>
+        </div>
+        <div class="news-grid" id="moreArticlesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo"><img src="668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" /></a>
+          <p>Designing, building and running enterprise software, mobile apps and cloud platforms for businesses and institutions.</p>
+        </div>
+        <div class="footer-col"><p class="mono">Company</p><ul><li><a href="/company" class="hover-line">About us</a></li><li><a href="/projects" class="hover-line">Projects</a></li><li><a href="/insights" class="hover-line">Insights</a></li><li><a href="/partners" class="hover-line highlight">Partners Portal ↗</a></li></ul></div>
+        <div class="footer-col"><p class="mono">Capabilities</p><ul><li><a href="/services" class="hover-line">Services</a></li><li><a href="/technologies" class="hover-line">Technologies</a></li><li><a href="/industries" class="hover-line">Industries</a></li></ul></div>
+        <div class="footer-col"><p class="mono">Connect</p><ul><li><a href="/contact" class="hover-line">Contact us</a></li><li><a href="https://calendly.com/lemstech/30min" target="_blank" rel="noopener" class="hover-line">Book a call</a></li><li><a href="https://www.linkedin.com/company/lemstech" target="_blank" rel="noopener" class="hover-line">LinkedIn</a></li></ul></div>
+        <div class="footer-col"><p class="mono">Offices</p><ul><li><span style="font-size:0.9rem;color:rgba(255,255,255,0.72);">Lagos, Nigeria</span></li><li><span style="font-size:0.9rem;color:rgba(255,255,255,0.72);">97 Michael Jackson Street, Gwarimpa, Abuja</span></li></ul></div>
+      </div>
+      <div class="footer-base">
+        <ul class="footer-social mono">
+          <li><a class="hover-line" href="https://www.linkedin.com/company/lemstech" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="hover-line" href="https://www.instagram.com/lems_technologies" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="hover-line" href="https://www.facebook.com/lemstech" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <p class="mono" style="color: rgba(255,255,255,0.48);">© 2019–2027 Lems Technologies Ltd</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-public.js"></script>
+  <script src="js/site.js?v=19"></script>
+  <script>
+    (function () {
+      const DEFAULTS = [
+        {
+          id: "blog_1",
+          category: "Engineering",
+          dateLabel: "Nov 2026",
+          title: "Designing payment and settlement systems for 99.9% uptime across West Africa",
+          excerpt: "How idempotency keys, circuit breakers and regional observability keep transaction success rates high under peak load.",
+          content: "<p>Building reliable payment infrastructure in high-growth markets requires designing for partial failures from day one. When upstream banks or telecom rails fluctuate, naive retry loops quickly turn minor latency into duplicate charges or stuck settlements.</p><h2>Idempotency keys at every boundary</h2><p>Every initiation request carries a deterministic idempotency key persisted before calling an external processor. If a client retries after a timeout, our ledger returns the exact state of the original transaction rather than creating a second debit.</p><h2>Circuit breakers and graceful fallbacks</h2><p>We isolate bank and card connectors behind circuit breakers that trip automatically when error rates spike. Traffic routes cleanly to secondary providers or queues safely for settlement replay without dragging down the core API.</p>",
+          image: "images/site/news-1.jpg",
+          linkLabel: "Discuss this topic →",
+          linkUrl: "/contact",
+          published: true
+        },
+        {
+          id: "blog_2",
+          category: "Product",
+          dateLabel: "Nov 2026",
+          title: "Introducing the Lems Technologies Partners & Investors Portal",
+          excerpt: "Real-time visibility into onboarded software products, active SaaS fleet metrics, profit margins and equity dividend statements.",
+          content: "<p>Transparency builds lasting partnerships. We built the Lems Technologies Partners &amp; Investors Portal to give shareholders live, audited clarity into how our commercial software and SaaS portfolio performs each quarter.</p><h2>What partners can track</h2><ul><li>Onboarded software licenses, development costs and net profit contribution</li><li>Active SaaS platforms, monthly recurring revenue (MRR), uptime and user growth</li><li>Personalized dividend statements, payout history and printable PDF exports</li><li>Upcoming product roadmap from discovery through commercial launch</li></ul>",
+          image: "images/site/news-2.jpg",
+          linkLabel: "Open Partners Portal →",
+          linkUrl: "/partners",
+          published: true
+        },
+        {
+          id: "blog_3",
+          category: "Cloud",
+          dateLabel: "Oct 2026",
+          title: "Why enterprises are moving from legacy hosting to automated cloud platforms",
+          excerpt: "Cutting deployment risk, improving disaster recovery and lowering infrastructure overhead with modern DevOps workflows.",
+          content: "<p>Many organisations still rely on manual server uploads and single-node hosting setups that become fragile the moment traffic grows. Modern cloud automation removes that operational bottleneck.</p><h2>Predictable releases and instant rollbacks</h2><p>Automated CI/CD pipelines test, build and deploy every change identically across staging and production. If an issue appears, rolling back takes seconds instead of hours.</p><h2>Lower overhead, stronger resilience</h2><p>Right-sized containers, automated backups and multi-zone uptime monitoring keep critical portals fast and recoverable while reducing unnecessary monthly server spend.</p>",
+          image: "images/site/news-3.jpg",
+          linkLabel: "Book a cloud audit →",
+          linkUrl: "https://calendly.com/lemstech/30min",
+          published: true
+        }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      function render(posts) {
+        const list = (Array.isArray(posts) && posts.length ? posts : DEFAULTS).filter((p) => p && p.published !== false);
+        const post = list.find((p) => p.id === id) || list[0];
+        if (!post) return;
+
+        document.title = `${post.title} — Lems Technologies`;
+        document.getElementById("artCat").textContent = post.category || "Insights";
+        document.getElementById("artDate").textContent = post.dateLabel || "";
+        document.getElementById("artTitle").textContent = post.title || "";
+        document.getElementById("artExcerpt").textContent = post.excerpt || "";
+        document.getElementById("artBody").innerHTML = post.content || `<p>${post.excerpt || ""}</p>`;
+
+        if (post.image) {
+          document.getElementById("artImg").src = post.image;
+          document.getElementById("artImg").alt = post.title || "";
+          document.getElementById("artCover").style.display = "block";
+        }
+        const cta = document.getElementById("artCtaBtn");
+        if (cta && post.linkUrl) {
+          cta.href = post.linkUrl;
+          cta.textContent = post.linkLabel || "Let’s discuss your project →";
+          if (/^https?:\/\//i.test(post.linkUrl)) {
+            cta.target = "_blank";
+            cta.rel = "noopener";
+          }
+        }
+
+        const moreGrid = document.getElementById("moreArticlesGrid");
+        if (moreGrid) {
+          const others = list.filter((p) => p.id !== post.id).slice(0, 3);
+          moreGrid.innerHTML = others.map((p) => `
+            <article class="news-card">
+              <a href="/article?id=${encodeURIComponent(p.id)}" class="news-card__media" style="display:block;"><img src="${p.image || "images/site/news-1.jpg"}" alt="${p.title || ""}" /></a>
+              <div class="news-card__body">
+                <div class="news-card__meta mono"><span class="cat">${p.category || "Insights"}</span><span>${p.dateLabel || ""}</span></div>
+                <h3><a href="/article?id=${encodeURIComponent(p.id)}" class="hover-line">${p.title || ""}</a></h3>
+                <p>${p.excerpt || ""}</p>
+                <a href="/article?id=${encodeURIComponent(p.id)}" class="news-card__link hover-line">Read article →</a>
+              </div>
+            </article>`).join("");
+        }
+      }
+
+      try {
+        const cached = localStorage.getItem("lems_public_blog_posts");
+        render(cached ? JSON.parse(cached) : DEFAULTS);
+      } catch {
+        render(DEFAULTS);
+      }
+
+      if (window.LemsConfig && window.LemsConfig.isLive && window.LemsConfig.db) {
+        window.LemsConfig.db.collection("publicContent").doc("blogPosts").get()
+          .then((snap) => {
+            if (snap.exists && snap.data() && Array.isArray(snap.data().posts)) {
+              render(snap.data().posts);
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

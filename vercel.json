@@ -2,6 +2,8 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/partners", "destination": "/partners/index.html" },
-    { "source": "/partners/(.*)", "destination": "/partners/index.html" }
+    { "source": "/partners/(.*)", "destination": "/partners/index.html" },
+    { "source": "/blog-admin", "destination": "/blog-admin/index.html" },
+    { "source": "/blog-admin/(.*)", "destination": "/blog-admin/index.html" }
   ]
 }

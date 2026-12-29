@@ -21,21 +21,27 @@ class AuthController {
       try {
         const userCredential = await window.LemsConfig.auth.signInWithEmailAndPassword(cleanEmail, cleanPass);
         const fbUser = userCredential.user;
+        const ADMIN_EMAIL = 'ile.achimugu@gmail.com';
         
         // Fetch role and details from Firestore users collection
         let userDoc = null;
         if (window.LemsConfig.db) {
-          const docSnap = await window.LemsConfig.db.collection('users').doc(fbUser.uid).get();
-          if (docSnap.exists) {
-            userDoc = docSnap.data();
+          try {
+            const docSnap = await window.LemsConfig.db.collection('users').doc(fbUser.uid).get();
+            if (docSnap.exists) {
+              userDoc = docSnap.data();
+            }
+          } catch (docErr) {
+            console.warn('Firestore user profile lookup note:', docErr.message);
           }
         }
 
+        const isAdminEmail = (fbUser.email || '').toLowerCase() === ADMIN_EMAIL;
         const user = {
           id: fbUser.uid,
           email: fbUser.email,
-          name: (userDoc && userDoc.name) || fbUser.displayName || cleanEmail.split('@')[0],
-          role: (userDoc && userDoc.role) || (cleanEmail.includes('admin') ? 'admin' : 'partner'),
+          name: (userDoc && userDoc.name) || fbUser.displayName || (isAdminEmail ? 'Lems Admin' : cleanEmail.split('@')[0]),
+          role: isAdminEmail ? 'admin' : ((userDoc && userDoc.role) || 'partner'),
           equityShare: (userDoc && userDoc.equityShare) || 0
         };
 

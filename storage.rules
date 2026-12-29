@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Lems Technologies — Firebase Storage Security Rules
+// Admin email: ile.achimugu@gmail.com
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'ile.achimugu@gmail.com';
+    }
+
+    function isBlogEditor() {
+      return isAdmin() || (
+        isSignedIn()
+        && firestore.exists(/databases/(default)/documents/blogEditors/$(request.auth.token.email))
+      );
+    }
+
+    function isAllowedDoc() {
+      return request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|application/msword|application/vnd\\.openxmlformats-officedocument\\.(wordprocessingml\\.document|spreadsheetml\\.sheet|presentationml\\.presentation)|application/vnd\\.ms-excel|application/vnd\\.ms-powerpoint|image/(png|jpeg|webp)');
+    }
+
+    function isAllowedImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp|svg\\+xml)');
+    }
+
+    // Confidential Partner Document Vault (signed-in partners/admin can read; only admin uploads/deletes)
+    match /documents/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isAllowedDoc();
+      allow delete: if isAdmin();
+    }
+
+    // Public Blog Cover Images (displayed on / and /insights; editors can upload/delete)
+    match /blog/{allPaths=**} {
+      allow read: if true;
+      allow write: if isBlogEditor() && isAllowedImage();
+      allow delete: if isBlogEditor();
+    }
+
+    // SaaS Product Logos
+    match /logos/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isAllowedImage();
+      allow delete: if isAdmin();
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -155,14 +155,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const user = auth.getCurrentUser();
     const liveUser = store.data.users.find(u => u.id === (user && user.id)) || user;
 
+    // Last-updated stamp in topbar
+    const updatedTag = document.getElementById('last-updated-tag');
+    if (updatedTag && store.data.lastUpdated) {
+      const dt = new Date(store.data.lastUpdated);
+      updatedTag.textContent = `Updated ${dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
     renderOverviewPane(metrics, liveUser);
     renderSoftwarePane();
     renderSaasPane();
     renderStatementPane(metrics, liveUser);
+    renderPayoutHistory(metrics, liveUser);
+    renderPipelinePane();
+    renderDocumentsPane();
     renderCharts(metrics, liveUser);
 
     if (auth.isAdmin()) {
       renderAdminPanes(metrics);
+      renderCapTable();
+      renderAuditLog();
+      populateFxForm();
     }
   }
 
@@ -237,19 +250,30 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    annList.innerHTML = store.data.announcements.map(ann => {
+    const isAdmin = auth.isAdmin();
+    const sorted = [...store.data.announcements].sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
+
+    annList.innerHTML = sorted.map(ann => {
       const isPinned = Boolean(ann.isPinned);
       const tagClass = ann.badgeColor || 'emerald';
       return `
         <article class="bulletin-card ${isPinned ? 'pinned' : ''}">
           <div class="bulletin-top-strip">
             <span class="bulletin-tag ${tagClass}">${ann.category || 'EXECUTIVE UPDATE'}</span>
-            ${isPinned ? `
-              <span style="font-size:11px; font-weight:600; color:var(--emerald-dark); display:flex; align-items:center; gap:4px;">
-                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
-                Pinned
-              </span>
-            ` : ''}
+            <div style="display:flex; align-items:center; gap:0.45rem;">
+              ${isPinned ? `
+                <span style="font-size:11px; font-weight:600; color:var(--mint); display:flex; align-items:center; gap:4px;">
+                  Pinned
+                </span>
+              ` : ''}
+              ${isAdmin ? `
+                <div class="bulletin-admin-actions">
+                  <button type="button" class="bulletin-mini-btn" onclick="window.togglePinAnnouncement('${ann.id}')">${isPinned ? 'Unpin' : 'Pin'}</button>
+                  <button type="button" class="bulletin-mini-btn" onclick="window.openEditAnnouncementModal('${ann.id}')">Edit</button>
+                  <button type="button" class="bulletin-mini-btn danger" onclick="window.deleteAnnouncement('${ann.id}')">Delete</button>
+                </div>
+              ` : ''}
+            </div>
           </div>
 
           <h3 class="bulletin-headline">${ann.title}</h3>
@@ -327,10 +351,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (growthChartInstance) growthChartInstance.destroy();
 
       const ctx = growthCanvas.getContext('2d');
-      const emeraldGradient = ctx.createLinearGradient(0, 0, 0, 220);
-      emeraldGradient.addColorStop(0, 'rgba(16, 208, 127, 0.25)');
-      emeraldGradient.addColorStop(0.65, 'rgba(16, 208, 127, 0.04)');
-      emeraldGradient.addColorStop(1, 'rgba(16, 208, 127, 0.00)');
+      const blueGradient = ctx.createLinearGradient(0, 0, 0, 230);
+      blueGradient.addColorStop(0, 'rgba(0, 118, 255, 0.22)');
+      blueGradient.addColorStop(0.65, 'rgba(0, 118, 255, 0.04)');
+      blueGradient.addColorStop(1, 'rgba(0, 118, 255, 0.00)');
 
       const tfData = getTimeframeData();
       const labels = tfData.labels;
@@ -346,27 +370,27 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               label: 'Distributable Profit',
               data: profitData,
-              borderColor: '#10d07f',
-              backgroundColor: emeraldGradient,
+              borderColor: '#0076ff',
+              backgroundColor: blueGradient,
               fill: true,
-              tension: 0.4,
-              borderWidth: 2.8,
+              tension: 0.38,
+              borderWidth: 2.6,
               pointBackgroundColor: '#ffffff',
-              pointBorderColor: '#10d07f',
-              pointBorderWidth: 2.5,
-              pointRadius: 4,
+              pointBorderColor: '#0076ff',
+              pointBorderWidth: 2.4,
+              pointRadius: 3.5,
               pointHoverRadius: 6,
-              pointHoverBackgroundColor: '#10d07f',
+              pointHoverBackgroundColor: '#0076ff',
               pointHoverBorderColor: '#ffffff',
               pointHoverBorderWidth: 2
             },
             {
               label: 'Software Sales',
               data: swData,
-              borderColor: '#1b1b1b',
+              borderColor: '#000b39',
               backgroundColor: 'transparent',
               borderDash: [5, 4],
-              tension: 0.4,
+              tension: 0.38,
               borderWidth: 2,
               pointRadius: 0,
               pointHoverRadius: 4
@@ -374,9 +398,9 @@ document.addEventListener('DOMContentLoaded', () => {
             {
               label: 'SaaS Run-Rate',
               data: saasData,
-              borderColor: '#0f9ded',
+              borderColor: '#10d07f',
               backgroundColor: 'transparent',
-              tension: 0.4,
+              tension: 0.38,
               borderWidth: 2,
               pointRadius: 0,
               pointHoverRadius: 4
@@ -398,17 +422,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 boxWidth: 8,
                 usePointStyle: true,
                 pointStyle: 'circle',
-                font: { family: 'Poppins', size: 11, weight: '500' },
-                color: '#525866',
+                font: { family: 'DM Sans', size: 11, weight: '600' },
+                color: '#4b4c52',
                 padding: 16
               }
             },
             tooltip: {
-              backgroundColor: '#1b1b1b',
-              titleFont: { family: 'Poppins', size: 12, weight: '600' },
-              bodyFont: { family: 'Poppins', size: 11 },
+              backgroundColor: '#000b39',
+              titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: '600' },
+              bodyFont: { family: 'DM Sans', size: 11 },
               padding: 12,
-              cornerRadius: 8,
+              cornerRadius: 10,
               boxPadding: 4,
               callbacks: {
                 label: (ctx) => `  ${ctx.dataset.label}: ${symbol}${new Intl.NumberFormat('en-US').format(Math.round(ctx.parsed.y))}`
@@ -418,14 +442,14 @@ document.addEventListener('DOMContentLoaded', () => {
           scales: {
             x: {
               grid: { display: false },
-              ticks: { font: { family: 'Poppins', size: 11, weight: '500' }, color: '#868e9e' }
+              ticks: { font: { family: 'DM Sans', size: 11, weight: '500' }, color: '#8b8c91' }
             },
             y: {
               border: { dash: [4, 4] },
-              grid: { color: 'rgba(0, 0, 0, 0.04)' },
+              grid: { color: 'rgba(17, 18, 20, 0.06)' },
               ticks: {
-                font: { family: 'Poppins', size: 10 },
-                color: '#868e9e',
+                font: { family: 'DM Sans', size: 10 },
+                color: '#8b8c91',
                 callback: (val) => `${symbol}${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(val)}`
               }
             }
@@ -440,10 +464,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (partnerDividendChartInstance) partnerDividendChartInstance.destroy();
 
       const pCtx = partnerCanvas.getContext('2d');
-      const pGradient = pCtx.createLinearGradient(0, 0, 0, 110);
-      pGradient.addColorStop(0, 'rgba(16, 208, 127, 0.30)');
-      pGradient.addColorStop(0.7, 'rgba(16, 208, 127, 0.04)');
-      pGradient.addColorStop(1, 'rgba(16, 208, 127, 0.00)');
+      const pGradient = pCtx.createLinearGradient(0, 0, 0, 140);
+      pGradient.addColorStop(0, 'rgba(0, 118, 255, 0.25)');
+      pGradient.addColorStop(0.7, 'rgba(0, 118, 255, 0.04)');
+      pGradient.addColorStop(1, 'rgba(0, 118, 255, 0.00)');
 
       const isPartner = user && user.role === 'partner';
       const dividend = isPartner ? metrics.partnerAccruedDividend : metrics.netDisbursableProfit;
@@ -461,15 +485,15 @@ document.addEventListener('DOMContentLoaded', () => {
           datasets: [{
             label: isPartner ? 'Accrued Return' : 'Total Net Pool',
             data: quarterPoints,
-            borderColor: '#10d07f',
+            borderColor: '#0076ff',
             backgroundColor: pGradient,
             fill: true,
             tension: 0.35,
-            borderWidth: 2.8,
+            borderWidth: 2.6,
             pointBackgroundColor: '#ffffff',
-            pointBorderColor: '#10d07f',
-            pointBorderWidth: 2.5,
-            pointRadius: 5,
+            pointBorderColor: '#0076ff',
+            pointBorderWidth: 2.4,
+            pointRadius: 4.5,
             pointHoverRadius: 7
           }]
         },
@@ -479,7 +503,9 @@ document.addEventListener('DOMContentLoaded', () => {
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#1b1b1b',
+              backgroundColor: '#000b39',
+              titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: '600' },
+              bodyFont: { family: 'DM Sans', size: 11 },
               padding: 10,
               cornerRadius: 8,
               callbacks: {
@@ -490,14 +516,14 @@ document.addEventListener('DOMContentLoaded', () => {
           scales: {
             x: {
               grid: { display: false },
-              ticks: { font: { family: 'Poppins', size: 11, weight: '500' }, color: '#868e9e' }
+              ticks: { font: { family: 'DM Sans', size: 11, weight: '500' }, color: '#8b8c91' }
             },
             y: {
               border: { dash: [4, 4] },
-              grid: { color: 'rgba(0, 0, 0, 0.04)' },
+              grid: { color: 'rgba(17, 18, 20, 0.06)' },
               ticks: {
-                font: { family: 'Poppins', size: 10 },
-                color: '#868e9e',
+                font: { family: 'DM Sans', size: 10 },
+                color: '#8b8c91',
                 callback: (val) => `${symbol}${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(val)}`
               }
             }
@@ -555,7 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div>
             <div class="fleet-top">
               <div class="fleet-title-area">
-                <div class="fleet-avatar">${saas.name.substring(0, 2).toUpperCase()}</div>
+                <div class="fleet-avatar ${saas.logo ? 'has-logo' : ''}">${saas.logo ? `<img src="${saas.logo}" alt="${saas.name} logo">` : saas.name.substring(0, 2).toUpperCase()}</div>
                 <div>
                   <div class="fleet-name">${saas.name}</div>
                   <div class="fleet-desc">${saas.tagline}</div>
@@ -717,8 +743,13 @@ document.addEventListener('DOMContentLoaded', () => {
       saasTbody.innerHTML = store.data.saasProducts.map(s => `
         <tr>
           <td>
-            <strong>${s.name}</strong><br>
-            <span style="font-size:11px; color:var(--text-muted)">${s.tagline}</span>
+            <div class="admin-saas-identity">
+              <div class="admin-saas-thumb ${s.logo ? 'has-logo' : ''}">${s.logo ? `<img src="${s.logo}" alt="${s.name} logo">` : s.name.substring(0, 2).toUpperCase()}</div>
+              <div>
+                <strong>${s.name}</strong><br>
+                <span style="font-size:11px; color:var(--text-muted)">${s.tagline}</span>
+              </div>
+            </div>
           </td>
           <td><span class="status-badge ${s.status === 'live' ? 'live' : 'scaling'}">${s.status}</span></td>
           <td><strong style="color:var(--emerald-dark);">${store.formatMoney(s.mrr)}</strong>/mo</td>
@@ -766,9 +797,21 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       'pane-statement': {
         title: 'Dividend Ledger & Reconciliation',
-        sub: 'Official equity returns and certified partner disbursement',
-        actionLabel: 'Print Certified Statement',
+        sub: 'Official equity returns, payouts, and printable statement',
+        actionLabel: 'Print / Save PDF',
         actionFn: () => window.print()
+      },
+      'pane-pipeline': {
+        title: 'Product Roadmap & Pipeline',
+        sub: 'Upcoming software and SaaS initiatives across build stages',
+        actionLabel: auth.isAdmin() ? '+ Add Initiative' : null,
+        actionFn: () => window.openPipelineModal()
+      },
+      'pane-documents': {
+        title: 'Investor Document Vault',
+        sub: 'MOUs, share certificates, pitch decks, and quarterly reports',
+        actionLabel: auth.isAdmin() ? '+ Add Document' : null,
+        actionFn: () => window.openDocumentModal()
       },
       'pane-admin-partners': {
         title: 'Partner & Investor Directory',
@@ -793,6 +836,12 @@ document.addEventListener('DOMContentLoaded', () => {
         sub: 'Configure operational reserves and fiscal periods',
         actionLabel: 'Edit Parameters',
         actionFn: () => window.openFinancialsModal()
+      },
+      'pane-admin-blog': {
+        title: 'Website Blog & Latest Updates',
+        sub: 'Edit the 3 featured posts on / and all posts on /insights',
+        actionLabel: '+ New Blog Post',
+        actionFn: () => window.openBlogModal()
       }
     };
 
@@ -1041,14 +1090,15 @@ document.addEventListener('DOMContentLoaded', () => {
           const activeUsers = document.getElementById('saas-users').value;
           const uptime = document.getElementById('saas-uptime').value;
           const growthRate = document.getElementById('saas-growth').value;
+          const logo = (document.getElementById('saas-logo-data')?.value || document.getElementById('saas-logo-url')?.value || '').trim();
 
           if (activeEditSaasId) {
             store.updateSaas(activeEditSaasId, {
-              name, tagline, status, url, mrr, activeUsers, uptime, growthRate
+              name, tagline, status, url, mrr, activeUsers, uptime, growthRate, logo
             });
           } else {
             store.addSaas({
-              name, tagline, status, url, mrr, activeUsers, uptime, growthRate
+              name, tagline, status, url, mrr, activeUsers, uptime, growthRate, logo
             });
           }
 
@@ -1081,7 +1131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Announcement Form Submit
+    // Announcement Form Submit (Create or Update)
     if (announcementForm) {
       announcementForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1089,8 +1139,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const title = document.getElementById('ann-title').value;
           const body = document.getElementById('ann-body').value;
           const category = document.getElementById('ann-category').value;
+          const isPinned = Boolean(document.getElementById('ann-pinned')?.checked);
 
-          store.addAnnouncement({ title, body, category });
+          if (activeEditAnnId) {
+            store.updateAnnouncement(activeEditAnnId, { title, body, category, isPinned });
+            activeEditAnnId = null;
+          } else {
+            store.addAnnouncement({ title, body, category, isPinned });
+          }
           announcementModal.classList.remove('active');
           announcementForm.reset();
           renderAllPanes();
@@ -1099,6 +1155,470 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }
+
+    // Custom FX Rates Form Submit (Admin)
+    const fxForm = document.getElementById('fx-rates-form');
+    if (fxForm) {
+      fxForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        store.updateExchangeRates({
+          NGN: document.getElementById('fx-ngn').value,
+          EUR: document.getElementById('fx-eur').value,
+          GBP: document.getElementById('fx-gbp').value
+        });
+        renderAllPanes();
+        alert('Exchange rates updated.');
+      });
+    }
+
+    // Payout Form Submit (Admin)
+    const payoutForm = document.getElementById('payout-form');
+    if (payoutForm) {
+      payoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        store.addPayout({
+          partnerId: document.getElementById('pay-partner').value,
+          amount: document.getElementById('pay-amount').value,
+          date: document.getElementById('pay-date').value,
+          reference: document.getElementById('pay-ref').value,
+          status: document.getElementById('pay-status').value,
+          note: document.getElementById('pay-note').value
+        });
+        document.getElementById('payout-modal')?.classList.remove('active');
+        payoutForm.reset();
+        renderAllPanes();
+      });
+    }
+
+    // Document Vault Form Submit (Admin — supports File Upload via Firebase Storage or Data URL)
+    const docFileInput = document.getElementById('doc-file');
+    const docFileNameEl = document.getElementById('doc-file-name');
+    const docFileClearBtn = document.getElementById('doc-file-clear');
+    const docFileDataInput = document.getElementById('doc-file-data');
+    let pendingDocFile = null;
+
+    if (docFileInput) {
+      docFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const isLiveStorage = Boolean(window.LemsConfig && window.LemsConfig.isLive && window.LemsConfig.storage);
+        if (!isLiveStorage && file.size > 2 * 1024 * 1024) {
+          alert('In local demo mode, please choose a file under 2 MB (or connect Firebase Storage for large files).');
+          e.target.value = '';
+          return;
+        }
+        pendingDocFile = file;
+        if (docFileNameEl) docFileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+        if (docFileClearBtn) docFileClearBtn.style.display = 'inline-flex';
+        if (!isLiveStorage) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (docFileDataInput) docFileDataInput.value = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    if (docFileClearBtn) {
+      docFileClearBtn.addEventListener('click', () => {
+        pendingDocFile = null;
+        if (docFileInput) docFileInput.value = '';
+        if (docFileDataInput) docFileDataInput.value = '';
+        if (docFileNameEl) docFileNameEl.textContent = 'No file selected';
+        docFileClearBtn.style.display = 'none';
+      });
+    }
+
+    const docForm = document.getElementById('document-form');
+    if (docForm) {
+      docForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let url = (document.getElementById('doc-url').value || '').trim();
+        let fileName = pendingDocFile ? pendingDocFile.name : '';
+
+        // Upload to Firebase Storage when live
+        if (pendingDocFile && window.LemsConfig && window.LemsConfig.isLive && window.LemsConfig.storage) {
+          try {
+            const ref = window.LemsConfig.storage.ref(`documents/${Date.now()}_${pendingDocFile.name}`);
+            await ref.put(pendingDocFile);
+            url = await ref.getDownloadURL();
+          } catch (err) {
+            alert('Upload failed: ' + err.message);
+            return;
+          }
+        } else if (docFileDataInput && docFileDataInput.value) {
+          url = docFileDataInput.value;
+        }
+
+        if (!url) {
+          alert('Please upload a file or enter an external document link URL.');
+          return;
+        }
+
+        const payload = {
+          title: document.getElementById('doc-title').value,
+          category: document.getElementById('doc-category').value,
+          date: document.getElementById('doc-date').value,
+          url,
+          fileName,
+          summary: document.getElementById('doc-summary').value
+        };
+        if (activeEditDocId) {
+          store.updateDocument(activeEditDocId, payload);
+          activeEditDocId = null;
+        } else {
+          store.addDocument(payload);
+        }
+        pendingDocFile = null;
+        document.getElementById('document-modal')?.classList.remove('active');
+        docForm.reset();
+        if (docFileDataInput) docFileDataInput.value = '';
+        if (docFileNameEl) docFileNameEl.textContent = 'No file selected';
+        if (docFileClearBtn) docFileClearBtn.style.display = 'none';
+        renderAllPanes();
+      });
+    }
+
+    // Blog Cover Image Upload / Preview
+    const blogImgFile = document.getElementById('blog-image-file');
+    const blogImgUrl = document.getElementById('blog-image-url');
+    const blogImgClear = document.getElementById('blog-image-clear');
+    const blogImgData = document.getElementById('blog-image-data');
+    let pendingBlogFile = null;
+
+    const setBlogImgPreview = (src) => {
+      const box = document.getElementById('blog-image-preview');
+      if (blogImgData) blogImgData.value = src || '';
+      const displaySrc = src && !src.startsWith('http') && !src.startsWith('data:') ? `../${src.replace(/^\/+/, '')}` : src;
+      if (box) box.innerHTML = src ? `<img src="${displaySrc}" alt="Cover preview">` : '<span>Img</span>';
+      if (blogImgClear) blogImgClear.style.display = src ? 'inline-flex' : 'none';
+    };
+    window.__setBlogImgPreview = setBlogImgPreview;
+
+    if (blogImgFile) {
+      blogImgFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const isLiveStorage = Boolean(window.LemsConfig && window.LemsConfig.isLive && window.LemsConfig.storage);
+        if (!isLiveStorage && file.size > 1.5 * 1024 * 1024) {
+          alert('In local mode, please choose a cover image under 1.5 MB.');
+          e.target.value = '';
+          return;
+        }
+        pendingBlogFile = file;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (blogImgUrl) blogImgUrl.value = '';
+          setBlogImgPreview(String(reader.result || ''));
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    if (blogImgUrl) {
+      blogImgUrl.addEventListener('input', () => setBlogImgPreview(blogImgUrl.value.trim()));
+    }
+    if (blogImgClear) {
+      blogImgClear.addEventListener('click', () => {
+        pendingBlogFile = null;
+        if (blogImgFile) blogImgFile.value = '';
+        if (blogImgUrl) blogImgUrl.value = '';
+        setBlogImgPreview('');
+      });
+    }
+
+    // Blog CMS Form Submit (Admin -> syncs to / and /insights)
+    const blogForm = document.getElementById('blog-form');
+    if (blogForm) {
+      blogForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let image = (blogImgData?.value || blogImgUrl?.value || 'images/site/news-1.jpg').trim();
+
+        if (pendingBlogFile && window.LemsConfig && window.LemsConfig.isLive && window.LemsConfig.storage) {
+          try {
+            const ref = window.LemsConfig.storage.ref(`blog/${Date.now()}_${pendingBlogFile.name}`);
+            await ref.put(pendingBlogFile);
+            image = await ref.getDownloadURL();
+          } catch (err) {
+            alert('Cover upload failed: ' + err.message);
+            return;
+          }
+        }
+
+        const payload = {
+          title: document.getElementById('blog-title').value,
+          category: document.getElementById('blog-category').value,
+          dateLabel: document.getElementById('blog-date').value,
+          excerpt: document.getElementById('blog-excerpt').value,
+          image,
+          linkLabel: document.getElementById('blog-link-label').value || 'Read more →',
+          linkUrl: document.getElementById('blog-link-url').value || '/contact',
+          published: Boolean(document.getElementById('blog-published')?.checked),
+          featured: Boolean(document.getElementById('blog-featured')?.checked)
+        };
+        if (activeEditBlogId) {
+          store.updateBlogPost(activeEditBlogId, payload);
+          activeEditBlogId = null;
+        } else {
+          store.addBlogPost(payload);
+        }
+        pendingBlogFile = null;
+        document.getElementById('blog-modal')?.classList.remove('active');
+        blogForm.reset();
+        setBlogImgPreview('');
+        renderAllPanes();
+      });
+    }
+
+    // Pipeline Form Submit (Admin)
+    const pipeForm = document.getElementById('pipeline-form');
+    if (pipeForm) {
+      pipeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('pipe-name').value,
+          category: document.getElementById('pipe-category').value,
+          stage: document.getElementById('pipe-stage').value,
+          targetLaunch: document.getElementById('pipe-launch').value,
+          estMonthlyRevenue: document.getElementById('pipe-rev').value,
+          summary: document.getElementById('pipe-summary').value
+        };
+        if (activeEditPipeId) {
+          store.updatePipelineItem(activeEditPipeId, payload);
+          activeEditPipeId = null;
+        } else {
+          store.addPipelineItem(payload);
+        }
+        document.getElementById('pipeline-modal')?.classList.remove('active');
+        pipeForm.reset();
+        renderAllPanes();
+      });
+    }
+  }
+
+  // --- New Renderers: Payout History, Cap Table, Pipeline, Documents, Audit Log, FX ---
+  let activeEditAnnId = null;
+  let activeEditDocId = null;
+  let activeEditPipeId = null;
+  let activeEditBlogId = null;
+
+  function renderAdminBlogPane() {
+    const grid = document.getElementById('admin-blog-grid');
+    if (!grid) return;
+    const posts = store.data.blogPosts || [];
+    if (posts.length === 0) {
+      grid.innerHTML = `<div style="color:var(--ink-3); padding:2rem; text-align:center;">No blog posts yet. Click "+ New Blog Post" to publish.</div>`;
+      return;
+    }
+    grid.innerHTML = posts.map(p => {
+      const imgSrc = p.image && !p.image.startsWith('http') && !p.image.startsWith('data:') ? `../${p.image.replace(/^\/+/, '')}` : p.image;
+      return `
+        <div class="doc-card" style="padding:0; overflow:hidden;">
+          <div style="height:140px; background:var(--surface); overflow:hidden;">
+            ${imgSrc ? `<img src="${imgSrc}" alt="${p.title}" style="width:100%; height:100%; object-fit:cover; display:block;">` : ''}
+          </div>
+          <div style="padding:1.15rem; display:flex; flex-direction:column; gap:0.55rem; flex:1;">
+            <div class="doc-card__head">
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                <span class="tag-bubble cobalt">${p.category}</span>
+                ${p.featured ? `<span class="tag-bubble emerald">Homepage</span>` : ''}
+                ${!p.published ? `<span class="tag-bubble" style="background:var(--surface); color:var(--ink-3);">Draft</span>` : ''}
+              </div>
+              <span style="font-size:0.74rem; color:var(--ink-3);">${p.dateLabel}</span>
+            </div>
+            <h3 class="doc-card__title" style="margin-top:0.2rem;">${p.title}</h3>
+            <p class="doc-card__desc">${p.excerpt || ''}</p>
+            <div class="doc-card__foot" style="margin-top:auto;">
+              <a href="${p.linkUrl || '#'}" target="_blank" rel="noopener" style="font-size:0.76rem; font-weight:600; color:var(--blue);">${p.linkLabel || 'Read →'}</a>
+              <div class="action-row-btns">
+                <button type="button" class="btn-icon-action" onclick="window.openBlogModal('${p.id}')">Edit</button>
+                <button type="button" class="btn-icon-action danger" onclick="window.deleteBlogPost('${p.id}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderPayoutHistory(metrics, user) {
+    const isAdmin = auth.isAdmin();
+    const logBtn = document.getElementById('ledger-log-payout-btn');
+    if (logBtn) logBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+
+    const allPayouts = store.data.payouts || [];
+    const list = isAdmin ? allPayouts : allPayouts.filter(p => p.partnerId === (user && user.id));
+
+    const paidTotal = list.filter(p => p.status === 'Paid').reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    const accruedTotal = isAdmin ? metrics.netDisbursableProfit : metrics.partnerAccruedDividend;
+    const pendingTotal = Math.max(0, accruedTotal - paidTotal);
+
+    const accEl = document.getElementById('payout-sum-accrued');
+    const paidEl = document.getElementById('payout-sum-paid');
+    const pendEl = document.getElementById('payout-sum-pending');
+    if (accEl) accEl.textContent = store.formatMoney(accruedTotal);
+    if (paidEl) paidEl.textContent = store.formatMoney(paidTotal);
+    if (pendEl) pendEl.textContent = store.formatMoney(pendingTotal);
+
+    const tbody = document.getElementById('payout-history-tbody');
+    if (!tbody) return;
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--ink-3); padding:1.5rem;">No payout records logged yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(p => `
+      <tr>
+        <td>${p.date || '-'}</td>
+        <td><strong>${p.partnerName || 'Partner'}</strong></td>
+        <td style="font-variant-numeric:tabular-nums;">${p.reference || '-'}</td>
+        <td><strong>${store.formatMoney(p.amount)}</strong></td>
+        <td><span class="status-badge ${p.status === 'Paid' ? 'live' : 'beta'}">${p.status}</span></td>
+        <td>${p.note || '-'}</td>
+        <td class="no-print">${isAdmin ? `<button type="button" class="btn-icon-action danger" onclick="window.deletePayout('${p.id}')">Delete</button>` : '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderCapTable() {
+    const el = document.getElementById('cap-table-container');
+    if (!el) return;
+    const partners = (store.data.users || []).filter(u => u.role === 'partner');
+    const palette = ['#0076ff', '#000b39', '#10d07f', '#0f017a', '#d97706', '#64748b'];
+    const totalAllocated = partners.reduce((s, p) => s + (Number(p.equityShare) || 0), 0);
+    const companyRetained = Math.max(0, 100 - totalAllocated);
+    const over = totalAllocated > 100;
+
+    el.innerHTML = `
+      <div class="cap-table-head">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:0.98rem;">Cap Table Allocation</strong>
+          <div style="font-size:0.78rem; color:${over ? 'var(--rose)' : 'var(--ink-3)'};">
+            ${over ? `Warning: total partner equity is ${totalAllocated.toFixed(1)}% (exceeds 100%).` : `${totalAllocated.toFixed(1)}% allocated to ${partners.length} partner(s) · ${companyRetained.toFixed(1)}% retained by Lems Technologies`}
+          </div>
+        </div>
+        <span class="tag-bubble ${over ? '' : 'emerald'}" style="${over ? 'background:var(--rose-soft); color:var(--rose);' : ''}">${totalAllocated.toFixed(1)}% / 100%</span>
+      </div>
+      <div class="cap-bar-track">
+        ${partners.map((p, i) => `<div class="cap-bar-seg" style="width:${Math.min(100, (Number(p.equityShare) || 0))}%; background:${palette[i % palette.length]};" title="${p.name}: ${p.equityShare}%"></div>`).join('')}
+        ${companyRetained > 0 ? `<div class="cap-bar-seg" style="width:${companyRetained}%; background:#d9dadf;" title="Lems Retained: ${companyRetained.toFixed(1)}%"></div>` : ''}
+      </div>
+      <div class="cap-legend">
+        ${partners.map((p, i) => `<span class="cap-legend-item"><i class="cap-swatch" style="background:${palette[i % palette.length]};"></i>${p.name} <strong>${p.equityShare}%</strong></span>`).join('')}
+        <span class="cap-legend-item"><i class="cap-swatch" style="background:#d9dadf;"></i>Company Retained <strong>${companyRetained.toFixed(1)}%</strong></span>
+      </div>
+    `;
+  }
+
+  function renderPipelinePane() {
+    const board = document.getElementById('pipeline-board-container');
+    const addBtn = document.getElementById('pipeline-add-btn');
+    const isAdmin = auth.isAdmin();
+    if (addBtn) addBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+    if (!board) return;
+
+    const stages = ['Discovery', 'In Build', 'Beta', 'Launching'];
+    const items = store.data.pipeline || [];
+
+    board.innerHTML = stages.map(stage => {
+      const stageItems = items.filter(i => i.stage === stage);
+      return `
+        <div class="pipeline-col">
+          <div class="pipeline-col__head">
+            <span class="pipeline-col__title">${stage}</span>
+            <span class="pipeline-col__count">${stageItems.length}</span>
+          </div>
+          ${stageItems.length === 0 ? `<div class="pipeline-empty">No initiatives in ${stage}.</div>` : stageItems.map(item => `
+            <div class="pipeline-card">
+              <div>
+                <div class="pipeline-card__cat">${item.category}</div>
+                <div class="pipeline-card__name">${item.name}</div>
+              </div>
+              <p class="pipeline-card__desc">${item.summary || ''}</p>
+              <div class="pipeline-card__meta">
+                <span>Target: <strong>${item.targetLaunch}</strong></span>
+                <span style="color:var(--mint-dark); font-weight:600;">${store.formatMoney(item.estMonthlyRevenue)}/mo</span>
+              </div>
+              ${isAdmin ? `
+                <div class="action-row-btns" style="margin-top:0.25rem;">
+                  <button type="button" class="btn-icon-action" onclick="window.openPipelineModal('${item.id}')">Edit</button>
+                  <button type="button" class="btn-icon-action danger" onclick="window.deletePipelineItem('${item.id}')">Delete</button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderDocumentsPane() {
+    const grid = document.getElementById('documents-grid-container');
+    const addBtn = document.getElementById('document-add-btn');
+    const isAdmin = auth.isAdmin();
+    if (addBtn) addBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+    if (!grid) return;
+
+    const docs = store.data.documents || [];
+    if (docs.length === 0) {
+      grid.innerHTML = `<div style="color:var(--ink-3); padding:2rem; text-align:center;">No documents uploaded yet.</div>`;
+      return;
+    }
+
+    grid.innerHTML = docs.map(d => `
+      <div class="doc-card">
+        <div>
+          <div class="doc-card__head">
+            <span class="tag-bubble cobalt">${d.category}</span>
+            <span style="font-size:0.74rem; color:var(--ink-3);">${d.date || ''}</span>
+          </div>
+          <h3 class="doc-card__title">${d.title}</h3>
+          <p class="doc-card__desc">${d.summary || ''}</p>
+        </div>
+        <div class="doc-card__foot">
+          <a href="${d.url || '#'}" ${d.url && d.url.startsWith('data:') ? `download="${d.fileName || d.title}"` : 'target="_blank" rel="noopener"'} class="btn-action-secondary" style="padding:0.38rem 0.8rem; font-size:0.76rem; text-decoration:none;">
+            ${d.url && d.url.startsWith('data:') ? 'Download File ↓' : 'Open Document ↗'}
+          </a>
+          ${isAdmin ? `
+            <div class="action-row-btns">
+              <button type="button" class="btn-icon-action" onclick="window.openDocumentModal('${d.id}')">Edit</button>
+              <button type="button" class="btn-icon-action danger" onclick="window.deleteDocument('${d.id}')">Delete</button>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderAuditLog() {
+    const box = document.getElementById('audit-log-container');
+    if (!box) return;
+    const logs = store.data.auditLog || [];
+    if (logs.length === 0) {
+      box.innerHTML = `<div style="color:var(--ink-3); font-size:0.84rem;">No activity recorded yet.</div>`;
+      return;
+    }
+    box.innerHTML = logs.map(l => {
+      const dt = new Date(l.timestamp);
+      const timeStr = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      return `
+        <div class="audit-item">
+          <div>
+            <div class="audit-item__text">${l.action}</div>
+            <div style="font-size:0.72rem; color:var(--ink-3);">by ${l.actor || 'Admin'}</div>
+          </div>
+          <span class="audit-item__meta">${timeStr}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function populateFxForm() {
+    const ngn = document.getElementById('fx-ngn');
+    const eur = document.getElementById('fx-eur');
+    const gbp = document.getElementById('fx-gbp');
+    if (ngn && store.data.currencies?.NGN) ngn.value = store.data.currencies.NGN.rate;
+    if (eur && store.data.currencies?.EUR) eur.value = store.data.currencies.EUR.rate;
+    if (gbp && store.data.currencies?.GBP) gbp.value = store.data.currencies.GBP.rate;
   }
 
   // --- Global Window Helpers for Modal Triggers ---
@@ -1306,6 +1826,57 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // SaaS Logo Preview & Upload Handler
+  const setSaasLogoPreview = (src) => {
+    const preview = document.getElementById('saas-logo-preview');
+    const clearBtn = document.getElementById('saas-logo-clear');
+    const dataInput = document.getElementById('saas-logo-data');
+    if (dataInput) dataInput.value = src || '';
+    if (preview) {
+      preview.innerHTML = src
+        ? `<img src="${src}" alt="Platform logo preview">`
+        : '<span>Logo</span>';
+    }
+    if (clearBtn) clearBtn.style.display = src ? 'inline-flex' : 'none';
+  };
+
+  const saasLogoFile = document.getElementById('saas-logo-file');
+  const saasLogoUrl = document.getElementById('saas-logo-url');
+  const saasLogoClear = document.getElementById('saas-logo-clear');
+
+  if (saasLogoFile) {
+    saasLogoFile.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        alert('Please choose a logo image smaller than 2 MB.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (saasLogoUrl) saasLogoUrl.value = '';
+        setSaasLogoPreview(String(reader.result || ''));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (saasLogoUrl) {
+    saasLogoUrl.addEventListener('input', () => {
+      const val = saasLogoUrl.value.trim();
+      setSaasLogoPreview(val);
+    });
+  }
+
+  if (saasLogoClear) {
+    saasLogoClear.addEventListener('click', () => {
+      if (saasLogoFile) saasLogoFile.value = '';
+      if (saasLogoUrl) saasLogoUrl.value = '';
+      setSaasLogoPreview('');
+    });
+  }
+
   // SaaS
   window.openCreateSaasModal = function () {
     activeEditSaasId = null;
@@ -1314,6 +1885,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('saas-status').value = 'live';
     document.getElementById('saas-uptime').value = '99.98% uptime';
     document.getElementById('saas-growth').value = '+15% MoM';
+    if (saasLogoFile) saasLogoFile.value = '';
+    if (saasLogoUrl) saasLogoUrl.value = '';
+    setSaasLogoPreview('');
     saasModal.classList.add('active');
   };
 
@@ -1331,6 +1905,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('saas-users').value = saas.activeUsers || 0;
     document.getElementById('saas-uptime').value = saas.uptime || '';
     document.getElementById('saas-growth').value = saas.growthRate || '';
+    if (saasLogoFile) saasLogoFile.value = '';
+    const existingLogo = saas.logo || '';
+    if (saasLogoUrl) saasLogoUrl.value = existingLogo.startsWith('data:') ? '' : existingLogo;
+    setSaasLogoPreview(existingLogo);
 
     saasModal.classList.add('active');
   };
@@ -1350,8 +1928,180 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.openAnnouncementModal = function () {
+    activeEditAnnId = null;
+    const titleEl = document.getElementById('ann-modal-title');
+    if (titleEl) titleEl.textContent = 'Post Executive Bulletin';
+    announcementForm.reset();
+    const pinEl = document.getElementById('ann-pinned');
+    if (pinEl) pinEl.checked = false;
     announcementModal.classList.add('active');
   };
+
+  window.openEditAnnouncementModal = function (id) {
+    const ann = (store.data.announcements || []).find(a => a.id === id);
+    if (!ann) return;
+    activeEditAnnId = id;
+    const titleEl = document.getElementById('ann-modal-title');
+    if (titleEl) titleEl.textContent = 'Edit Executive Bulletin';
+    document.getElementById('ann-title').value = ann.title || '';
+    document.getElementById('ann-category').value = ann.category || 'FINANCIAL MILESTONE';
+    document.getElementById('ann-body').value = ann.body || '';
+    const pinEl = document.getElementById('ann-pinned');
+    if (pinEl) pinEl.checked = Boolean(ann.isPinned);
+    announcementModal.classList.add('active');
+  };
+
+  window.togglePinAnnouncement = function (id) {
+    store.togglePinAnnouncement(id);
+    renderAllPanes();
+  };
+
+  window.deleteAnnouncement = function (id) {
+    if (confirm('Delete this executive bulletin?')) {
+      store.deleteAnnouncement(id);
+      renderAllPanes();
+    }
+  };
+
+  window.openPayoutModal = function () {
+    const modal = document.getElementById('payout-modal');
+    const select = document.getElementById('pay-partner');
+    const dateInput = document.getElementById('pay-date');
+    if (select) {
+      const partners = (store.data.users || []).filter(u => u.role === 'partner');
+      select.innerHTML = partners.map(p => `<option value="${p.id}">${p.name} (${p.equityShare}%)</option>`).join('');
+    }
+    if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+    if (modal) modal.classList.add('active');
+  };
+
+  window.deletePayout = function (id) {
+    if (confirm('Remove this payout record?')) {
+      store.deletePayout(id);
+      renderAllPanes();
+    }
+  };
+
+  window.openDocumentModal = function (id) {
+    const modal = document.getElementById('document-modal');
+    const form = document.getElementById('document-form');
+    const titleEl = document.getElementById('doc-modal-title');
+    if (!modal || !form) return;
+    if (id) {
+      const doc = (store.data.documents || []).find(d => d.id === id);
+      if (!doc) return;
+      activeEditDocId = id;
+      if (titleEl) titleEl.textContent = 'Edit Document';
+      document.getElementById('doc-title').value = doc.title || '';
+      document.getElementById('doc-category').value = doc.category || 'Quarterly Report';
+      document.getElementById('doc-date').value = doc.date || '';
+      document.getElementById('doc-url').value = doc.url || '';
+      document.getElementById('doc-summary').value = doc.summary || '';
+    } else {
+      activeEditDocId = null;
+      if (titleEl) titleEl.textContent = 'Add Investor Document';
+      form.reset();
+      document.getElementById('doc-date').value = new Date().toISOString().slice(0, 10);
+    }
+    modal.classList.add('active');
+  };
+
+  window.deleteDocument = function (id) {
+    if (confirm('Delete this document from the vault?')) {
+      store.deleteDocument(id);
+      renderAllPanes();
+    }
+  };
+
+  window.openPipelineModal = function (id) {
+    const modal = document.getElementById('pipeline-modal');
+    const form = document.getElementById('pipeline-form');
+    const titleEl = document.getElementById('pipe-modal-title');
+    if (!modal || !form) return;
+    if (id) {
+      const item = (store.data.pipeline || []).find(i => i.id === id);
+      if (!item) return;
+      activeEditPipeId = id;
+      if (titleEl) titleEl.textContent = `Edit Initiative: ${item.name}`;
+      document.getElementById('pipe-name').value = item.name || '';
+      document.getElementById('pipe-category').value = item.category || '';
+      document.getElementById('pipe-stage').value = item.stage || 'Discovery';
+      document.getElementById('pipe-launch').value = item.targetLaunch || '';
+      document.getElementById('pipe-rev').value = item.estMonthlyRevenue || 0;
+      document.getElementById('pipe-summary').value = item.summary || '';
+    } else {
+      activeEditPipeId = null;
+      if (titleEl) titleEl.textContent = 'Add Pipeline Initiative';
+      form.reset();
+    }
+    modal.classList.add('active');
+  };
+
+  window.deletePipelineItem = function (id) {
+    if (confirm('Delete this roadmap initiative?')) {
+      store.deletePipelineItem(id);
+      renderAllPanes();
+    }
+  };
+
+  window.openBlogModal = function (id) {
+    const modal = document.getElementById('blog-modal');
+    const form = document.getElementById('blog-form');
+    const titleEl = document.getElementById('blog-modal-title');
+    if (!modal || !form) return;
+    if (id) {
+      const post = (store.data.blogPosts || []).find(p => p.id === id);
+      if (!post) return;
+      activeEditBlogId = id;
+      if (titleEl) titleEl.textContent = 'Edit Blog Post';
+      document.getElementById('blog-title').value = post.title || '';
+      document.getElementById('blog-category').value = post.category || 'Engineering';
+      document.getElementById('blog-date').value = post.dateLabel || '';
+      document.getElementById('blog-excerpt').value = post.excerpt || '';
+      document.getElementById('blog-link-label').value = post.linkLabel || '';
+      document.getElementById('blog-link-url').value = post.linkUrl || '';
+      document.getElementById('blog-published').checked = post.published !== false;
+      document.getElementById('blog-featured').checked = Boolean(post.featured);
+      const urlInput = document.getElementById('blog-image-url');
+      if (urlInput) urlInput.value = (post.image || '').startsWith('data:') ? '' : (post.image || '');
+      if (window.__setBlogImgPreview) window.__setBlogImgPreview(post.image || '');
+    } else {
+      activeEditBlogId = null;
+      if (titleEl) titleEl.textContent = 'Add Website Blog Post';
+      form.reset();
+      document.getElementById('blog-date').value = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      document.getElementById('blog-published').checked = true;
+      document.getElementById('blog-featured').checked = true;
+      if (window.__setBlogImgPreview) window.__setBlogImgPreview('images/site/news-1.jpg');
+    }
+    modal.classList.add('active');
+  };
+
+  window.deleteBlogPost = function (id) {
+    if (confirm('Delete this blog post? It will also be removed from the main website.')) {
+      store.deleteBlogPost(id);
+      renderAllPanes();
+    }
+  };
+
+  // Mobile sidebar drawer toggle
+  const portalMenuBtn = document.getElementById('portal-menu-btn');
+  const portalSidebar = document.getElementById('portal-sidebar');
+  const portalBackdrop = document.getElementById('portal-backdrop');
+  if (portalMenuBtn && portalSidebar && portalBackdrop) {
+    const closeDrawer = () => {
+      portalSidebar.classList.remove('open');
+      portalBackdrop.classList.remove('open');
+    };
+    portalMenuBtn.addEventListener('click', () => {
+      portalSidebar.classList.add('open');
+      portalBackdrop.classList.add('open');
+    });
+    portalBackdrop.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.sidebar .nav-item').forEach((item) => {
+      item.addEventListener('click', closeDrawer);
+    });
+  }
 
   init();
 });

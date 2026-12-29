@@ -1,2 +1,4 @@
-/partners   /partners/index.html   200
-/partners/* /partners/index.html   200
+/partners     /partners/index.html    200
+/partners/*   /partners/index.html    200
+/blog-admin   /blog-admin/index.html  200
+/blog-admin/* /blog-admin/index.html  200

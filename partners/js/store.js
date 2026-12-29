@@ -293,6 +293,149 @@ const defaultStoreData = {
       isPinned: false,
       body: 'FleetPilot AI secured 29 enterprise fleet contracts with an average contract value of $4,200 per deployment. Early feedback indicates high renewal rates and cross-sell potential with our PayBridge payment gateway.'
     }
+  ],
+  payouts: [
+    {
+      id: 'pay_1',
+      partnerId: 'usr_apex',
+      partnerName: 'Apex Capital Ventures',
+      amount: 14500,
+      date: '2026-09-30',
+      reference: 'LT-DIV-2026-Q3-01',
+      status: 'Paid',
+      note: 'Q3 2026 quarterly dividend distribution'
+    },
+    {
+      id: 'pay_2',
+      partnerId: 'usr_helios',
+      partnerName: 'Helios Venture Partners',
+      amount: 9280,
+      date: '2026-09-30',
+      reference: 'LT-DIV-2026-Q3-02',
+      status: 'Paid',
+      note: 'Q3 2026 quarterly dividend distribution'
+    },
+    {
+      id: 'pay_3',
+      partnerId: 'usr_david',
+      partnerName: 'David Okafor',
+      amount: 5800,
+      date: '2026-10-04',
+      reference: 'LT-DIV-2026-Q3-03',
+      status: 'Processing',
+      note: 'Wire scheduled for settlement'
+    }
+  ],
+  documents: [
+    {
+      id: 'doc_1',
+      title: 'Q3 2026 Investor Performance Report',
+      category: 'Quarterly Report',
+      date: '2026-10-05',
+      url: 'https://lemstechnologies.com.ng',
+      summary: 'Audited summary of software licensing sales, SaaS MRR expansion, and distributable margin pool.'
+    },
+    {
+      id: 'doc_2',
+      title: 'Partner Equity & Dividend Framework MOU',
+      category: 'MOU',
+      date: '2026-01-15',
+      url: 'https://lemstechnologies.com.ng',
+      summary: 'Master memorandum outlining equity stakes, operational reserve policy, and quarterly disbursement schedules.'
+    },
+    {
+      id: 'doc_3',
+      title: 'Lems Technologies Venture Pitch Deck (2026)',
+      category: 'Pitch Deck',
+      date: '2026-07-20',
+      url: 'https://lemstechnologies.com.ng',
+      summary: 'Updated product suite roadmap, market sizing across West Africa, and FY2027 growth projections.'
+    }
+  ],
+  pipeline: [
+    {
+      id: 'pipe_1',
+      name: 'AgroLedger OS',
+      category: 'Agriculture & Supply Chain',
+      stage: 'In Build',
+      targetLaunch: 'Q1 2027',
+      estMonthlyRevenue: 8500,
+      summary: 'Farm cooperative ERP, harvest tracking, and buyer settlement rails.'
+    },
+    {
+      id: 'pipe_2',
+      name: 'CarePulse EHR',
+      category: 'Healthcare',
+      stage: 'Beta',
+      targetLaunch: 'Q1 2027',
+      estMonthlyRevenue: 12000,
+      summary: 'Multi-clinic patient records, HMO claims automation, and telemedicine scheduling.'
+    },
+    {
+      id: 'pipe_3',
+      name: 'PayDex Treasury API',
+      category: 'Fintech',
+      stage: 'Launching',
+      targetLaunch: 'Q4 2026',
+      estMonthlyRevenue: 18000,
+      summary: 'Automated cross-border reconciliation and multi-currency payouts for enterprise teams.'
+    },
+    {
+      id: 'pipe_4',
+      name: 'CivicTax Portal v2',
+      category: 'Government',
+      stage: 'Discovery',
+      targetLaunch: 'Q2 2027',
+      estMonthlyRevenue: 15000,
+      summary: 'Self-service municipal revenue collection and compliance dashboard.'
+    }
+  ],
+  lastUpdated: new Date().toISOString(),
+  auditLog: [
+    {
+      id: 'aud_1',
+      action: 'Initialized Q4 2026 financial snapshot & portfolio metrics',
+      actor: 'Admin',
+      timestamp: new Date().toISOString()
+    }
+  ],
+  blogPosts: [
+    {
+      id: 'blog_1',
+      category: 'Engineering',
+      dateLabel: 'Nov 2026',
+      title: 'Designing payment and settlement systems for 99.9% uptime across West Africa',
+      excerpt: 'How idempotency keys, circuit breakers and regional observability keep transaction success rates high under peak load.',
+      image: 'images/site/news-1.jpg',
+      linkLabel: 'Discuss this topic →',
+      linkUrl: '/contact',
+      published: true,
+      featured: true
+    },
+    {
+      id: 'blog_2',
+      category: 'Product',
+      dateLabel: 'Nov 2026',
+      title: 'Introducing the Lems Technologies Partners & Investors Portal',
+      excerpt: 'Real-time visibility into onboarded software products, active SaaS fleet metrics, profit margins and equity dividend statements.',
+      image: 'images/site/news-2.jpg',
+      linkLabel: 'Open Partners Portal →',
+      linkUrl: '/partners',
+      published: true,
+      featured: true
+    },
+    {
+      id: 'blog_3',
+      category: 'Cloud',
+      dateLabel: 'Oct 2026',
+      title: 'Why enterprises are moving from legacy hosting to automated cloud platforms',
+      excerpt: 'Cutting deployment risk, improving disaster recovery and lowering infrastructure overhead with modern DevOps workflows.',
+      image: 'images/site/news-3.jpg',
+      linkLabel: 'Book a cloud audit →',
+      linkUrl: 'https://calendly.com/lemstech/30min',
+      published: true,
+      featured: true
+    }
   ]
 };
 
@@ -306,7 +449,15 @@ class Store {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        return JSON.parse(stored);
+        const parsed = JSON.parse(stored);
+        // Backwards-compatible hydration for new collections
+        if (!Array.isArray(parsed.payouts)) parsed.payouts = JSON.parse(JSON.stringify(defaultStoreData.payouts));
+        if (!Array.isArray(parsed.documents)) parsed.documents = JSON.parse(JSON.stringify(defaultStoreData.documents));
+        if (!Array.isArray(parsed.pipeline)) parsed.pipeline = JSON.parse(JSON.stringify(defaultStoreData.pipeline));
+        if (!Array.isArray(parsed.auditLog)) parsed.auditLog = JSON.parse(JSON.stringify(defaultStoreData.auditLog));
+        if (!Array.isArray(parsed.blogPosts)) parsed.blogPosts = JSON.parse(JSON.stringify(defaultStoreData.blogPosts));
+        if (!parsed.lastUpdated) parsed.lastUpdated = new Date().toISOString();
+        return parsed;
       }
     } catch (e) {
       console.warn('Could not read from localStorage, using default store.');
@@ -315,10 +466,25 @@ class Store {
     return JSON.parse(JSON.stringify(defaultStoreData));
   }
 
-  saveData(data) {
+  saveData(data, logMessage) {
     this.data = data || this.data;
+    this.data.lastUpdated = new Date().toISOString();
+    if (logMessage) {
+      if (!Array.isArray(this.data.auditLog)) this.data.auditLog = [];
+      this.data.auditLog.unshift({
+        id: 'aud_' + Date.now(),
+        action: logMessage,
+        actor: (this.currentUser && this.currentUser.name) || 'Admin',
+        timestamp: this.data.lastUpdated
+      });
+      this.data.auditLog = this.data.auditLog.slice(0, 25);
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+      // Mirror published blog posts for instant homepage / insights sync in static mode
+      if (Array.isArray(this.data.blogPosts)) {
+        localStorage.setItem('lems_public_blog_posts', JSON.stringify(this.data.blogPosts));
+      }
     } catch (e) {
       console.error('Failed to persist store:', e);
     }
@@ -574,7 +740,7 @@ class Store {
 
   // --- Full CRUD for SaaS Products ---
 
-  addSaas({ name, tagline, status, url, mrr, activeUsers, uptime, growthRate }) {
+  addSaas({ name, tagline, status, url, mrr, activeUsers, uptime, growthRate, logo }) {
     const mrrVal = Number(mrr) || 0;
     const arrVal = mrrVal * 12;
 
@@ -584,6 +750,7 @@ class Store {
       tagline: (tagline || 'Lems Technologies SaaS Asset').trim(),
       status: status || 'live', // live, scaling, beta, development, maintenance
       url: (url || 'https://lemstechnologies.com').trim(),
+      logo: (logo || '').trim(),
       mrr: mrrVal,
       arr: arrVal,
       activeUsers: Number(activeUsers) || 0,
@@ -608,6 +775,7 @@ class Store {
         tagline: updates.tagline !== undefined ? updates.tagline.trim() : saas.tagline,
         status: updates.status !== undefined ? updates.status : saas.status,
         url: updates.url !== undefined ? updates.url.trim() : saas.url,
+        logo: updates.logo !== undefined ? updates.logo.trim() : (saas.logo || ''),
         activeUsers: updates.activeUsers !== undefined ? Number(updates.activeUsers) : saas.activeUsers,
         uptime: updates.uptime !== undefined ? updates.uptime.trim() : saas.uptime,
         growthRate: updates.growthRate !== undefined ? updates.growthRate.trim() : saas.growthRate,
@@ -633,11 +801,25 @@ class Store {
     if (fiscalPeriod) {
       this.data.financials.fiscalPeriod = fiscalPeriod.trim();
     }
-    this.saveData();
+    this.saveData(this.data, `Updated global financials (Reserve ${this.data.financials.retainedEarningsPercentage}%, ${this.data.financials.fiscalPeriod})`);
   }
 
-  // --- Announcements ---
-  addAnnouncement({ title, body, category }) {
+  updateExchangeRates({ NGN, EUR, GBP }) {
+    if (!this.data.currencies) return;
+    if (NGN !== undefined && Number(NGN) > 0 && this.data.currencies.NGN) {
+      this.data.currencies.NGN.rate = Number(NGN);
+    }
+    if (EUR !== undefined && Number(EUR) > 0 && this.data.currencies.EUR) {
+      this.data.currencies.EUR.rate = Number(EUR);
+    }
+    if (GBP !== undefined && Number(GBP) > 0 && this.data.currencies.GBP) {
+      this.data.currencies.GBP.rate = Number(GBP);
+    }
+    this.saveData(this.data, `Updated FX rates (NGN ${this.data.currencies.NGN?.rate}, EUR ${this.data.currencies.EUR?.rate}, GBP ${this.data.currencies.GBP?.rate})`);
+  }
+
+  // --- Announcements (Full CRUD) ---
+  addAnnouncement({ title, body, category, isPinned }) {
     const newAnn = {
       id: 'ann_' + Date.now(),
       title: title.trim(),
@@ -647,12 +829,205 @@ class Store {
       author: 'Lems Technologies Executive Board',
       authorRole: 'Office of the Managing Director',
       readTime: '2 min read',
-      isPinned: false,
+      isPinned: Boolean(isPinned),
       date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
     };
     this.data.announcements.unshift(newAnn);
-    this.saveData();
+    this.saveData(this.data, `Published bulletin: "${newAnn.title}"`);
     return newAnn;
+  }
+
+  updateAnnouncement(id, updates) {
+    const idx = this.data.announcements.findIndex(a => a.id === id);
+    if (idx === -1) return null;
+    const prev = this.data.announcements[idx];
+    this.data.announcements[idx] = {
+      ...prev,
+      title: updates.title !== undefined ? updates.title.trim() : prev.title,
+      body: updates.body !== undefined ? updates.body.trim() : prev.body,
+      category: updates.category !== undefined ? updates.category.toUpperCase() : prev.category,
+      isPinned: updates.isPinned !== undefined ? Boolean(updates.isPinned) : prev.isPinned
+    };
+    this.saveData(this.data, `Updated bulletin: "${this.data.announcements[idx].title}"`);
+    return this.data.announcements[idx];
+  }
+
+  togglePinAnnouncement(id) {
+    const idx = this.data.announcements.findIndex(a => a.id === id);
+    if (idx === -1) return;
+    this.data.announcements[idx].isPinned = !this.data.announcements[idx].isPinned;
+    this.saveData(this.data, `${this.data.announcements[idx].isPinned ? 'Pinned' : 'Unpinned'} bulletin: "${this.data.announcements[idx].title}"`);
+  }
+
+  deleteAnnouncement(id) {
+    const target = this.data.announcements.find(a => a.id === id);
+    this.data.announcements = this.data.announcements.filter(a => a.id !== id);
+    this.saveData(this.data, target ? `Deleted bulletin: "${target.title}"` : 'Deleted bulletin');
+  }
+
+  // --- Payout History (Admin CRUD) ---
+  addPayout({ partnerId, amount, date, reference, status, note }) {
+    const partner = this.data.users.find(u => u.id === partnerId);
+    const newPay = {
+      id: 'pay_' + Date.now(),
+      partnerId: partnerId || '',
+      partnerName: partner ? partner.name : 'Partner',
+      amount: Number(amount) || 0,
+      date: date || new Date().toISOString().slice(0, 10),
+      reference: (reference || `LT-DIV-${Date.now().toString().slice(-4)}`).trim(),
+      status: status || 'Paid',
+      note: (note || '').trim()
+    };
+    this.data.payouts.unshift(newPay);
+    this.saveData(this.data, `Logged payout (${newPay.status}) for ${newPay.partnerName}`);
+    return newPay;
+  }
+
+  deletePayout(id) {
+    this.data.payouts = this.data.payouts.filter(p => p.id !== id);
+    this.saveData(this.data, 'Removed payout record');
+  }
+
+  // --- Document Vault (Admin CRUD) ---
+  addDocument({ title, category, date, url, summary, fileName }) {
+    const newDoc = {
+      id: 'doc_' + Date.now(),
+      title: title.trim(),
+      category: category || 'Quarterly Report',
+      date: date || new Date().toISOString().slice(0, 10),
+      url: (url || '#').trim(),
+      fileName: (fileName || '').trim(),
+      summary: (summary || '').trim()
+    };
+    this.data.documents.unshift(newDoc);
+    this.saveData(this.data, `Added document: "${newDoc.title}"`);
+    return newDoc;
+  }
+
+  updateDocument(id, updates) {
+    const idx = this.data.documents.findIndex(d => d.id === id);
+    if (idx === -1) return null;
+    const prev = this.data.documents[idx];
+    this.data.documents[idx] = {
+      ...prev,
+      title: updates.title !== undefined ? updates.title.trim() : prev.title,
+      category: updates.category !== undefined ? updates.category : prev.category,
+      date: updates.date !== undefined ? updates.date : prev.date,
+      url: updates.url !== undefined ? updates.url.trim() : prev.url,
+      fileName: updates.fileName !== undefined ? updates.fileName.trim() : (prev.fileName || ''),
+      summary: updates.summary !== undefined ? updates.summary.trim() : prev.summary
+    };
+    this.saveData(this.data, `Updated document: "${this.data.documents[idx].title}"`);
+    return this.data.documents[idx];
+  }
+
+  deleteDocument(id) {
+    const target = this.data.documents.find(d => d.id === id);
+    this.data.documents = this.data.documents.filter(d => d.id !== id);
+    this.saveData(this.data, target ? `Deleted document: "${target.title}"` : 'Deleted document');
+  }
+
+  // --- Product Roadmap / Pipeline (Admin CRUD) ---
+  addPipelineItem({ name, category, stage, targetLaunch, estMonthlyRevenue, summary }) {
+    const item = {
+      id: 'pipe_' + Date.now(),
+      name: name.trim(),
+      category: (category || 'Enterprise').trim(),
+      stage: stage || 'Discovery',
+      targetLaunch: (targetLaunch || 'TBD').trim(),
+      estMonthlyRevenue: Number(estMonthlyRevenue) || 0,
+      summary: (summary || '').trim()
+    };
+    this.data.pipeline.unshift(item);
+    this.saveData(this.data, `Added pipeline item: "${item.name}"`);
+    return item;
+  }
+
+  updatePipelineItem(id, updates) {
+    const idx = this.data.pipeline.findIndex(p => p.id === id);
+    if (idx === -1) return null;
+    const prev = this.data.pipeline[idx];
+    this.data.pipeline[idx] = {
+      ...prev,
+      name: updates.name !== undefined ? updates.name.trim() : prev.name,
+      category: updates.category !== undefined ? updates.category.trim() : prev.category,
+      stage: updates.stage !== undefined ? updates.stage : prev.stage,
+      targetLaunch: updates.targetLaunch !== undefined ? updates.targetLaunch.trim() : prev.targetLaunch,
+      estMonthlyRevenue: updates.estMonthlyRevenue !== undefined ? Number(updates.estMonthlyRevenue) : prev.estMonthlyRevenue,
+      summary: updates.summary !== undefined ? updates.summary.trim() : prev.summary
+    };
+    this.saveData(this.data, `Updated pipeline item: "${this.data.pipeline[idx].name}"`);
+    return this.data.pipeline[idx];
+  }
+
+  deletePipelineItem(id) {
+    const target = this.data.pipeline.find(p => p.id === id);
+    this.data.pipeline = this.data.pipeline.filter(p => p.id !== id);
+    this.saveData(this.data, target ? `Deleted pipeline item: "${target.name}"` : 'Deleted pipeline item');
+  }
+
+  // --- Blog / Insights CMS (Syncs to Homepage & /insights) ---
+  syncBlogToCloud() {
+    if (window.LemsConfig && window.LemsConfig.isLive && window.LemsConfig.db) {
+      try {
+        window.LemsConfig.db.collection('publicContent').doc('blogPosts').set({
+          posts: this.data.blogPosts,
+          updatedAt: new Date().toISOString()
+        });
+      } catch (e) {
+        console.warn('Could not sync blog posts to Firestore:', e);
+      }
+    }
+  }
+
+  addBlogPost({ category, dateLabel, title, excerpt, image, linkLabel, linkUrl, published, featured }) {
+    const post = {
+      id: 'blog_' + Date.now(),
+      category: (category || 'Engineering').trim(),
+      dateLabel: (dateLabel || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })).trim(),
+      title: title.trim(),
+      excerpt: (excerpt || '').trim(),
+      image: (image || 'images/site/news-1.jpg').trim(),
+      linkLabel: (linkLabel || 'Read more →').trim(),
+      linkUrl: (linkUrl || '/contact').trim(),
+      published: published !== false,
+      featured: Boolean(featured)
+    };
+    if (!Array.isArray(this.data.blogPosts)) this.data.blogPosts = [];
+    this.data.blogPosts.unshift(post);
+    this.saveData(this.data, `Published blog post: "${post.title}"`);
+    this.syncBlogToCloud();
+    return post;
+  }
+
+  updateBlogPost(id, updates) {
+    if (!Array.isArray(this.data.blogPosts)) this.data.blogPosts = [];
+    const idx = this.data.blogPosts.findIndex(p => p.id === id);
+    if (idx === -1) return null;
+    const prev = this.data.blogPosts[idx];
+    this.data.blogPosts[idx] = {
+      ...prev,
+      category: updates.category !== undefined ? updates.category.trim() : prev.category,
+      dateLabel: updates.dateLabel !== undefined ? updates.dateLabel.trim() : prev.dateLabel,
+      title: updates.title !== undefined ? updates.title.trim() : prev.title,
+      excerpt: updates.excerpt !== undefined ? updates.excerpt.trim() : prev.excerpt,
+      image: updates.image !== undefined ? updates.image.trim() : prev.image,
+      linkLabel: updates.linkLabel !== undefined ? updates.linkLabel.trim() : prev.linkLabel,
+      linkUrl: updates.linkUrl !== undefined ? updates.linkUrl.trim() : prev.linkUrl,
+      published: updates.published !== undefined ? Boolean(updates.published) : prev.published,
+      featured: updates.featured !== undefined ? Boolean(updates.featured) : prev.featured
+    };
+    this.saveData(this.data, `Updated blog post: "${this.data.blogPosts[idx].title}"`);
+    this.syncBlogToCloud();
+    return this.data.blogPosts[idx];
+  }
+
+  deleteBlogPost(id) {
+    if (!Array.isArray(this.data.blogPosts)) return;
+    const target = this.data.blogPosts.find(p => p.id === id);
+    this.data.blogPosts = this.data.blogPosts.filter(p => p.id !== id);
+    this.saveData(this.data, target ? `Deleted blog post: "${target.title}"` : 'Deleted blog post');
+    this.syncBlogToCloud();
   }
 }
 

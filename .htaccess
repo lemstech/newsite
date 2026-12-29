@@ -1,0 +1,69 @@
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Force HTTPS (works on direct Apache and behind proxies/Cloudflare)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2. Redirect explicit .html requests to clean URLs (using THE_REQUEST to avoid loops)
+  RewriteCond %{THE_REQUEST} \s/index\.html(?:[\s?]) [NC]
+  RewriteRule ^index\.html$ / [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/partners/index\.html(?:[\s?]) [NC]
+  RewriteRule ^partners/index\.html$ /partners [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/blog-admin/index\.html(?:[\s?]) [NC]
+  RewriteRule ^blog-admin/index\.html$ /blog-admin [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/(.+?)\.html(?:[\s?]) [NC]
+  RewriteRule ^ /%1 [L,R=301]
+
+  # 3. Partners Portal & Blog Studio routing
+  RewriteRule ^partners/?$ /partners/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^partners/ /partners/index.html [L]
+
+  RewriteRule ^blog-admin/?$ /blog-admin/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog-admin/ /blog-admin/index.html [L]
+
+  # 4. Clean URLs (serve services.html when visiting /services, portfolio/caren.html when visiting /portfolio/caren)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# Proper MIME types for video, SVG, and fonts
+<IfModule mod_mime.c>
+  AddType video/webm .webm
+  AddType video/mp4 .mp4
+  AddType image/svg+xml .svg .svgz
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Browser caching for static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType video/webm "access plus 1 month"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

@@ -13,12 +13,13 @@
  */
 
 const firebaseConfig = {
-  apiKey: "", // e.g. "AIzaSy..."
-  authDomain: "", // e.g. "lems-technologies-partners.firebaseapp.com"
-  projectId: "", // e.g. "lems-technologies-partners"
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCGDW7OeXdv0YX-Ngnb-X33hG3wqBDyRew",
+  authDomain: "lems-technologies.firebaseapp.com",
+  projectId: "lems-technologies",
+  storageBucket: "lems-technologies.firebasestorage.app",
+  messagingSenderId: "756697496846",
+  appId: "1:756697496846:web:da3cf9fff9671d8d41ab5f",
+  measurementId: "G-75RKMBQVPX"
 };
 
 // Check whether live Firebase credentials have been provided
@@ -30,12 +31,18 @@ const isLiveFirebaseConfigured = Boolean(
 
 let firebaseAuth = null;
 let firestoreDb = null;
+let firebaseStorage = null;
 
 if (isLiveFirebaseConfigured && typeof firebase !== 'undefined') {
   try {
-    firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
     firebaseAuth = firebase.auth();
     firestoreDb = firebase.firestore();
+    if (typeof firebase.storage === 'function') {
+      firebaseStorage = firebase.storage();
+    }
     console.log("[Lems Technologies] Connected to Live Firebase Cloud Backend");
   } catch (err) {
     console.warn("Firebase initialization note:", err.message);
@@ -47,5 +54,6 @@ if (isLiveFirebaseConfigured && typeof firebase !== 'undefined') {
 window.LemsConfig = {
   isLive: isLiveFirebaseConfigured,
   auth: firebaseAuth,
-  db: firestoreDb
+  db: firestoreDb,
+  storage: firebaseStorage
 };
