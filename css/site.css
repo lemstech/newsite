@@ -489,15 +489,21 @@ body.loaded .site-header {
 
 .menu-toggle {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--radius);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
   color: var(--white);
   cursor: pointer;
+  transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.menu-toggle:hover,
+.menu-toggle:active {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Mobile Drawer — Modern Editorial Frosted Sheet */
@@ -706,8 +712,13 @@ body:not(.is-subpage) .site-header:not(.scrolled) .btn-portal:hover {
 
 body:not(.is-subpage) .site-header:not(.scrolled) .menu-toggle {
   color: var(--ink);
-  border-color: var(--line);
-  background: rgba(17, 18, 20, 0.04);
+  border: 0;
+  background: transparent;
+}
+
+body:not(.is-subpage) .site-header:not(.scrolled) .menu-toggle:hover,
+body:not(.is-subpage) .site-header:not(.scrolled) .menu-toggle:active {
+  background: rgba(17, 18, 20, 0.06);
 }
 
 /* ---------- Scroll-Pinned Cinema Expansion Hero ---------- */
