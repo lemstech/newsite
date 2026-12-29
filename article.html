@@ -307,14 +307,13 @@
           document.getElementById("artImg").alt = post.title || "";
           document.getElementById("artCover").style.display = "block";
         }
+        // Keep the bottom "Have a project in mind?" CTA strictly pointing to /contact
         const cta = document.getElementById("artCtaBtn");
-        if (cta && post.linkUrl) {
-          cta.href = post.linkUrl;
-          cta.textContent = post.linkLabel || "Let’s discuss your project →";
-          if (/^https?:\/\//i.test(post.linkUrl)) {
-            cta.target = "_blank";
-            cta.rel = "noopener";
-          }
+        if (cta) {
+          cta.href = "/contact";
+          cta.textContent = "Let’s discuss your project →";
+          cta.removeAttribute("target");
+          cta.removeAttribute("rel");
         }
 
         const moreGrid = document.getElementById("moreArticlesGrid");
