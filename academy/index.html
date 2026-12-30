@@ -569,6 +569,101 @@
     .wf-node { transition: opacity 0.25s ease, transform 0.3s var(--ease), border-color 0.2s ease; }
     .wf-node:hover { border-color: rgba(0, 118, 255, 0.4); }
 
+    /* Editorial Spotlight Testimonial (matches main website) */
+    .tm-stage {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+    }
+    .tm-slide {
+      display: none;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+      animation: tmFade 0.45s var(--ease);
+    }
+    .tm-slide.is-active { display: grid; }
+    @keyframes tmFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .tm-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.35vw, 1.85rem);
+      font-weight: 500;
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .tm-profile {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(1.5rem, 3vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .tm-profile img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .tm-profile b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .tm-profile span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .tm-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--line-soft);
+    }
+    .tm-dots { display: flex; gap: 0.45rem; align-items: center; }
+    .tm-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .tm-dot.active { width: 42px; background: var(--blue); }
+    .tm-arrows { display: flex; align-items: center; gap: 0.5rem; }
+    .tm-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.18s ease;
+    }
+    .tm-btn:hover { background: var(--navy-deep); border-color: var(--navy-deep); color: #ffffff; }
+    .tm-count { font-size: 0.78rem; font-weight: 600; color: var(--ink-3); margin-right: 0.45rem; font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 820px) {
+      .tm-slide.is-active { grid-template-columns: 1fr; }
+      .tm-profile { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.25rem; flex-direction: row; align-items: center; }
+      .tm-profile img { width: 56px; height: 56px; }
+    }
+
     /* Modal */
     .modal-bg {
       position: fixed;
@@ -729,32 +824,60 @@
         <button type="button" class="btn btn-primary" data-open-apply>Request Access →</button>
       </div>
 
-      <!-- Builder Outcomes / Stories -->
-      <div style="margin-top:3.5rem;">
-        <div style="margin-bottom:1.5rem;">
-          <span class="eyebrow"><b>From Builders</b></span>
-          <h3 style="font-family:var(--font-display); font-size:clamp(1.5rem,2.8vw,2rem); font-weight:600; letter-spacing:-0.03em; margin-top:0.4rem;">Built for action-takers.</h3>
+      <!-- Builder Outcomes / Editorial Spotlight Carousel (matches main site) -->
+      <div style="margin-top:4rem;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow"><b>From Builders</b></span>
+            <h3 style="font-family:var(--font-display); font-size:clamp(1.65rem,3vw,2.3rem); font-weight:600; letter-spacing:-0.03em; margin-top:0.45rem;">Built for action-takers.</h3>
+          </div>
+          <span style="font-size:0.86rem; color:var(--ink-3);">Real feedback from builders across Nigeria &amp; beyond.</span>
         </div>
-        <div class="grid-3 reveal">
-          <div class="quote-card">
-            <p>“I stopped bouncing between random tutorials. By week three I had a working WhatsApp bot demo I could actually show to business owners in Abuja.”</p>
-            <div class="quote-author">
-              <div class="quote-avatar">CN</div>
-              <div><b>Chinedu N.</b><span>Independent Automation Builder</span></div>
+
+        <div class="tm-stage reveal">
+          <div class="tm-slide is-active">
+            <p class="tm-quote">“I stopped bouncing between random YouTube tutorials. By week three I had a working WhatsApp bot demo I could actually show to business owners in Abuja.”</p>
+            <div class="tm-profile">
+              <img src="../images/testimonials/chidi-okonkwo.jpg" alt="Chinedu N." />
+              <div>
+                <b>Chinedu N.</b>
+                <span>Independent Automation Builder</span>
+              </div>
             </div>
           </div>
-          <div class="quote-card">
-            <p>“Having live reviews and clear pricing scripts made pitching feel normal. My first small retainer covered the cohort comfortably.”</p>
-            <div class="quote-author">
-              <div class="quote-avatar" style="background:var(--mint-soft); color:var(--mint-dark);">ZM</div>
-              <div><b>Zainab M.</b><span>Freelance AI Consultant</span></div>
+
+          <div class="tm-slide">
+            <p class="tm-quote">“Having live reviews and clear pricing scripts made pitching feel normal. My first small retainer covered the cohort comfortably.”</p>
+            <div class="tm-profile">
+              <img src="../images/testimonials/folashade-adebayo.jpg" alt="Zainab M." />
+              <div>
+                <b>Zainab M.</b>
+                <span>Freelance AI Consultant</span>
+              </div>
             </div>
           </div>
-          <div class="quote-card">
-            <p>“The combination of clean websites plus simple automations is an easy yes for SMEs. Clients see the time saved immediately.”</p>
-            <div class="quote-author">
-              <div class="quote-avatar" style="background:rgba(0,11,57,0.08); color:var(--navy-deep);">TA</div>
-              <div><b>Tobi A.</b><span>Digital Studio Founder</span></div>
+
+          <div class="tm-slide">
+            <p class="tm-quote">“The combination of clean websites plus simple automations is an easy yes for SMEs. Clients see the time saved immediately.”</p>
+            <div class="tm-profile">
+              <img src="../images/testimonials/babatunde-olumide.jpg" alt="Tobi A." />
+              <div>
+                <b>Tobi A.</b>
+                <span>Digital Studio Founder</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-controls">
+            <div class="tm-dots">
+              <button type="button" class="tm-dot active" data-tm="0" aria-label="Story 1"></button>
+              <button type="button" class="tm-dot" data-tm="1" aria-label="Story 2"></button>
+              <button type="button" class="tm-dot" data-tm="2" aria-label="Story 3"></button>
+            </div>
+            <div class="tm-arrows">
+              <span class="tm-count" id="tmCount">01 / 03</span>
+              <button type="button" class="tm-btn" id="tmPrev" aria-label="Previous story">←</button>
+              <button type="button" class="tm-btn" id="tmNext" aria-label="Next story">→</button>
             </div>
           </div>
         </div>
@@ -1084,6 +1207,22 @@
     } else {
       reveals.forEach((el) => el.classList.add("in"));
     }
+
+    // Editorial Testimonial Carousel
+    const tmSlides = document.querySelectorAll(".tm-slide");
+    const tmDots = document.querySelectorAll(".tm-dot");
+    const tmCount = document.getElementById("tmCount");
+    let tmIdx = 0;
+    const showTm = (i) => {
+      if (!tmSlides.length) return;
+      tmIdx = (i + tmSlides.length) % tmSlides.length;
+      tmSlides.forEach((s, k) => s.classList.toggle("is-active", k === tmIdx));
+      tmDots.forEach((d, k) => d.classList.toggle("active", k === tmIdx));
+      if (tmCount) tmCount.textContent = `0${tmIdx + 1} / 0${tmSlides.length}`;
+    };
+    document.getElementById("tmPrev")?.addEventListener("click", () => showTm(tmIdx - 1));
+    document.getElementById("tmNext")?.addEventListener("click", () => showTm(tmIdx + 1));
+    tmDots.forEach((d) => d.addEventListener("click", () => showTm(Number(d.getAttribute("data-tm")))));
 
     // Earnings estimator
     const cSlider = document.getElementById("clientsSlider");
