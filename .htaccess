@@ -14,21 +14,21 @@ Options -Indexes
   RewriteRule ^index\.html$ / [L,R=301]
 
   RewriteCond %{THE_REQUEST} \s/partners/index\.html(?:[\s?]) [NC]
-  RewriteRule ^partners/index\.html$ /partners [L,R=301]
+  RewriteRule ^partners/index\.html$ /partners/ [L,R=301]
 
   RewriteCond %{THE_REQUEST} \s/blog-admin/index\.html(?:[\s?]) [NC]
-  RewriteRule ^blog-admin/index\.html$ /blog-admin [L,R=301]
+  RewriteRule ^blog-admin/index\.html$ /blog-admin/ [L,R=301]
 
   RewriteCond %{THE_REQUEST} \s/(.+?)\.html(?:[\s?]) [NC]
   RewriteRule ^ /%1 [L,R=301]
 
-  # 3. Partners Portal & Blog Studio routing
-  RewriteRule ^partners/?$ /partners/index.html [L]
+  # 3. Partners Portal & Blog Studio routing (trailing slash keeps relative CSS/JS working everywhere)
+  RewriteRule ^partners$ /partners/ [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^partners/ /partners/index.html [L]
 
-  RewriteRule ^blog-admin/?$ /blog-admin/index.html [L]
+  RewriteRule ^blog-admin$ /blog-admin/ [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^blog-admin/ /blog-admin/index.html [L]

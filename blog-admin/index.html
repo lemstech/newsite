@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blog Studio — Lems Technologies</title>
   <meta name="robots" content="noindex,nofollow" />
-  <link rel="icon" type="image/png" href="/668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" />
-  <link rel="shortcut icon" href="/668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="/668525e68e9b4ae1b28c228f/6685262f0cc989db05f4b933_Webclip.png" />
+  <link rel="icon" type="image/png" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" />
+  <link rel="shortcut icon" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../668525e68e9b4ae1b28c228f/6685262f0cc989db05f4b933_Webclip.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -535,7 +535,7 @@
   <!-- ================= SPLIT AUTH VIEW ================= -->
   <section id="authView" class="auth-wrap">
     <div class="auth-left">
-      <a href="/"><img src="/668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" style="height:28px;" /></a>
+      <a href="/"><img src="../668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" style="height:28px;" /></a>
       <div>
         <div class="eyebrow" style="color:var(--mint);">Editorial Department</div>
         <h2>Stories worth <span>publishing.</span></h2>
@@ -570,7 +570,7 @@
     <aside id="sidebar" class="sidebar">
       <div>
         <div class="sb-head">
-          <a href="/"><img src="/668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" /></a>
+          <a href="/"><img src="../668525e68e9b4ae1b28c228f/6685431b42158cf7a5e96d8a_Logo-White.svg" alt="Lems Technologies" /></a>
           <span class="pill">Studio</span>
         </div>
 
@@ -840,8 +840,8 @@
 
     const resolveImg = (src) => {
       if (!src) return "";
-      if (src.startsWith("http") || src.startsWith("data:") || src.startsWith("/")) return src;
-      return "/" + src.replace(/^\/+/, "");
+      if (src.startsWith("http") || src.startsWith("data:")) return src;
+      return "../" + src.replace(/^\/+/, "");
     };
 
     // Compress uploaded image via canvas so inline fallback always fits Firestore (< 200KB typical)
