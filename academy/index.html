@@ -430,8 +430,14 @@
     }
     .price-val span { font-size: 0.86rem; font-weight: 400; color: var(--ink-3); }
 
-    /* FAQ */
-    .faq-list { display: grid; gap: 0.7rem; max-width: 820px; }
+    /* FAQ (balanced 2-column editorial split) */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .faq-list { display: grid; gap: 0.7rem; width: 100%; }
     details.faq {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -606,7 +612,7 @@
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .wf-nodes, .grid-3, .grid-2, .navy-grid, .steps-strip, .row-2 { grid-template-columns: 1fr; }
+      .wf-nodes, .grid-3, .grid-2, .navy-grid, .steps-strip, .faq-grid, .row-2 { grid-template-columns: 1fr; }
       .step-cell { border-right: 0; border-bottom: 1px solid var(--line); }
       .step-cell:last-child { border-bottom: 0; }
     }
@@ -909,10 +915,12 @@
 
   <!-- 06 FAQ -->
   <section class="block" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="wrap faq-grid">
+      <div style="position:sticky; top:96px;">
         <span class="eyebrow"><b>06</b> FAQ</span>
-        <h2>Before you join.</h2>
+        <h2 style="font-family:var(--font-display); font-size:clamp(2rem, 4vw, 3rem); font-weight:600; letter-spacing:-0.035em; line-height:1.06; margin:0.65rem 0 0.9rem;">Before you join.</h2>
+        <p style="color:var(--ink-2); font-size:0.98rem; line-height:1.6; max-width:34ch; margin-bottom:1.35rem;">Still have a question about the next cohort or how the academy works?</p>
+        <a href="mailto:hi@lemstechnologies.com.ng" class="btn btn-outline" style="height:42px; padding:0 1.2rem; font-size:0.84rem;">Ask admissions →</a>
       </div>
       <div class="faq-list">
         <details class="faq" open>
