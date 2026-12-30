@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lems Academy — Dashboard</title>
+  <link rel="icon" type="image/png" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/academy.css?v=11" />
+</head>
+<body>
+  <div id="backdrop" class="backdrop"></div>
+  <div id="shell" class="shell">
+    <!-- Left Sidebar (5 Core Destinations + Account Footer) -->
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <a href="index.html" class="sb-brand">
+          <img src="../images/academy/logo-dark.png" alt="Lems Academy" />
+          <span class="brand-mark"><img src="../668525e68e9b4ae1b28c228f/6687a7aef198b2d590f049fd_Logo Symbol.svg" alt="Lems" style="width:22px;height:22px;display:block;" /></span>
+        </a>
+        <nav class="sb-nav">
+          <button class="sb-item active" data-pane="today">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>
+            <span>Today</span>
+          </button>
+          <button class="sb-item" data-pane="courses">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4.5l13 7.5L6 19.5V4.5z"/></svg>
+            <span>Courses</span>
+          </button>
+          <button class="sb-item" data-pane="leads">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            <span>Client Leads</span>
+          </button>
+          <button class="sb-item" data-pane="community">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span>Community</span>
+          </button>
+          <button class="sb-item" data-pane="wins">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg>
+            <span>Wins</span>
+          </button>
+          <button class="sb-item" data-pane="leaderboard">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/></svg>
+            <span>Leaderboard</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="sb-profile-card">
+          <div id="sbAvatar" class="avatar-dark" style="width:32px;height:32px;font-size:0.78rem;">S</div>
+          <div style="min-width:0; flex:1;">
+            <strong id="sbName" style="font-size:0.82rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Student</strong>
+            <span id="sbPlan" style="font-size:0.7rem; color:var(--ink-3); font-weight:500;">Starter Builder</span>
+          </div>
+        </div>
+        <div class="sb-foot">
+          <a href="plans.html" class="sb-item">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Plans</span>
+          </a>
+          <a id="adminLink" href="admin.html" class="sb-item" style="display:none; color:var(--blue);">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            <span>Admin</span>
+          </a>
+          <button id="logoutBtn" class="sb-item">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Discord-Style Categorized Channels Panel (Only in Community) -->
+    <aside class="ch-panel" id="chPanel">
+      <h2>Community</h2>
+      <div class="ch-group-lbl">General</div>
+      <button class="ch-btn" data-ch="general"><span># general</span><span class="ch-count">4</span></button>
+      <div class="ch-group-lbl">Announcements</div>
+      <button class="ch-btn" data-ch="announcement"><span># announcement</span></button>
+      <div class="ch-group-lbl">Learning</div>
+      <button class="ch-btn" data-ch="showcase"><span># share-your-work</span><span class="ch-count">2</span></button>
+      <button class="ch-btn" data-ch="help-desk"><span># module-help</span></button>
+      <button class="ch-btn" data-ch="youtube-ai"><span># youtube-ai</span></button>
+      <div class="ch-group-lbl">Daily Action</div>
+      <button class="ch-btn" data-ch="daily-check-in"><span># daily-check-in</span></button>
+      <button class="ch-btn active" data-ch="daily-challenge"><span># daily-challenge</span></button>
+      <div class="ch-group-lbl">Getting Clients</div>
+      <button class="ch-btn" data-ch="wins-chat"><span># wins</span><span class="ch-count">1</span></button>
+      <button class="ch-btn" data-ch="outreach"><span># outreach-feedback</span></button>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button id="mobileBtn" class="mobile-btn" aria-label="Menu">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 9h16M10 15h10"/></svg>
+          </button>
+          <span id="topTitle" class="topbar-date">Today</span>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search" id="searchWrap" style="display:none;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="globalSearch" type="text" placeholder="Search courses..." />
+          </div>
+          <span id="topXpPill" class="xp-pill">0 XP</span>
+        </div>
+      </header>
+
+      <!-- PANE 1: TODAY (Calm Studio Layout: Rich Visuals + Clear Hierarchy) -->
+      <section id="pane-today" class="pane active ws-body">
+        <div class="today-studio-grid">
+          <div class="today-main-col">
+            <div class="today-hero">
+              <div class="today-hero-top">
+                <div>
+                  <div class="today-date" id="todayDateLabel">Wednesday, 30 December</div>
+                  <h1 id="greetTitle">Good morning, Student</h1>
+                  <p id="nextLessonMeta">Next lesson ready to play.</p>
+                </div>
+                <button id="heroResumeBtn" type="button" class="btn btn-white">Resume lesson →</button>
+              </div>
+              <div class="today-prog">
+                <div class="today-prog-track"><span id="heroProgBar" style="width:0%"></span></div>
+                <span id="heroProgText">0 of 0 episodes completed</span>
+              </div>
+            </div>
+
+            <div class="sec-row" style="margin-top:0.2rem;">
+              <h3>Continue learning</h3>
+              <button type="button" onclick="switchPane('courses')">All courses →</button>
+            </div>
+            <div id="todayContinueBox"></div>
+
+            <div class="card today-challenge-card">
+              <div style="display:flex; align-items:flex-start; gap:0.95rem;">
+                <div class="today-ch-ic">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                  <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                    <span class="focus-label" style="color:var(--blue);">Today’s challenge</span>
+                    <span class="badge">+50 XP</span>
+                  </div>
+                  <strong id="chTitle" class="focus-title">Build a 3-Step Lead Reply Flow</strong>
+                  <p id="chSub" class="focus-desc" style="margin-top:0.25rem;"></p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" onclick="openCommunityChannel('daily-challenge')">Open →</button>
+            </div>
+
+            <div class="today-quick-grid">
+              <div class="quick-tile" onclick="switchPane('leads')">
+                <div>
+                  <strong id="quickLeadsTitle">Client leads</strong>
+                  <span id="quickLeadsSub">3 open opportunities</span>
+                </div>
+                <span style="color:var(--blue); font-size:0.85rem; font-weight:600;">Browse →</span>
+              </div>
+              <div class="quick-tile" onclick="openLatestCertificate()">
+                <div>
+                  <strong id="quickCertTitle">Certificates</strong>
+                  <span id="quickCertSub">1 ready to view</span>
+                </div>
+                <span style="color:var(--blue); font-size:0.85rem; font-weight:600;">View →</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="today-rail">
+            <div class="card focus-card">
+              <div class="focus-head">
+                <span class="focus-label">Daily check-in</span>
+                <strong id="streakText" class="focus-metric">5 day streak</strong>
+              </div>
+              <div class="days-row days-row-light" id="daysRow"></div>
+              <button type="button" id="checkInBtn" class="btn btn-outline btn-sm" style="width:100%;">Checked in today</button>
+            </div>
+
+            <div class="card">
+              <div class="focus-label" style="margin-bottom:0.85rem;">Your progress</div>
+              <div class="progress-ring-wrap">
+                <svg width="72" height="72" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r="29" fill="none" stroke="#e9edf5" stroke-width="6.5"></circle>
+                  <circle id="ringArc" cx="36" cy="36" r="29" fill="none" stroke="#0076ff" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="182" stroke-dashoffset="182" transform="rotate(-90 36 36)"></circle>
+                  <text id="ringPct" x="36" y="41" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="14" fill="#000b39">0%</text>
+                </svg>
+                <div>
+                  <strong id="ringTitle" style="font-family:var(--font-display); font-size:0.96rem; display:block; color:var(--navy-deep);">Keep building</strong>
+                  <span id="ringSub" style="font-size:0.8rem; color:var(--ink-2);">0 of 0 episodes</span>
+                  <div id="ringCourses" style="font-size:0.74rem; color:var(--ink-3); margin-top:2px;">0 of 0 courses unlocked</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="focus-head" style="margin-bottom:0.45rem;">
+                <span class="focus-label">Next live session</span>
+                <span class="badge mint"><span class="live-dot" style="width:6px;height:6px;"></span> SAT</span>
+              </div>
+              <strong style="font-family:var(--font-display); font-size:0.98rem; display:block; color:var(--navy-deep);">Live AI Workflow Build</strong>
+              <p style="font-size:0.82rem; color:var(--ink-2); margin:0.2rem 0 0.85rem;">Saturday, 7:00 PM WAT</p>
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="openCommunityChannel('announcement')">Session link →</button>
+            </div>
+
+            <div class="card" id="todayWinCard"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PANE 2: COURSES (Grouped: Your Courses / Available to Unlock) -->
+      <section id="pane-courses" class="pane ws-body">
+        <div id="coursesOverview">
+          <div class="page-head">
+            <div>
+              <h1>Your courses</h1>
+              <p id="coursesMeta">Courses included in your plan.</p>
+            </div>
+            <a href="plans.html" class="btn btn-outline btn-sm">Compare plans</a>
+          </div>
+          <div id="unlockedGrid" class="courses-grid"></div>
+
+          <div id="lockedSection" style="margin-top:2.4rem;">
+            <div class="page-head">
+              <div>
+                <h2 style="font-family:var(--font-display); font-size:1.2rem; font-weight:700; color:var(--navy-deep);">Available to unlock</h2>
+                <p>Upgrade your plan or unlock any track individually.</p>
+              </div>
+            </div>
+            <div id="lockedGrid" class="courses-grid"></div>
+          </div>
+        </div>
+
+        <!-- Course Detail (Grouped Collapsible Modules) -->
+        <div id="courseDetail" style="display:none; max-width:920px; margin:0 auto;">
+          <div class="detail-top">
+            <button class="btn btn-outline btn-sm" onclick="showCoursesOverview()">‹ Courses</button>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <button id="cdCertBtn" type="button" class="btn btn-mint btn-sm" style="display:none;">View certificate</button>
+              <span id="cdCount" style="font-size:0.8rem; color:var(--ink-3); font-weight:500;"></span>
+            </div>
+          </div>
+          <div style="margin-bottom:1.5rem;">
+            <h1 id="cdTitle" style="font-family:var(--font-display); font-size:1.85rem; font-weight:800; letter-spacing:-0.03em; color:var(--navy-deep);"></h1>
+            <p id="cdSub" style="color:var(--ink-2); font-size:0.94rem; margin-top:4px; max-width:680px;"></p>
+          </div>
+          <div id="cdModules"></div>
+        </div>
+
+        <!-- Episode Player -->
+        <div id="episodePlayer" style="display:none; max-width:1120px; margin:0 auto;">
+          <button class="btn btn-outline btn-sm" style="margin-bottom:1.15rem;" id="epBackBtn">‹ Back to course</button>
+          <div class="player-grid">
+            <div>
+              <div class="video-stage">
+                <img src="../images/academy/logo-white.png" alt="Lems Academy" style="height:26px;" />
+                <div class="waveform" id="waveAnim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div id="plTitleOverlay" style="font-family:var(--font-display); font-size:1.25rem; font-weight:700; text-align:center;"></div>
+                <div class="player-bar">
+                  <button type="button" id="playToggle" style="background:rgba(255,255,255,0.16);border:0;color:#fff;cursor:pointer;font-size:0.82rem;width:28px;height:28px;border-radius:50%;">❚❚</button>
+                  <span id="plTime">0:12 / 1:00</span>
+                  <div class="player-track"><span style="width:28%;"></span></div>
+                </div>
+              </div>
+              <div class="card" style="margin-top:1.1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+                  <div>
+                    <div id="plCrumb" style="font-size:0.78rem; color:var(--blue); font-weight:600;"></div>
+                    <h2 id="plTitle" style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-top:2px; color:var(--navy-deep);"></h2>
+                  </div>
+                  <div style="display:flex; gap:0.5rem;">
+                    <button id="markCompleteBtn" class="btn btn-primary btn-sm">Mark complete</button>
+                    <button id="nextEpBtn" class="btn btn-outline btn-sm">Next →</button>
+                  </div>
+                </div>
+                <div class="pl-tabs">
+                  <button type="button" class="pl-tab active" data-pltab="overview">Overview</button>
+                  <button type="button" class="pl-tab" data-pltab="resources">Resources</button>
+                  <button type="button" class="pl-tab" data-pltab="notes">My notes</button>
+                </div>
+                <div id="plTabOverview">
+                  <p id="plDesc" style="font-size:0.92rem; color:var(--ink-2); line-height:1.68;"></p>
+                </div>
+                <div id="plTabResources" style="display:none;"></div>
+                <div id="plTabNotes" style="display:none;">
+                  <textarea id="lessonNoteInput" class="input" rows="4" placeholder="Save key takeaways, prompts, or client ideas from this lesson..."></textarea>
+                  <div style="display:flex; justify-content:flex-end; margin-top:0.6rem;">
+                    <button type="button" id="saveNoteBtn" class="btn btn-dark btn-sm">Save notes</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="focus-label" style="margin-bottom:0.75rem;">In this course</div>
+              <div id="plList" style="display:grid; gap:0.25rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE: CLIENT LEADS BOARD -->
+      <section id="pane-leads" class="pane ws-body ws-narrow">
+        <div class="page-head">
+          <div>
+            <h1>Client leads</h1>
+            <p>Paid automation projects posted for active Lems Academy builders.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('calcModal').classList.add('open')">Pricing calculator</button>
+        </div>
+        <div id="leadsList" class="leads-list"></div>
+      </section>
+
+      <!-- PANE 3: COMMUNITY -->
+      <section id="pane-community" class="pane">
+        <div class="comm-wrap">
+          <div class="comm-banner">
+            <span id="commDesc">Daily automation challenge — ship a workflow and drop your proof for +50 XP.</span>
+          </div>
+          <div id="commFeed" class="comm-feed"></div>
+          <div class="comm-composer-wrap">
+            <form id="commForm" class="comm-composer">
+              <input id="commInput" placeholder="Write a message..." required />
+              <button type="submit" class="send-btn" aria-label="Send">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE 4: WINS (Clean Single-Column Chronological Feed) -->
+      <section id="pane-wins" class="pane ws-body ws-narrow">
+        <div class="page-head">
+          <div>
+            <h1>Student wins</h1>
+            <p>Verified milestones, client launches, and cohort progress.</p>
+          </div>
+          <button class="btn btn-dark btn-sm" onclick="document.getElementById('winModal').classList.add('open')">Share a win</button>
+        </div>
+        <div class="filter-bar" id="winsFilterBar" style="margin-bottom:1.1rem;">
+          <button type="button" class="filter-pill active" data-wfilter="all">All wins</button>
+          <button type="button" class="filter-pill" data-wfilter="Client win">Client wins</button>
+          <button type="button" class="filter-pill" data-wfilter="Milestone">Milestones</button>
+        </div>
+        <div id="winsList" class="wins-feed"></div>
+      </section>
+
+      <!-- PANE 5: LEADERBOARD -->
+      <section id="pane-leaderboard" class="pane ws-body ws-narrow">
+        <div class="page-head">
+          <div>
+            <h1>Leaderboard</h1>
+            <p>Ranked by consistency, completed episodes, and shipped wins.</p>
+          </div>
+        </div>
+        <div id="podiumGrid" class="podium-grid"></div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Rank</th><th>Member</th><th>Streak</th><th>Episodes</th><th>XP</th></tr></thead>
+              <tbody id="leaderBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- UNLOCK COURSE MODAL -->
+  <div id="unlockModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Unlock course</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('unlockModal')">×</button>
+      </div>
+      <p id="umDesc" style="font-size:0.9rem; color:var(--ink-2); margin-bottom:1rem;"></p>
+      <div style="background:var(--blue-soft); padding:0.85rem 1rem; border-radius:12px; font-size:0.84rem; color:var(--navy-deep);">
+        <a href="plans.html" style="color:var(--blue); font-weight:600; text-decoration:underline;">Compare bundle plans</a> to unlock multiple courses for less.
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('unlockModal')">Cancel</button>
+        <button type="button" id="confirmUnlockBtn" class="btn btn-primary">Unlock course →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE A WIN MODAL -->
+  <div id="winModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Share a win</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('winModal')">×</button>
+      </div>
+      <form id="winForm">
+        <div class="field">
+          <label>Category</label>
+          <select id="winCat" class="input">
+            <option value="Client win">Client win</option>
+            <option value="Milestone">Milestone</option>
+          </select>
+        </div>
+        <div class="field"><label>Headline</label><input id="winTitle" class="input" placeholder="e.g. Closed my first ₦350k client" required /></div>
+        <div class="field"><label>Short story</label><textarea id="winBody" class="input" rows="3" placeholder="How did you build or land it?" required></textarea></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('winModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Post win (+30 XP)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL -->
+  <div id="certModal" class="modal-bg">
+    <div class="modal wide">
+      <div class="modal-top">
+        <h3>Course certificate</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('certModal')">×</button>
+      </div>
+      <div class="cert-frame">
+        <img src="../images/academy/logo-dark.png" alt="Lems Academy" />
+        <div class="cert-kicker">Certificate of Completion</div>
+        <p style="font-size:0.86rem; color:var(--ink-2);">This certifies that</p>
+        <div id="certStudentName" class="cert-name">Student Name</div>
+        <p style="font-size:0.86rem; color:var(--ink-2);">has successfully completed all modules of</p>
+        <div id="certCourseTitle" class="cert-course">Course Title</div>
+        <div class="cert-meta">
+          <div><strong style="color:var(--navy-deep); display:block;">Issued by</strong>Lems Technologies Academy</div>
+          <div><strong style="color:var(--navy-deep); display:block;">Date</strong><span id="certDate"></span></div>
+          <div><strong style="color:var(--navy-deep); display:block;">Verification ID</strong><span id="certId"></span></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('certModal')">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING & PROPOSAL CALCULATOR MODAL -->
+  <div id="calcModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Pricing calculator</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('calcModal')">×</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--ink-2); margin-bottom:1rem;">Estimate a confident setup fee and monthly retainer before pitching a client.</p>
+      <div class="field">
+        <label>Project type</label>
+        <select id="calcType" class="input">
+          <option value="250000,50000">WhatsApp AI Sales Bot</option>
+          <option value="350000,75000">Business Website + Lead Automation</option>
+          <option value="450000,90000">Voice AI Receptionist</option>
+          <option value="300000,60000">YouTube Content Pipeline</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Client size</label>
+        <select id="calcScale" class="input">
+          <option value="1">Small local business (1x)</option>
+          <option value="1.5">Growing SME / Clinic (1.5x)</option>
+          <option value="2.2">Multi-branch / International (2.2x)</option>
+        </select>
+      </div>
+      <div style="background:var(--bg-canvas); border:1px solid var(--line); border-radius:12px; padding:1rem; display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+        <div>
+          <span style="font-size:0.74rem; color:var(--ink-3); display:block;">Recommended setup</span>
+          <strong id="calcSetup" style="font-family:var(--font-display); font-size:1.25rem; color:var(--navy-deep);">₦250,000</strong>
+        </div>
+        <div>
+          <span style="font-size:0.74rem; color:var(--ink-3); display:block;">Monthly retainer</span>
+          <strong id="calcRetainer" style="font-family:var(--font-display); font-size:1.25rem; color:var(--blue);">₦50,000/mo</strong>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-dark" onclick="closeModal('calcModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
+</body>
+</html>

@@ -113,7 +113,7 @@
     /* ================= HERO (Airy White + Soft Glow) ================= */
     .hero {
       position: relative;
-      padding: clamp(7.5rem, 13vw, 10.25rem) 0 clamp(4rem, 7vw, 5.5rem);
+      padding: clamp(9.5rem, 17vw, 13.25rem) 0 clamp(4rem, 7vw, 5.5rem);
       background:
         radial-gradient(circle at 50% 0%, rgba(0, 118, 255, 0.10) 0%, transparent 50%),
         radial-gradient(circle at 88% 35%, rgba(16, 208, 127, 0.08) 0%, transparent 40%),
@@ -437,6 +437,7 @@
       gap: clamp(2rem, 5vw, 4.5rem);
       align-items: start;
     }
+    .faq-sticky { position: sticky; top: 96px; }
     .faq-list { display: grid; gap: 0.7rem; width: 100%; }
     details.faq {
       background: #ffffff;
@@ -502,7 +503,526 @@
     }
     .hero .wrap { position: relative; z-index: 1; }
 
-    /* Interactive Workflow Switcher Tabs */
+    /* ================= INTERACTIVE ANIMATED DASHBOARD SIMULATION ================= */
+    .sim-stage {
+      position: relative;
+      max-width: 1180px;
+      margin: 3.5rem auto 0;
+      padding: clamp(2.4rem, 5vw, 4.5rem) clamp(1.5rem, 4.5vw, 4.25rem) 0;
+      border-radius: 30px 30px 20px 20px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 118, 255, 0.2), transparent 52%),
+        radial-gradient(circle at 88% 8%, rgba(16, 208, 127, 0.14), transparent 48%),
+        linear-gradient(180deg, #eef3fc 0%, #f7f9fd 100%);
+      border: 1px solid #dfe6f2;
+      box-shadow: 0 36px 80px -36px rgba(0, 11, 57, 0.26);
+      text-align: left;
+      overflow: visible;
+    }
+    .sim-badge-wrap {
+      position: absolute;
+      top: -36px;
+      left: -34px;
+      width: 112px;
+      height: 112px;
+      z-index: 35;
+      transform: rotate(-11deg);
+      filter: drop-shadow(0 14px 24px rgba(0, 118, 255, 0.34));
+      pointer-events: none;
+    }
+    .sim-badge-wrap svg { width: 100%; height: 100%; display: block; }
+    .sim-badge-txt {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      line-height: 1.05;
+    }
+    .sim-badge-txt strong { font-family: var(--font-display); font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sim-badge-txt span { font-size: 0.8rem; font-style: italic; font-weight: 500; opacity: 0.96; }
+    @media (max-width: 820px) {
+      .sim-badge-wrap { width: 84px; height: 84px; top: -26px; left: -10px; }
+      .sim-badge-txt strong { font-size: 0.98rem; }
+      .sim-badge-txt span { font-size: 0.66rem; }
+    }
+
+    /* ================= MOBILE APP SECTION ================= */
+    .app-band {
+      background: #f5f8fd;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(4.2rem, 8vw, 6.2rem) 0;
+    }
+    .app-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .app-store-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.72rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: 13px;
+      background: #0c0f16;
+      color: #fff;
+      border: 1px solid #242936;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease), background 0.18s, box-shadow 0.18s;
+      cursor: default;
+    }
+    .store-badge:hover {
+      transform: translateY(-2px);
+      background: var(--navy-deep);
+      box-shadow: 0 14px 28px -14px rgba(0, 11, 57, 0.45);
+    }
+    .store-badge svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .store-badge .sb-sub { display: block; font-size: 0.62rem; letter-spacing: 0.03em; opacity: 0.78; line-height: 1.1; }
+    .store-badge .sb-main { display: block; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+    /* Realistic iPhone 16 Pro Titanium Mockup */
+    .iphone-wrap { position: relative; width: 304px; margin: 0 auto; }
+    .iphone-btn-l1, .iphone-btn-l2, .iphone-btn-r {
+      position: absolute;
+      background: linear-gradient(180deg, #4b5563, #1f2937);
+      border-radius: 2px;
+      z-index: 0;
+    }
+    .iphone-btn-l1 { left: -3px; top: 104px; width: 3px; height: 32px; }
+    .iphone-btn-l2 { left: -3px; top: 148px; width: 3px; height: 50px; }
+    .iphone-btn-r { right: -3px; top: 132px; width: 3px; height: 64px; }
+    .iphone-frame {
+      position: relative;
+      z-index: 1;
+      width: 304px;
+      padding: 10px;
+      border-radius: 50px;
+      background: linear-gradient(145deg, #3b4252 0%, #1a1f2b 45%, #2e3440 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.22) inset,
+        0 38px 76px -28px rgba(0, 11, 57, 0.5),
+        0 12px 24px -10px rgba(0, 11, 57, 0.22);
+    }
+    .iphone-screen {
+      position: relative;
+      width: 284px;
+      height: 580px;
+      border-radius: 40px;
+      overflow: hidden;
+      background: #f6f7fa;
+      display: flex;
+      flex-direction: column;
+    }
+    .iphone-status {
+      height: 36px;
+      padding: 10px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #000b39;
+      position: relative;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+    .iphone-island {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86px;
+      height: 24px;
+      border-radius: 999px;
+      background: #06080d;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      z-index: 6;
+    }
+    .iphone-cam {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #274a78, #050a14 70%);
+    }
+    .iphone-iframe-box {
+      position: relative;
+      flex: 1;
+      width: 284px;
+      overflow: hidden;
+      background: #f6f7fa;
+    }
+    .iphone-iframe {
+      width: 390px;
+      height: 752px;
+      border: 0;
+      transform: scale(0.7282);
+      transform-origin: top left;
+      pointer-events: auto;
+      background: #f6f7fa;
+    }
+    .iphone-home {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(0, 11, 57, 0.25);
+      z-index: 7;
+      pointer-events: none;
+    }
+    @media (max-width: 900px) {
+      .app-grid { grid-template-columns: 1fr; text-align: center; }
+      .app-store-row { justify-content: center; }
+    }
+    .sim-pause {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 25;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 11, 57, 0.06);
+      transition: all 0.15s;
+    }
+    .sim-pause:hover { color: var(--blue); border-color: rgba(0, 118, 255, 0.4); }
+
+    .sim-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 12px 32px -18px rgba(0, 11, 57, 0.14);
+    }
+    .sim-app {
+      position: relative;
+      width: 960px;
+      height: 580px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 16px 16px 0 0;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      overflow: hidden;
+      transform-origin: top left;
+    }
+    .sim-rail {
+      background: #fff;
+      border-right: 1px solid var(--line-soft);
+      padding: 0.9rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sim-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.7rem;
+    }
+    .sim-mark img { width: 22px; height: 22px; display: block; }
+    .sim-today-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) 215px;
+      gap: 0.9rem;
+      align-items: start;
+    }
+    .sim-vid-row {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .sim-vid-thumb {
+      width: 88px;
+      height: 54px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 75% 25%, rgba(0, 118, 255, 0.75), transparent 55%), linear-gradient(135deg, #00104a, #000b39);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sim-play-c { width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--navy-deep); font-size: 0.6rem; display: flex; align-items: center; justify-content: center; padding-left: 2px; }
+    .sim-pbar { height: 4px; background: var(--surface); border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+    .sim-pbar span { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+    @media (max-width: 860px) {
+      .sim-stage { padding: 1.4rem 0.75rem 0; border-radius: 20px 20px 14px 14px; }
+    }
+    .sim-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .sim-nav-btn:hover { background: var(--bg-soft); color: var(--ink); }
+    .sim-nav-btn.active { background: var(--blue-soft); color: var(--blue); }
+
+    .sim-view { display: none; width: 100%; height: 100%; animation: simFade 0.28s var(--ease); }
+    .sim-view.active { display: flex; }
+    @keyframes simFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Scene: Community */
+    .sim-ch-col {
+      width: 196px;
+      flex-shrink: 0;
+      background: #fafbfd;
+      border-right: 1px solid var(--line-soft);
+      padding: 1rem 0.7rem;
+    }
+    .sim-ch-col h4 { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: var(--navy-deep); padding: 0 0.45rem 0.55rem; }
+    .sim-ch-lbl { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 0.55rem 0.45rem 0.2rem; }
+    .sim-ch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.34rem 0.5rem;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
+    .sim-ch-item.active { background: #fff; color: var(--navy-deep); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 11, 57, 0.07); }
+    .sim-ch-dot {
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sim-main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .sim-topbar {
+      height: 46px;
+      padding: 0 1.25rem;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+    .sim-topbar span.day { font-size: 0.72rem; font-weight: 500; color: var(--ink-3); }
+    .sim-chat-body { flex: 1; padding: 1.2rem 1.35rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.9rem; }
+    .sim-msg { display: flex; gap: 0.65rem; align-items: flex-start; }
+    .sim-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sim-av.mentor { background: var(--navy-deep); color: #fff; }
+    .sim-msg-head { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; margin-bottom: 2px; }
+    .sim-msg-head strong { color: var(--navy-deep); }
+    .sim-pill { padding: 0.08rem 0.42rem; border-radius: 999px; background: var(--mint-soft); color: var(--mint-dark); font-size: 0.6rem; font-weight: 700; }
+    .sim-msg-text { font-size: 0.82rem; color: var(--ink-2); line-height: 1.45; }
+    .sim-composer {
+      margin: 0 1.2rem 1.15rem;
+      border: 1.5px solid var(--blue);
+      border-radius: 12px;
+      padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: #fff;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+    }
+    .sim-send {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--navy-deep);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sim-send.pulse { background: var(--blue); transform: scale(0.92); }
+    .sim-typed::after {
+      content: "";
+      display: inline-block;
+      width: 1.5px;
+      height: 13px;
+      background: var(--blue);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* Scene: Today */
+    .sim-pad { flex: 1; padding: 1.25rem 1.4rem; display: grid; gap: 0.9rem; align-content: start; background: #f8f9fc; }
+    .sim-hero-card {
+      background: radial-gradient(circle at 88% 15%, rgba(0,118,255,0.45), transparent 52%), linear-gradient(135deg, #000b39, #092064);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .sim-hero-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+    .sim-hero-card p { font-size: 0.78rem; color: rgba(255,255,255,0.75); margin-top: 2px; }
+    .sim-btn-w { padding: 0.48rem 0.9rem; border-radius: 9px; background: #fff; color: var(--navy-deep); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+    .sim-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .sim-mini-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; display: grid; gap: 0.4rem; }
+    .sim-mini-card span { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+    .sim-mini-card strong { font-family: var(--font-display); font-size: 0.92rem; color: var(--navy-deep); }
+    .sim-dots-row { display: flex; gap: 0.35rem; margin-top: 0.2rem; }
+    .sim-day-dot { width: 20px; height: 20px; border-radius: 50%; border: 1px dashed #c8d2e2; display: inline-flex; align-items: center; justify-content: center; font-size: 0.6rem; color: #fff; }
+    .sim-day-dot.on { background: var(--blue); border: 0; }
+
+    /* Scene: Episode Video Player */
+    .sim-player-stage {
+      aspect-ratio: 16 / 9;
+      max-height: 315px;
+      width: 100%;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 25% 22%, rgba(0, 118, 255, 0.58), transparent 52%),
+        radial-gradient(circle at 82% 85%, rgba(16, 208, 127, 0.2), transparent 45%),
+        #000b39;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      position: relative;
+      overflow: hidden;
+      padding: 1.25rem;
+    }
+    .sim-wave { display: flex; align-items: center; gap: 3px; height: 24px; }
+    .sim-wave i { width: 3px; height: 8px; border-radius: 3px; background: #5ca8ff; animation: simWave 1.1s ease-in-out infinite; }
+    .sim-wave i:nth-child(2n) { animation-delay: 0.16s; background: #10d07f; }
+    .sim-wave i:nth-child(3n) { animation-delay: 0.32s; }
+    @keyframes simWave { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+    .sim-pl-bar {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.66rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .sim-pl-track { flex: 1; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+    .sim-pl-track span { display: block; height: 100%; width: 34%; background: var(--blue); border-radius: 999px; }
+    .sim-ep-btn {
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+    }
+    .sim-ep-btn.done { background: var(--mint-soft); color: var(--mint-dark); }
+    .sim-pl-tabs { display: flex; gap: 0.9rem; border-bottom: 1px solid var(--line-soft); margin-top: 0.6rem; padding-bottom: 0.35rem; font-size: 0.7rem; font-weight: 600; color: var(--ink-3); }
+    .sim-pl-tabs span.active { color: var(--blue); }
+
+    /* Scene: Courses Modules */
+    .sim-mod-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .sim-mod-h { padding: 0.62rem 0.95rem; background: #f4f7fc; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--navy-deep); }
+    .sim-ep { padding: 0.6rem 0.95rem; border-bottom: 1px solid var(--line-soft); display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-2); }
+    .sim-ep:last-child { border-bottom: 0; }
+    .sim-ep.curr { background: var(--blue-soft); color: var(--navy-deep); font-weight: 600; }
+
+    /* Animated Mouse Cursor */
+    .sim-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      transform: translate(340px, 280px);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 3px 6px rgba(0, 11, 57, 0.28));
+    }
+    .sim-ripple {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--blue);
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 28;
+    }
+    .sim-ripple.go { animation: simRip 0.45s ease-out forwards; }
+    @keyframes simRip {
+      0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+    }
+
+    @media (max-width: 760px) {
+      .sim-pause { top: 0.6rem; right: 0.6rem; width: 26px; height: 26px; }
+    }
+
+    /* Interactive Workflow Switcher Tabs (legacy kept inactive) */
     .wf-tabs {
       display: inline-flex;
       gap: 4px;
@@ -849,7 +1369,7 @@
       .play-sticker { display: none; }
     }
     @media (max-width: 640px) {
-      .hero { padding-top: 6.75rem; }
+      .hero { padding-top: 8.75rem; }
       .play-tag { font-size: 0.66rem; padding: 0.32rem 0.78rem; margin-bottom: 1rem; }
     }
 
@@ -897,6 +1417,7 @@
     @media (max-width: 960px) {
       .nav-links { display: none; }
       .wf-nodes, .grid-3, .grid-2, .navy-grid, .steps-strip, .faq-grid, .row-2 { grid-template-columns: 1fr; }
+      .faq-sticky { position: static; }
       .step-cell { border-right: 0; border-bottom: 1px solid var(--line); }
       .step-cell:last-child { border-bottom: 0; }
     }
@@ -913,9 +1434,9 @@
         <a href="#earn">Income</a>
         <a href="#tuition">Tuition</a>
         <a href="#faq">FAQ</a>
-        <a href="/">Main Site</a>
+        <a href="auth.html?mode=login">Log In</a>
       </div>
-      <button type="button" class="nav-cta" data-open-apply>Join Cohort →</button>
+      <a href="auth.html" class="nav-cta">Join Academy →</a>
     </nav>
   </div>
 
@@ -940,44 +1461,234 @@
 
       <h1>Master AI automations.<br />Earn <span class="play-wrap">from home.<svg class="play-underline" viewBox="0 0 260 22" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15.5C68 4.5 190 2.5 256 14" stroke="#10d07f" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
       <p class="lead">
-        Learn practical AI agents, WhatsApp sales bots, Make/n8n workflows, and AI websites that real businesses pay for every month — built for earning in today’s economy.
+        Learn practical AI agents, YouTube automations, WhatsApp sales bots, Make/n8n workflows, and AI websites that generate real income — built for earning from home in today’s economy.
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-primary" data-open-apply>Join the Academy →</button>
+        <a href="auth.html" class="btn btn-primary">Join the Academy →</a>
         <a href="#inside" class="btn btn-outline">See what’s inside</a>
       </div>
 
-      <!-- Interactive Workflow Switcher -->
-      <div class="workflow-frame reveal">
-        <div class="wf-top">
-          <div class="wf-tabs" role="tablist" aria-label="Example automations">
-            <button type="button" class="wf-tab active" data-wf="whatsapp">WhatsApp Sales Bot</button>
-            <button type="button" class="wf-tab" data-wf="voice">Voice AI Receptionist</button>
-            <button type="button" class="wf-tab" data-wf="website">AI Website + Funnel</button>
+      <!-- Live Animated Dashboard Simulation -->
+      <div class="sim-stage reveal" id="simStage">
+        <!-- Scalloped 100+ Members Starburst Badge -->
+        <div class="sim-badge-wrap" aria-label="100+ members">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path fill="#0076ff" d="M60 4l9.2 8.2 12.2-2.6 4.7 11.4 12.2 2.4-.5 12.4 10.2 7.1-5.6 11.1 6.2 10.7-9.8 7.6 1.2 12.4-12.1 2.9-3.9 11.8-12.4-1.6-8.4 9.1-10.7-6.2-11.2 5.4-7.2-10-12.4 1-2.5-12.2-11.6-4.2 2.2-12.2-8.6-9 7.1-10.2-4-11.8 10.7-6.2 1.2-12.4 12.4-.2 6.2-10.7 11.4 4.8L60 4z"/>
+          </svg>
+          <div class="sim-badge-txt">
+            <strong>100+</strong>
+            <span>members</span>
           </div>
-          <span class="wf-pill" id="wfValue">Typical project value: ₦350k – ₦1.2M+</span>
         </div>
-        <div class="wf-nodes" id="wfNodes">
-          <div class="wf-node">
-            <span class="step">Step 01 · Trigger</span>
-            <b>WhatsApp / Form Lead</b>
-            <span>Customer messages a business at 11:30 PM asking for pricing.</span>
+        <button type="button" class="sim-pause" id="simPauseBtn" aria-label="Pause simulation" title="Pause / Resume">
+          <svg id="simPauseIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+
+        <div class="sim-viewport" id="simViewport">
+        <div class="sim-app" id="simApp">
+          <!-- Slim Icon Rail (Real Lems Logo Symbol) -->
+          <div class="sim-rail">
+            <div class="sim-mark"><img src="../668525e68e9b4ae1b28c228f/6687a7aef198b2d590f049fd_Logo Symbol.svg" alt="Lems" /></div>
+            <button type="button" class="sim-nav-btn" data-sim="today" title="Today">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>
+            </button>
+            <button type="button" class="sim-nav-btn" data-sim="courses" title="Courses">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4.5l13 7.5L6 19.5V4.5z"/></svg>
+            </button>
+            <button type="button" class="sim-nav-btn active" data-sim="community" title="Community">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </button>
+            <button type="button" class="sim-nav-btn" data-sim="wins" title="Wins">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg>
+            </button>
           </div>
-          <div class="wf-node">
-            <span class="step">Step 02 · AI Agent</span>
-            <b>Instant Qualification</b>
-            <span>AI answers questions, qualifies budget, and books a call automatically.</span>
+
+          <!-- SCENE 1: COMMUNITY -->
+          <div class="sim-view active" id="sim-community">
+            <div class="sim-ch-col">
+              <h4>Community</h4>
+              <div class="sim-ch-lbl">General</div>
+              <div class="sim-ch-item"><span># general</span><span class="sim-ch-dot">4</span></div>
+              <div class="sim-ch-lbl">Announcements</div>
+              <div class="sim-ch-item"><span># announcement</span></div>
+              <div class="sim-ch-lbl">Learning</div>
+              <div class="sim-ch-item"><span># share-your-work</span><span class="sim-ch-dot">2</span></div>
+              <div class="sim-ch-item"><span># module-help</span></div>
+              <div class="sim-ch-lbl">Daily Action</div>
+              <div class="sim-ch-item"><span># daily-check-in</span></div>
+              <div class="sim-ch-item active"><span># daily-challenge</span></div>
+              <div class="sim-ch-lbl">Clients</div>
+              <div class="sim-ch-item"><span># wins</span><span class="sim-ch-dot">1</span></div>
+              <div class="sim-ch-item"><span># client-leads</span></div>
+            </div>
+            <div class="sim-main-col">
+              <div class="sim-topbar"><span># daily-challenge</span><span class="day">Wednesday</span></div>
+              <div class="sim-chat-body" id="simChatBody">
+                <div class="sim-msg">
+                  <div class="sim-av mentor">L</div>
+                  <div>
+                    <div class="sim-msg-head"><strong>Lems Team</strong><span class="sim-pill">Mentor</span><span style="color:var(--ink-3);font-size:0.68rem;">2h</span></div>
+                    <div class="sim-msg-text">Today’s challenge: auto-reply to new form leads in under 60 seconds and log them in Google Sheets.</div>
+                  </div>
+                </div>
+                <div class="sim-msg">
+                  <div class="sim-av">C</div>
+                  <div>
+                    <div class="sim-msg-head"><strong>Chinedu N.</strong><span style="color:var(--ink-3);font-size:0.68rem;">1h</span></div>
+                    <div class="sim-msg-text">Mine is live. Connected the webhook to WhatsApp in two tries.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="sim-composer" id="simComposer">
+                <span id="simTyped" style="color:var(--ink-3);">Message #daily-challenge</span>
+                <span class="sim-send" id="simSendBtn">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </span>
+              </div>
+            </div>
           </div>
-          <div class="wf-node">
-            <span class="step">Step 03 · Sync</span>
-            <b>CRM &amp; Invoice</b>
-            <span>Saves lead to Google Sheets/HubSpot and sends a Paystack invoice.</span>
+
+          <!-- SCENE 2: TODAY (Matches Real Student Dashboard) -->
+          <div class="sim-view" id="sim-today">
+            <div class="sim-main-col">
+              <div class="sim-topbar"><span>Today</span><span class="day">680 XP</span></div>
+              <div class="sim-pad">
+                <div class="sim-today-grid">
+                  <div style="display:grid; gap:0.75rem;">
+                    <div class="sim-hero-card">
+                      <div>
+                        <h3>Good morning, Chinedu</h3>
+                        <p>Up next: Nodes, Webhooks &amp; JSON · n8n &amp; Make</p>
+                      </div>
+                      <span class="sim-btn-w" id="simResumeTarget">Resume lesson →</span>
+                    </div>
+                    <div class="sim-vid-row">
+                      <div class="sim-vid-thumb"><span class="sim-play-c">▶</span></div>
+                      <div style="flex:1; min-width:0;">
+                        <div style="font-size:0.62rem; color:var(--blue); font-weight:700;">Workflow Automation · Module 1</div>
+                        <div style="font-family:var(--font-display); font-size:0.82rem; font-weight:700; color:var(--navy-deep);">Nodes, Webhooks &amp; JSON</div>
+                        <div class="sim-pbar"><span style="width:66%;"></span></div>
+                      </div>
+                    </div>
+                    <div class="sim-mini-card" style="background:linear-gradient(135deg,#fff,#f5f9ff); border-color:rgba(0,118,255,0.28);">
+                      <span style="color:var(--blue);">Today’s challenge · +50 XP</span>
+                      <strong>Build a 3-Step Lead Reply Flow</strong>
+                    </div>
+                  </div>
+                  <div style="display:grid; gap:0.75rem;">
+                    <div class="sim-mini-card">
+                      <span>Daily check-in · 12d streak</span>
+                      <div class="sim-dots-row">
+                        <span class="sim-day-dot"></span><span class="sim-day-dot"></span>
+                        <span class="sim-day-dot on">✓</span><span class="sim-day-dot on">✓</span>
+                        <span class="sim-day-dot on">✓</span><span class="sim-day-dot on">✓</span>
+                        <span class="sim-day-dot on">✓</span>
+                      </div>
+                    </div>
+                    <div class="sim-mini-card" style="display:flex; align-items:center; gap:0.7rem;">
+                      <svg width="46" height="46" viewBox="0 0 72 72" style="flex-shrink:0;">
+                        <circle cx="36" cy="36" r="29" fill="none" stroke="#e9edf5" stroke-width="7"></circle>
+                        <circle cx="36" cy="36" r="29" fill="none" stroke="#0076ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="182" stroke-dashoffset="72" transform="rotate(-90 36 36)"></circle>
+                        <text x="36" y="41" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="16" fill="#000b39">60%</text>
+                      </svg>
+                      <div>
+                        <strong style="font-size:0.8rem; display:block;">Strong pace</strong>
+                        <span style="text-transform:none; letter-spacing:0; font-size:0.68rem;">6 of 10 episodes</span>
+                      </div>
+                    </div>
+                    <div class="sim-mini-card">
+                      <span>Client leads</span>
+                      <strong>3 open projects</strong>
+                      <div style="font-size:0.68rem; color:var(--blue); font-weight:600;">From ₦320k + retainer →</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="wf-node">
-            <span class="step">Step 04 · Result</span>
-            <b>Monthly Retainer</b>
-            <span>Business saves hours daily — and pays you monthly to maintain it.</span>
+
+          <!-- SCENE 3: COURSES MODULES -->
+          <div class="sim-view" id="sim-courses">
+            <div class="sim-main-col">
+              <div class="sim-topbar"><span>WhatsApp &amp; AI Sales Bots</span><span class="day">4 episodes · 67 min</span></div>
+              <div class="sim-pad">
+                <div class="sim-mod-box">
+                  <div class="sim-mod-h"><span>Module 1 · Foundations</span><span style="color:var(--ink-3);font-weight:500;">2 of 2 done</span></div>
+                  <div class="sim-ep"><span>How AI Sales Bots Actually Make Money</span><span>12 min</span></div>
+                  <div class="sim-ep"><span>Setting Up WhatsApp Triggers &amp; Webhooks</span><span>18 min</span></div>
+                </div>
+                <div class="sim-mod-box">
+                  <div class="sim-mod-h"><span>Module 2 · Build &amp; Monetize</span><span style="color:var(--ink-3);font-weight:500;">1 of 2 done</span></div>
+                  <div class="sim-ep curr" id="simCurrEp" style="cursor:pointer;"><span>Writing High-Converting Qualification Prompts</span><span>22 min</span></div>
+                  <div class="sim-ep" style="cursor:pointer;"><span>Live Demo &amp; Pricing Your Bot for Clients</span><span>15 min</span></div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- SCENE 3B: EPISODE VIDEO PLAYER -->
+          <div class="sim-view" id="sim-player">
+            <div class="sim-main-col">
+              <div class="sim-topbar">
+                <span style="cursor:pointer; color:var(--blue);" id="simBackToCourse">‹ WhatsApp &amp; AI Sales Bots</span>
+                <span class="day">Episode 3 of 4</span>
+              </div>
+              <div class="sim-pad" style="gap:0.75rem;">
+                <div class="sim-player-stage">
+                  <img src="../images/academy/logo-white.png" alt="Lems Academy" style="height:20px;" />
+                  <div class="sim-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div style="font-family:var(--font-display); font-size:0.95rem; font-weight:700; text-align:center;">Writing High-Converting Qualification Prompts</div>
+                  <div class="sim-pl-bar">
+                    <span>❚❚</span>
+                    <span>07:24 / 22:00</span>
+                    <div class="sim-pl-track"><span></span></div>
+                  </div>
+                </div>
+                <div class="sim-mini-card" style="padding:0.85rem 1rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                      <span style="color:var(--blue); font-size:0.62rem;">Module 2 · Build &amp; Monetize</span>
+                      <strong style="font-size:0.88rem; display:block;">Qualification Prompts</strong>
+                    </div>
+                    <button type="button" class="sim-ep-btn" id="simCompleteBtn">Mark complete (+50 XP)</button>
+                  </div>
+                  <div class="sim-pl-tabs">
+                    <span class="active">Overview</span><span>Resources</span><span>My notes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCENE 4: WINS -->
+          <div class="sim-view" id="sim-wins">
+            <div class="sim-main-col">
+              <div class="sim-topbar"><span>Student wins</span><span class="day">Verified</span></div>
+              <div class="sim-pad">
+                <div class="sim-mini-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>Chinedu N.</strong><span class="sim-pill">Client win</span>
+                  </div>
+                  <div style="font-size:0.86rem;font-weight:700;color:var(--navy-deep);">Closed my first ₦350,000 WhatsApp bot build</div>
+                  <div style="font-size:0.78rem;color:var(--ink-2);">Sent 12 short video demos to real estate teams in Abuja. Two replied, one signed yesterday.</div>
+                </div>
+                <div class="sim-mini-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>Zainab M.</strong><span class="sim-pill" style="background:var(--blue-soft);color:var(--blue);">Milestone</span>
+                  </div>
+                  <div style="font-size:0.86rem;font-weight:700;color:var(--navy-deep);">Published 10 automated YouTube videos in 14 days</div>
+                  <div style="font-size:0.78rem;color:var(--ink-2);">Built a repeatable n8n and AI voice workflow from home.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Pointer Cursor + Click Ripple -->
+          <div class="sim-ripple" id="simRipple"></div>
+          <svg class="sim-cursor" id="simCursor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 2l16 10.5-6.6 1.5L9.8 21 4 2z" fill="#000b39" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
         </div>
       </div>
     </div>
@@ -986,8 +1697,8 @@
   <!-- TOOL MARQUEE -->
   <div class="marquee-wrap" aria-hidden="true">
     <div class="marquee-track">
-      <span>n8n</span><span>•</span><span>Make.com</span><span>•</span><span>OpenAI &amp; Gemini</span><span>•</span><span>WhatsApp AI Bots</span><span>•</span><span>Voice AI</span><span>•</span><span>Zapier</span><span>•</span><span>Airtable</span><span>•</span><span>AI Websites</span><span>•</span><span>Paystack &amp; Stripe</span><span>•</span><span>HubSpot</span><span>•</span>
-      <span>n8n</span><span>•</span><span>Make.com</span><span>•</span><span>OpenAI &amp; Gemini</span><span>•</span><span>WhatsApp AI Bots</span><span>•</span><span>Voice AI</span><span>•</span><span>Zapier</span><span>•</span><span>Airtable</span><span>•</span><span>AI Websites</span><span>•</span><span>Paystack &amp; Stripe</span><span>•</span><span>HubSpot</span><span>•</span>
+      <span>n8n</span><span>•</span><span>YouTube Automation</span><span>•</span><span>Make.com</span><span>•</span><span>OpenAI &amp; Gemini</span><span>•</span><span>WhatsApp AI Bots</span><span>•</span><span>Voice AI</span><span>•</span><span>Zapier</span><span>•</span><span>Airtable</span><span>•</span><span>AI Websites</span><span>•</span><span>Paystack &amp; Stripe</span><span>•</span>
+      <span>n8n</span><span>•</span><span>YouTube Automation</span><span>•</span><span>Make.com</span><span>•</span><span>OpenAI &amp; Gemini</span><span>•</span><span>WhatsApp AI Bots</span><span>•</span><span>Voice AI</span><span>•</span><span>Zapier</span><span>•</span><span>Airtable</span><span>•</span><span>AI Websites</span><span>•</span><span>Paystack &amp; Stripe</span><span>•</span>
     </div>
   </div>
 
@@ -1003,8 +1714,8 @@
       <div class="grid-3">
         <article class="card">
           <div class="card-top"><span class="badge">Module Group 01</span><span class="earn-tag">Build</span></div>
-          <h3>AI Workflows &amp; Smart Bots</h3>
-          <p>Learn how to connect everyday business tools and deploy intelligent agents that reply, qualify, and follow up 24/7.</p>
+          <h3>AI Workflows, Bots &amp; YouTube</h3>
+          <p>Connect everyday tools, deploy 24/7 AI agents, and automate faceless YouTube &amp; content channels from scratch.</p>
         </article>
 
         <article class="card">
@@ -1026,7 +1737,7 @@
           <h3 style="font-family:var(--font-display); font-size:clamp(1.25rem,2.4vw,1.65rem); font-weight:600; letter-spacing:-0.025em;">Full curriculum, blueprints &amp; live replays unlock after you join.</h3>
           <p style="font-size:0.9rem; color:rgba(255,255,255,0.7); margin-top:0.35rem;">Apply below to get full access to the upcoming cohort breakdown and start dates.</p>
         </div>
-        <button type="button" class="btn btn-primary" data-open-apply>Request Access →</button>
+        <a href="auth.html" class="btn btn-primary">Request Access →</a>
       </div>
 
       <!-- Builder Outcomes / Editorial Spotlight Carousel (matches main site) -->
@@ -1244,7 +1955,7 @@
   <!-- 06 FAQ -->
   <section class="block" id="faq">
     <div class="wrap faq-grid">
-      <div style="position:sticky; top:96px;">
+      <div class="faq-sticky">
         <span class="eyebrow"><b>06</b> FAQ</span>
         <h2 style="font-family:var(--font-display); font-size:clamp(2rem, 4vw, 3rem); font-weight:600; letter-spacing:-0.035em; line-height:1.06; margin:0.65rem 0 0.9rem;">Before you join.</h2>
         <p style="color:var(--ink-2); font-size:0.98rem; line-height:1.6; max-width:34ch; margin-bottom:1.35rem;">Still have a question about the next cohort or how the academy works?</p>
@@ -1271,14 +1982,77 @@
     </div>
   </section>
 
+  <!-- MOBILE APP SECTION (iOS & Android Coming Soon) -->
+  <section class="app-band" id="mobile-app">
+    <div class="wrap app-grid">
+      <div>
+        <span class="badge" style="margin-bottom:0.85rem;">Coming soon to mobile</span>
+        <h2 style="font-family:var(--font-display); font-size:clamp(2rem, 4vw, 3rem); font-weight:700; letter-spacing:-0.035em; line-height:1.08; color:var(--navy-deep); margin-bottom:0.9rem;">Learn comfortably,<br />wherever you are.</h2>
+        <p style="color:var(--ink-2); font-size:1.02rem; line-height:1.65; max-width:46ch;">
+          We’re bringing Lems Academy to iOS and Android so students can watch lessons, complete daily check-ins, check new client leads, and stay active in community channels right from their phone.
+        </p>
+        <div class="app-store-row">
+          <!-- Official Apple App Store Style Badge -->
+          <div class="store-badge" role="img" aria-label="App Store — Coming Soon">
+            <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+            </svg>
+            <div>
+              <span class="sb-sub">Coming soon on the</span>
+              <span class="sb-main">App Store</span>
+            </div>
+          </div>
+
+          <!-- Official Multi-Color Google Play Style Badge -->
+          <div class="store-badge" role="img" aria-label="Google Play — Coming Soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 01-.61-1.436V3.25c0-.54.218-1.06.61-1.436z"/>
+              <path fill="#34A853" d="M17.27 8.523L13.792 12l3.478 3.477 3.928-2.245c.78-.446.78-1.578 0-2.024l-3.928-2.685z"/>
+              <path fill="#FBBC05" d="M3.609 22.186L13.792 12l3.478 3.477-11.612 6.635a2 2 0 01-2.049.074z"/>
+              <path fill="#EA4335" d="M17.27 8.523L5.658 1.888a2 2 0 00-2.049-.074L13.792 12l3.478-3.477z"/>
+            </svg>
+            <div>
+              <span class="sb-sub">Coming soon on</span>
+              <span class="sb-main">Google Play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="iphone-wrap">
+          <div class="iphone-btn-l1" aria-hidden="true"></div>
+          <div class="iphone-btn-l2" aria-hidden="true"></div>
+          <div class="iphone-btn-r" aria-hidden="true"></div>
+          <div class="iphone-frame">
+            <div class="iphone-screen">
+              <div class="iphone-island" aria-hidden="true"><div class="iphone-cam"></div></div>
+              <div class="iphone-status" aria-hidden="true">
+                <span>9:41</span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                  <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.3" y="4.8" width="3" height="7.2" rx="0.8"/><rect x="8.6" y="2.4" width="3" height="9.6" rx="0.8"/><rect x="12.9" y="0" width="3" height="12" rx="0.8"/></svg>
+                  <svg width="18" height="10" viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1" width="19.5" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="2.8" width="14" height="6.4" rx="1.2" fill="currentColor"/><rect x="21.5" y="3.8" width="1.8" height="4.4" rx="0.8" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <div class="iphone-iframe-box">
+                <iframe class="iphone-iframe" src="app.html?demo=student" title="Lems Academy mobile dashboard preview" loading="lazy"></iframe>
+              </div>
+              <div class="iphone-home" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FINAL CTA -->
-  <section class="block" style="padding-top:0;">
+  <section class="block">
     <div class="wrap">
       <div class="final-cta">
         <span class="eyebrow" style="color:var(--mint-dark); margin-bottom:0.85rem;">Applications Open</span>
         <h2>Learn AI. Build systems.<br />Earn from home.</h2>
         <p>Apply in 60 seconds and we’ll send you the syllabus, next cohort start date, and tuition options.</p>
-        <button type="button" class="btn btn-primary" data-open-apply>Reserve Your Seat →</button>
+        <a href="auth.html" class="btn btn-primary">Reserve Your Seat →</a>
       </div>
     </div>
   </section>
@@ -1343,59 +2117,226 @@
   </div>
 
   <script>
-    // Interactive workflow switcher
-    const WF_DATA = {
-      whatsapp: {
-        value: "Typical project value: ₦350k – ₦1.2M+",
-        steps: [
-          ["Step 01 · Trigger", "WhatsApp / Form Lead", "Customer messages a business at 11:30 PM asking for pricing."],
-          ["Step 02 · AI Agent", "Instant Qualification", "AI answers questions, qualifies budget, and books a call automatically."],
-          ["Step 03 · Sync", "CRM & Invoice", "Saves lead to Google Sheets/HubSpot and sends a Paystack invoice."],
-          ["Step 04 · Result", "Monthly Retainer", "Business saves hours daily — and pays you monthly to maintain it."]
-        ]
-      },
-      voice: {
-        value: "Typical project value: ₦500k – ₦1.8M+",
-        steps: [
-          ["Step 01 · Inbound", "Missed or New Call", "A prospect calls a clinic, hotel, or real estate office after hours."],
-          ["Step 02 · Voice AI", "Natural Conversation", "AI receptionist greets the caller, answers FAQs, and checks availability."],
-          ["Step 03 · Action", "Booking + Summary", "Books the slot on Google Calendar and sends SMS/WhatsApp confirmation."],
-          ["Step 04 · Result", "Zero Lost Leads", "Owner wakes up to booked appointments and a clean call summary."]
-        ]
-      },
-      website: {
-        value: "Typical project value: ₦250k – ₦900k+",
-        steps: [
-          ["Step 01 · Brief", "Client Discovery", "Gather business details, brand assets, and core conversion goals."],
-          ["Step 02 · Build", "AI-Assisted Design", "Ship a sleek, mobile-ready landing page in days instead of weeks."],
-          ["Step 03 · Automate", "Form → Instant Follow-up", "Every lead triggers an instant reply and logs straight into a pipeline."],
-          ["Step 04 · Result", "Bundle & Upsell", "Charge more by selling a working lead system, not just a static site."]
-        ]
+    // Animated Dashboard Simulation (with moving cursor, auto-typing & pause/play)
+    (function () {
+      const viewport = document.getElementById("simViewport");
+      const app = document.getElementById("simApp");
+      const cursor = document.getElementById("simCursor");
+      const ripple = document.getElementById("simRipple");
+      const pauseBtn = document.getElementById("simPauseBtn");
+      const pauseIcon = document.getElementById("simPauseIcon");
+      if (!app || !cursor) return;
+
+      const BASE_W = 960;
+      const BASE_H = 580;
+      let currentScale = 1;
+      const fitSim = () => {
+        if (!viewport) return;
+        const vw = viewport.clientWidth || BASE_W;
+        currentScale = Math.min(vw / BASE_W, 1.08);
+        app.style.transform = `scale(${currentScale})`;
+        app.style.margin = vw > BASE_W * currentScale ? "0 auto" : "0";
+        viewport.style.height = `${Math.round(BASE_H * currentScale)}px`;
+        if (vw > BASE_W * currentScale) {
+          app.style.left = `${(vw - BASE_W * currentScale) / 2}px`;
+        } else {
+          app.style.left = "0px";
+        }
+      };
+      fitSim();
+      window.addEventListener("resize", fitSim);
+
+      let paused = false;
+      let timer = null;
+      let stepIdx = 0;
+
+      const showScene = (name) => {
+        document.querySelectorAll(".sim-view").forEach((v) => v.classList.toggle("active", v.id === "sim-" + name));
+        const navKey = name === "player" ? "courses" : name;
+        document.querySelectorAll(".sim-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.sim === navKey));
+      };
+
+      const moveTo = (el, offsetX = 0.5, offsetY = 0.5) => {
+        if (!el) return;
+        const ar = app.getBoundingClientRect();
+        const er = el.getBoundingClientRect();
+        const s = currentScale || 1;
+        const x = (er.left - ar.left + er.width * offsetX) / s;
+        const y = (er.top - ar.top + er.height * offsetY) / s;
+        cursor.style.transform = `translate(${x}px, ${y}px)`;
+        return { x, y };
+      };
+
+      const clickPulse = (pos) => {
+        if (!pos) return;
+        ripple.style.left = `${pos.x}px`;
+        ripple.style.top = `${pos.y}px`;
+        ripple.classList.remove("go");
+        void ripple.offsetWidth;
+        ripple.classList.add("go");
+      };
+
+      const resetCommunityMsg = () => {
+        document.getElementById("simLiveReply")?.remove();
+        const typed = document.getElementById("simTyped");
+        if (typed) {
+          typed.className = "";
+          typed.style.color = "var(--ink-3)";
+          typed.textContent = "Message #daily-challenge";
+        }
+      };
+
+      const typeMessage = (text, done) => {
+        const el = document.getElementById("simTyped");
+        if (!el) return done();
+        el.className = "sim-typed";
+        el.style.color = "var(--ink)";
+        el.textContent = "";
+        let i = 0;
+        const iv = setInterval(() => {
+          if (paused) return;
+          el.textContent = text.slice(0, ++i);
+          if (i >= text.length) {
+            clearInterval(iv);
+            setTimeout(done, 350);
+          }
+        }, 42);
+      };
+
+      const steps = [
+        // 1. Community: click composer, type, hit send
+        () => {
+          showScene("community");
+          resetCommunityMsg();
+          const comp = document.getElementById("simComposer");
+          const p = moveTo(comp, 0.22, 0.5);
+          timer = setTimeout(() => {
+            clickPulse(p);
+            typeMessage("Done. Form -> AI step -> Sheet. Replies in 4s.", () => {
+              const send = document.getElementById("simSendBtn");
+              const sp = moveTo(send, 0.5, 0.5);
+              timer = setTimeout(() => {
+                clickPulse(sp);
+                send.classList.add("pulse");
+                setTimeout(() => send.classList.remove("pulse"), 220);
+                const chat = document.getElementById("simChatBody");
+                if (chat && !document.getElementById("simLiveReply")) {
+                  const row = document.createElement("div");
+                  row.className = "sim-msg";
+                  row.id = "simLiveReply";
+                  row.innerHTML = `<div class="sim-av">T</div><div><div class="sim-msg-head"><strong>Tobi A.</strong><span style="color:var(--ink-3);font-size:0.68rem;">just now</span></div><div class="sim-msg-text">Done. Form -&gt; AI step -&gt; Sheet. Replies in 4s.</div></div>`;
+                  chat.appendChild(row);
+                }
+                const typed = document.getElementById("simTyped");
+                if (typed) { typed.className = ""; typed.style.color = "var(--ink-3)"; typed.textContent = "Message #daily-challenge"; }
+                timer = setTimeout(nextStep, 1900);
+              }, 750);
+            });
+          }, 800);
+        },
+        // 2. Move to Today rail & click Resume lesson
+        () => {
+          const btn = document.querySelector('.sim-nav-btn[data-sim="today"]');
+          const p = moveTo(btn, 0.5, 0.5);
+          timer = setTimeout(() => {
+            clickPulse(p);
+            showScene("today");
+            timer = setTimeout(() => {
+              const resBtn = document.getElementById("simResumeTarget");
+              const rp = moveTo(resBtn, 0.5, 0.5);
+              timer = setTimeout(() => {
+                clickPulse(rp);
+                timer = setTimeout(nextStep, 600);
+              }, 900);
+            }, 900);
+          }, 800);
+        },
+        // 3. Courses modules view -> click active module episode
+        () => {
+          showScene("courses");
+          const ep = document.getElementById("simCurrEp");
+          const p = moveTo(ep, 0.4, 0.5);
+          timer = setTimeout(() => {
+            clickPulse(p);
+            timer = setTimeout(nextStep, 750);
+          }, 1150);
+        },
+        // 4. Episode video player preview -> click Mark complete
+        () => {
+          showScene("player");
+          const cBtn = document.getElementById("simCompleteBtn");
+          if (cBtn) { cBtn.classList.remove("done"); cBtn.textContent = "Mark complete (+50 XP)"; }
+          timer = setTimeout(() => {
+            const p = moveTo(cBtn, 0.5, 0.5);
+            timer = setTimeout(() => {
+              clickPulse(p);
+              if (cBtn) { cBtn.classList.add("done"); cBtn.textContent = "Completed"; }
+              timer = setTimeout(nextStep, 1800);
+            }, 950);
+          }, 950);
+        },
+        // 5. Wins feed view
+        () => {
+          const btn = document.querySelector('.sim-nav-btn[data-sim="wins"]');
+          const p = moveTo(btn, 0.5, 0.5);
+          timer = setTimeout(() => {
+            clickPulse(p);
+            showScene("wins");
+            timer = setTimeout(nextStep, 2400);
+          }, 800);
+        }
+      ];
+
+      function nextStep() {
+        if (paused) return;
+        stepIdx = (stepIdx + 1) % steps.length;
+        steps[stepIdx]();
       }
-    };
-    const wfNodes = document.getElementById("wfNodes");
-    const wfValue = document.getElementById("wfValue");
-    document.querySelectorAll(".wf-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.getAttribute("data-wf");
-        const cfg = WF_DATA[key];
-        if (!cfg || !wfNodes) return;
-        document.querySelectorAll(".wf-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        wfNodes.classList.add("swapping");
-        setTimeout(() => {
-          wfValue.textContent = cfg.value;
-          wfNodes.innerHTML = cfg.steps.map(([s, b, d]) => `
-            <div class="wf-node">
-              <span class="step">${s}</span>
-              <b>${b}</b>
-              <span>${d}</span>
-            </div>
-          `).join("");
-          wfNodes.classList.remove("swapping");
-        }, 160);
+
+      document.querySelectorAll(".sim-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearTimeout(timer);
+          showScene(btn.dataset.sim);
+          const idxMap = { community: 0, today: 1, courses: 2, wins: 4 };
+          stepIdx = idxMap[btn.dataset.sim] ?? 0;
+        });
       });
-    });
+
+      // Manual click-through inside simulator: Resume -> Modules -> Video Player
+      document.getElementById("simResumeTarget")?.addEventListener("click", () => {
+        clearTimeout(timer);
+        showScene("courses");
+        stepIdx = 2;
+      });
+      document.querySelectorAll("#sim-courses .sim-ep").forEach((ep) => {
+        ep.addEventListener("click", () => {
+          clearTimeout(timer);
+          showScene("player");
+          stepIdx = 3;
+        });
+      });
+      document.getElementById("simBackToCourse")?.addEventListener("click", () => {
+        clearTimeout(timer);
+        showScene("courses");
+        stepIdx = 2;
+      });
+      document.getElementById("simCompleteBtn")?.addEventListener("click", (e) => {
+        const done = e.currentTarget.classList.toggle("done");
+        e.currentTarget.textContent = done ? "Completed" : "Mark complete (+50 XP)";
+      });
+
+      pauseBtn?.addEventListener("click", () => {
+        paused = !paused;
+        pauseIcon.innerHTML = paused
+          ? `<path d="M7 5l12 7-12 7V5z"/>`
+          : `<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>`;
+        if (paused) clearTimeout(timer);
+        else nextStep();
+      });
+
+      // Start smoothly once painted
+      setTimeout(() => steps[0](), 650);
+    })();
 
     // Scroll reveal observer
     const reveals = document.querySelectorAll(".reveal");

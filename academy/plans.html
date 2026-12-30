@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choose Your Plan — Lems Academy</title>
+  <link rel="icon" type="image/png" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --raised: #f3f4f6;
+      --line: #e5e7eb;
+      --ink: #000b39;
+      --text2: #5c616b;
+      --text3: #8e939c;
+      --blue: #0076ff;
+      --blue-hover: #0063d9;
+      --blue-soft: #e8f2ff;
+      --navy-deep: #000b39;
+      --mint: #10d07f;
+      --mint-dark: #0a955a;
+      --mint-soft: #e4f7ef;
+      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --panel: #111216;
+      --raised: #1a1b22;
+      --line: #23242c;
+      --ink: #f3f4f6;
+      --text2: #a1a4ab;
+      --text3: #6e7179;
+      --blue-soft: rgba(0, 118, 255, 0.14);
+      --mint-soft: rgba(16, 208, 127, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s, color 0.2s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    /* Minimal Top Bar */
+    .pl-top {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      height: 70px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .pl-brand img { height: 26px; display: block; }
+    .pl-brand img.logo-dark { display: block; }
+    .pl-brand img.logo-white { display: none; }
+    [data-theme="dark"] .pl-brand img.logo-dark { display: none; }
+    [data-theme="dark"] .pl-brand img.logo-white { display: block; }
+
+    .pl-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: var(--raised); color: var(--ink); }
+
+    /* Main Centered Content */
+    .pl-main {
+      width: min(100% - 2.5rem, 1120px);
+      margin: 0 auto;
+      padding: clamp(2.5rem, 5vw, 4rem) 0 5rem;
+    }
+    .pl-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .pl-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.45rem;
+    }
+    .pl-head p.sub {
+      color: var(--text2);
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Cohort Notice Banner */
+    .batch-banner {
+      display: inline-block;
+      padding: 0.9rem 1.35rem;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 118, 255, 0.22);
+      color: var(--text2);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      max-width: 560px;
+    }
+    .batch-banner strong { color: var(--blue); font-weight: 700; }
+    [data-theme="dark"] .batch-banner strong { color: #5ca8ff; }
+
+    /* Plans Grid */
+    .pl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+      margin-top: 0.5rem;
+    }
+    .pl-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pl-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 118, 255, 0.4);
+    }
+    .pl-card.featured {
+      border-color: rgba(0, 118, 255, 0.55);
+      box-shadow: 0 22px 50px -28px rgba(0, 118, 255, 0.28);
+    }
+    .pl-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text2);
+      font-weight: 600;
+    }
+    .pl-save {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--mint-dark);
+      background: var(--mint-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    [data-theme="dark"] .pl-save { color: var(--mint); }
+    .pl-price {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .pl-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text3);
+      letter-spacing: 0;
+    }
+    .pl-desc {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.55;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .pl-list {
+      list-style: none;
+      display: grid;
+      gap: 0.58rem;
+      font-size: 0.88rem;
+      color: var(--text2);
+      margin-bottom: 0.5rem;
+    }
+    .pl-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      line-height: 1.4;
+    }
+    .pl-list li::before {
+      content: "✓";
+      color: var(--mint-dark);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .pl-list li::before { color: var(--mint); }
+    .pl-btn {
+      margin-top: auto;
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--navy-deep);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s, transform 0.16s;
+    }
+    .pl-card.featured .pl-btn { background: var(--blue); }
+    .pl-btn:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .pl-secure {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      color: var(--text3);
+      margin-top: -0.25rem;
+    }
+
+    /* Confirm Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 11, 57, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.65rem;
+      color: var(--ink);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1rem;
+    }
+    .modal-top h3 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.25rem; }
+    .btn-ghost {
+      height: 42px;
+      padding: 0 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-confirm {
+      height: 42px;
+      padding: 0 1.25rem;
+      border-radius: 10px;
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="pl-top">
+    <a class="pl-brand" href="index.html" aria-label="Lems Academy Home">
+      <img src="../images/academy/logo-dark.png" alt="Lems Academy" class="logo-dark" />
+      <img src="../images/academy/logo-white.png" alt="Lems Academy" class="logo-white" />
+    </a>
+    <div class="pl-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle light/dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="auth.html?mode=login" class="icon-btn" id="signOutBtn" title="Sign out" aria-label="Sign out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="pl-main">
+    <div class="pl-head">
+      <h1>Join Lems Academy</h1>
+      <p class="sub">Choose a plan. Each plan unlocks its selected courses for less than buying one by one.</p>
+      <div class="batch-banner">
+        You’re joining the <strong>next cohort</strong>. Lock your plan now to unlock your selected courses, community channels, daily challenges, and live sessions immediately.
+      </div>
+    </div>
+
+    <div id="plansGrid" class="pl-grid"></div>
+  </main>
+
+  <div id="payModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="payTitle">Confirm Plan</h3>
+        <button type="button" class="icon-btn" id="closePay" style="width:30px;height:30px;">×</button>
+      </div>
+      <div id="paySummary" style="font-size:0.9rem; color:var(--text2); line-height:1.55; margin-bottom:1rem;"></div>
+      <div style="background:var(--raised); border:1px solid var(--line); border-radius:12px; padding:0.95rem; font-size:0.84rem; color:var(--text2);">
+        <strong style="color:var(--ink); display:block; margin-bottom:0.25rem;">Paystack Ready</strong>
+        Activate this plan now in preview mode, or connect your live Paystack key when ready to collect payments.
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-ghost" id="cancelPay">Cancel</button>
+        <button type="button" class="btn-confirm" id="confirmPay">Activate &amp; Enter Dashboard →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script>
+    const A = window.LemsAcademy;
+    const db = A.load();
+    let user = A.getSession();
+
+    // Theme toggle
+    const savedTheme = localStorage.getItem("lems_acad_auth_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("lems_acad_auth_theme", next);
+    });
+    document.getElementById("signOutBtn").addEventListener("click", () => A.setSession(null));
+
+    let selectedPlan = null;
+    const grid = document.getElementById("plansGrid");
+
+    grid.innerHTML = (db.plans || []).map((p) => {
+      const includedCourses = (p.courseIds || [])
+        .map((id) => db.courses.find((c) => c.id === id))
+        .filter(Boolean);
+      const individualSum = includedCourses.reduce((s, c) => s + (Number(c.price) || 0), 0);
+      const savings = Math.max(0, individualSum - (Number(p.price) || 0));
+
+      return `
+        <div class="pl-card ${p.featured ? "featured" : ""}">
+          <div class="pl-card-top">
+            <span>${A.escapeHtml(p.name)}</span>
+            ${savings > 0 ? `<span class="pl-save">Save ${A.formatNGN(savings)}</span>` : ""}
+          </div>
+          <div class="pl-price">${A.formatNGN(p.price)} <span>/ ${A.escapeHtml(p.period || "cohort")}</span></div>
+          <p class="pl-desc">${A.escapeHtml(p.description || "")}</p>
+          <ul class="pl-list">
+            ${includedCourses.map((c) => `<li>${A.escapeHtml(c.title)}</li>`).join("")}
+            ${(p.perks || []).map((pk) => `<li>${A.escapeHtml(pk)}</li>`).join("")}
+          </ul>
+          <button type="button" class="pl-btn" onclick="pickPlan('${A.escapeHtml(p.id)}')">Get started</button>
+          <div class="pl-secure">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secure payment with Paystack
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const modal = document.getElementById("payModal");
+    const close = () => modal.classList.remove("open");
+    document.getElementById("closePay").addEventListener("click", close);
+    document.getElementById("cancelPay").addEventListener("click", close);
+
+    window.pickPlan = (planId) => {
+      selectedPlan = db.plans.find((p) => p.id === planId);
+      if (!selectedPlan) return;
+      document.getElementById("payTitle").textContent = selectedPlan.name;
+      document.getElementById("paySummary").innerHTML = `
+        <strong>Total:</strong> ${A.formatNGN(selectedPlan.price)} (${A.escapeHtml(selectedPlan.period || "")})<br>
+        Unlocks <strong>${(selectedPlan.courseIds || []).length} selected course(s)</strong> inside your dashboard immediately.
+      `;
+      modal.classList.add("open");
+    };
+
+    document.getElementById("confirmPay").addEventListener("click", () => {
+      if (!selectedPlan) return;
+      const fresh = A.load();
+      if (user) {
+        const idx = fresh.users.findIndex((u) => u.id === user.id);
+        if (idx !== -1) {
+          fresh.users[idx].planId = selectedPlan.id;
+          fresh.users[idx].xp = (fresh.users[idx].xp || 0) + 50;
+          A.save(fresh);
+        }
+        location.href = "app.html";
+      } else {
+        location.href = "app.html?demo=student";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Backend — Lems Academy</title>
+  <link rel="icon" type="image/png" href="../668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/academy.css" />
+</head>
+<body>
+  <div id="backdrop" class="backdrop"></div>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="sb-head">
+          <a href="index.html"><img src="../images/academy/logo-dark.png" alt="Lems Academy" /></a>
+          <span class="badge mint" style="font-size:0.6rem;">Admin</span>
+        </div>
+
+        <div class="sb-label">Academy Backend</div>
+        <button class="sb-item active" data-pane="plans">Plans &amp; Bundles</button>
+        <button class="sb-item" data-pane="courses">Courses &amp; Lessons</button>
+        <button class="sb-item" data-pane="students">Students</button>
+        <button class="sb-item" data-pane="challenge">Daily Challenge</button>
+
+        <div class="sb-label">Preview</div>
+        <a href="app.html" class="sb-item">Student Dashboard ↗</a>
+        <a href="plans.html" class="sb-item">Public Plans Page ↗</a>
+        <a href="index.html" class="sb-item">Academy Landing ↗</a>
+      </div>
+
+      <div class="sb-foot">
+        <div class="sb-user">
+          <div style="display:flex; align-items:center; gap:0.6rem; min-width:0;">
+            <div class="sb-avatar" style="background:var(--mint-soft); color:var(--mint-dark);">A</div>
+            <div style="min-width:0;">
+              <div style="font-size:0.84rem; font-weight:600; color:var(--ink);">Lems Admin</div>
+              <div style="font-size:0.68rem; color:var(--mint-dark);">Full Control</div>
+            </div>
+          </div>
+          <button id="logoutBtn" class="sb-logout" title="Log out">×</button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <button id="mobileBtn" class="mobile-toggle" aria-label="Menu">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 9h16M10 15h10"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle">Plans &amp; Bundles</h1>
+            <p id="pageSub">Create plans and pick exactly which courses each plan unlocks.</p>
+          </div>
+        </div>
+        <button id="topBtn" type="button" class="btn btn-primary btn-sm">+ New Plan</button>
+      </header>
+
+      <div class="ws-body">
+        <!-- PLANS -->
+        <section id="pane-plans" class="pane active">
+          <div id="plansAdminGrid" class="grid-3"></div>
+        </section>
+
+        <!-- COURSES -->
+        <section id="pane-courses" class="pane">
+          <div class="card">
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>Course</th><th>Category</th><th>Lessons</th><th>Unlock Price</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="coursesAdminBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="pane-students" class="pane">
+          <div class="card">
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>Student</th><th>Email</th><th>Assigned Plan</th><th>XP</th><th>Streak</th></tr>
+                </thead>
+                <tbody id="studentsAdminBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DAILY CHALLENGE -->
+        <section id="pane-challenge" class="pane">
+          <div class="card" style="max-width:640px;">
+            <form id="challengeForm">
+              <div class="field"><label>Challenge Title</label><input id="chTitleIn" class="input" required /></div>
+              <div class="field"><label>Instructions</label><textarea id="chDescIn" class="input" rows="4" required></textarea></div>
+              <div class="field"><label>Reward XP</label><input id="chXpIn" class="input" type="number" min="10" required /></div>
+              <button type="submit" class="btn btn-primary">Save Daily Challenge</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- PLAN MODAL -->
+  <div id="planModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="planModalTitle">Create Plan</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('planModal')">×</button>
+      </div>
+      <form id="planForm">
+        <div class="field"><label>Plan Name</label><input id="plName" class="input" placeholder="e.g. All-Access AI Builder" required /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
+          <div class="field"><label>Price (NGN)</label><input id="plPrice" class="input" type="number" min="0" required /></div>
+          <div class="field"><label>Period</label><input id="plPeriod" class="input" placeholder="one-time cohort" required /></div>
+        </div>
+        <div class="field"><label>Badge Label</label><input id="plBadge" class="input" placeholder="Most Popular" /></div>
+        <div class="field"><label>Description</label><textarea id="plDesc" class="input" rows="2"></textarea></div>
+        <div class="field">
+          <label>Select Courses Included in This Plan</label>
+          <div id="plCoursesChecks" style="display:grid; gap:0.45rem; padding:0.75rem; background:var(--bg); border:1px solid var(--line); border-radius:10px;"></div>
+        </div>
+        <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.85rem; cursor:pointer;">
+          <input id="plFeatured" type="checkbox" style="accent-color:var(--blue);" /> Highlight as Featured / Most Popular
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('planModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COURSE MODAL -->
+  <div id="courseModal" class="modal-bg">
+    <div class="modal wide">
+      <div class="modal-top">
+        <h3 id="crsModalTitle">New Course</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('courseModal')">×</button>
+      </div>
+      <form id="courseForm">
+        <div class="field"><label>Course Title</label><input id="cTitle" class="input" required /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+          <div class="field"><label>Category</label><input id="cCat" class="input" placeholder="Automation" required /></div>
+          <div class="field"><label>Duration</label><input id="cDur" class="input" placeholder="3 Weeks" required /></div>
+          <div class="field"><label>Unlock Price (NGN)</label><input id="cPrice" class="input" type="number" min="0" required /></div>
+        </div>
+        <div class="field"><label>Summary</label><textarea id="cSum" class="input" rows="2" required></textarea></div>
+        <div class="field">
+          <label>Lessons (one per line: Title | Duration | Short description)</label>
+          <textarea id="cLessons" class="input" rows="5" placeholder="Intro to YouTube Automation | 15 min | Pick high-RPM niches..."></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('courseModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
