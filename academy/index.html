@@ -483,6 +483,86 @@
     .foot-links { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--ink-2); }
     .foot-links a:hover { color: var(--blue); }
 
+    /* Subtle Architectural Dot Grid on Hero */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 18, 20, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+
+    /* Interactive Workflow Switcher Tabs */
+    .wf-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--r-full);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .wf-tab {
+      padding: 0.36rem 0.88rem;
+      border-radius: var(--r-full);
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .wf-tab:hover { color: var(--ink); }
+    .wf-tab.active { background: var(--navy-deep); color: #ffffff; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Member Quote Cards */
+    .quote-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .quote-card p { font-size: 0.96rem; line-height: 1.62; color: var(--ink); }
+    .quote-author { display: flex; align-items: center; gap: 0.7rem; padding-top: 0.85rem; border-top: 1px solid var(--line-soft); }
+    .quote-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quote-author b { display: block; font-size: 0.86rem; color: var(--ink); }
+    .quote-author span { font-size: 0.76rem; color: var(--ink-3); }
+
+    /* Workflow Nodes transition */
+    .wf-nodes.swapping .wf-node { opacity: 0.35; transform: translateY(6px); }
+    .wf-node { transition: opacity 0.25s ease, transform 0.3s var(--ease), border-color 0.2s ease; }
+    .wf-node:hover { border-color: rgba(0, 118, 255, 0.4); }
+
     /* Modal */
     .modal-bg {
       position: fixed;
@@ -561,13 +641,17 @@
         <a href="#inside" class="btn btn-outline">See what’s inside</a>
       </div>
 
-      <!-- Visual Workflow Preview -->
-      <div class="workflow-frame">
+      <!-- Interactive Workflow Switcher -->
+      <div class="workflow-frame reveal">
         <div class="wf-top">
-          <span class="wf-title">Example client automation you’ll build in Week 3</span>
-          <span class="wf-pill">Typical project value: ₦350k – ₦1.2M+</span>
+          <div class="wf-tabs" role="tablist" aria-label="Example automations">
+            <button type="button" class="wf-tab active" data-wf="whatsapp">WhatsApp Sales Bot</button>
+            <button type="button" class="wf-tab" data-wf="voice">Voice AI Receptionist</button>
+            <button type="button" class="wf-tab" data-wf="website">AI Website + Funnel</button>
+          </div>
+          <span class="wf-pill" id="wfValue">Typical project value: ₦350k – ₦1.2M+</span>
         </div>
-        <div class="wf-nodes">
+        <div class="wf-nodes" id="wfNodes">
           <div class="wf-node">
             <span class="step">Step 01 · Trigger</span>
             <b>WhatsApp / Form Lead</b>
@@ -630,13 +714,44 @@
         </article>
       </div>
 
-      <div class="workflow-frame" style="margin-top:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; background:var(--navy-deep); color:#ffffff; border-color:var(--navy-deep);">
+      <div class="workflow-frame reveal" style="margin-top:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; background:var(--navy-deep); color:#ffffff; border-color:var(--navy-deep);">
         <div>
           <span class="eyebrow" style="color:var(--mint); margin-bottom:0.4rem;">Members Only</span>
           <h3 style="font-family:var(--font-display); font-size:clamp(1.25rem,2.4vw,1.65rem); font-weight:600; letter-spacing:-0.025em;">Full curriculum, blueprints &amp; live replays unlock after you join.</h3>
           <p style="font-size:0.9rem; color:rgba(255,255,255,0.7); margin-top:0.35rem;">Apply below to get full access to the upcoming cohort breakdown and start dates.</p>
         </div>
         <button type="button" class="btn btn-primary" data-open-apply>Request Access →</button>
+      </div>
+
+      <!-- Builder Outcomes / Stories -->
+      <div style="margin-top:3.5rem;">
+        <div style="margin-bottom:1.5rem;">
+          <span class="eyebrow"><b>From Builders</b></span>
+          <h3 style="font-family:var(--font-display); font-size:clamp(1.5rem,2.8vw,2rem); font-weight:600; letter-spacing:-0.03em; margin-top:0.4rem;">Built for action-takers.</h3>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="quote-card">
+            <p>“I stopped bouncing between random tutorials. By week three I had a working WhatsApp bot demo I could actually show to business owners in Abuja.”</p>
+            <div class="quote-author">
+              <div class="quote-avatar">CN</div>
+              <div><b>Chinedu N.</b><span>Independent Automation Builder</span></div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <p>“Having live reviews and clear pricing scripts made pitching feel normal. My first small retainer covered the cohort comfortably.”</p>
+            <div class="quote-author">
+              <div class="quote-avatar" style="background:var(--mint-soft); color:var(--mint-dark);">ZM</div>
+              <div><b>Zainab M.</b><span>Freelance AI Consultant</span></div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <p>“The combination of clean websites plus simple automations is an easy yes for SMEs. Clients see the time saved immediately.”</p>
+            <div class="quote-author">
+              <div class="quote-avatar" style="background:rgba(0,11,57,0.08); color:var(--navy-deep);">TA</div>
+              <div><b>Tobi A.</b><span>Digital Studio Founder</span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -892,6 +1007,76 @@
   </div>
 
   <script>
+    // Interactive workflow switcher
+    const WF_DATA = {
+      whatsapp: {
+        value: "Typical project value: ₦350k – ₦1.2M+",
+        steps: [
+          ["Step 01 · Trigger", "WhatsApp / Form Lead", "Customer messages a business at 11:30 PM asking for pricing."],
+          ["Step 02 · AI Agent", "Instant Qualification", "AI answers questions, qualifies budget, and books a call automatically."],
+          ["Step 03 · Sync", "CRM & Invoice", "Saves lead to Google Sheets/HubSpot and sends a Paystack invoice."],
+          ["Step 04 · Result", "Monthly Retainer", "Business saves hours daily — and pays you monthly to maintain it."]
+        ]
+      },
+      voice: {
+        value: "Typical project value: ₦500k – ₦1.8M+",
+        steps: [
+          ["Step 01 · Inbound", "Missed or New Call", "A prospect calls a clinic, hotel, or real estate office after hours."],
+          ["Step 02 · Voice AI", "Natural Conversation", "AI receptionist greets the caller, answers FAQs, and checks availability."],
+          ["Step 03 · Action", "Booking + Summary", "Books the slot on Google Calendar and sends SMS/WhatsApp confirmation."],
+          ["Step 04 · Result", "Zero Lost Leads", "Owner wakes up to booked appointments and a clean call summary."]
+        ]
+      },
+      website: {
+        value: "Typical project value: ₦250k – ₦900k+",
+        steps: [
+          ["Step 01 · Brief", "Client Discovery", "Gather business details, brand assets, and core conversion goals."],
+          ["Step 02 · Build", "AI-Assisted Design", "Ship a sleek, mobile-ready landing page in days instead of weeks."],
+          ["Step 03 · Automate", "Form → Instant Follow-up", "Every lead triggers an instant reply and logs straight into a pipeline."],
+          ["Step 04 · Result", "Bundle & Upsell", "Charge more by selling a working lead system, not just a static site."]
+        ]
+      }
+    };
+    const wfNodes = document.getElementById("wfNodes");
+    const wfValue = document.getElementById("wfValue");
+    document.querySelectorAll(".wf-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-wf");
+        const cfg = WF_DATA[key];
+        if (!cfg || !wfNodes) return;
+        document.querySelectorAll(".wf-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        wfNodes.classList.add("swapping");
+        setTimeout(() => {
+          wfValue.textContent = cfg.value;
+          wfNodes.innerHTML = cfg.steps.map(([s, b, d]) => `
+            <div class="wf-node">
+              <span class="step">${s}</span>
+              <b>${b}</b>
+              <span>${d}</span>
+            </div>
+          `).join("");
+          wfNodes.classList.remove("swapping");
+        }, 160);
+      });
+    });
+
+    // Scroll reveal observer
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && reveals.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("in"));
+    }
+
     // Earnings estimator
     const cSlider = document.getElementById("clientsSlider");
     const fSlider = document.getElementById("feeSlider");
