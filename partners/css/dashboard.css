@@ -2323,13 +2323,23 @@ button, input, select, textarea {
 @media (max-width: 960px) {
   .auth-wrapper {
     grid-template-columns: 1fr;
+    width: 100%;
   }
   .auth-showcase {
-    padding: 2rem 1.5rem;
-    gap: 2rem;
+    padding: 2rem 1.5rem 2.25rem;
+    gap: 1.75rem;
+    min-width: 0;
   }
   .auth-showcase__headline {
     max-width: none;
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+  }
+  .auth-showcase__metrics {
+    display: none;
+  }
+  .auth-panel {
+    padding: 2.25rem 1.5rem 3rem;
+    min-width: 0;
   }
   .terminal-layout {
     padding-left: 0;

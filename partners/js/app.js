@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderSidebarProfile();
       renderAllPanes();
     } else {
-      authSection.style.display = 'flex';
+      authSection.style.display = 'grid';
       terminalLayout.style.display = 'none';
     }
   }
