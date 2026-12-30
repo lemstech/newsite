@@ -824,21 +824,33 @@
       50% { transform: rotate(2deg) translateY(9px); }
     }
     .play-tag {
-      display: inline-block;
-      margin-bottom: 1.15rem;
-      padding: 0.34rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      padding: 0.36rem 0.9rem;
       border-radius: 999px;
-      background: #e8f2ff;
-      color: var(--blue);
+      background: var(--bg-soft);
+      color: var(--ink-2);
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      transform: rotate(-1.5deg);
-      border: 1px solid rgba(0, 118, 255, 0.22);
+      border: 1px solid var(--line);
+    }
+    .play-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
     }
     @media (max-width: 1120px) {
       .play-sticker { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 6.75rem; }
+      .play-tag { font-size: 0.66rem; padding: 0.32rem 0.78rem; margin-bottom: 1rem; }
     }
 
     /* Modal */
