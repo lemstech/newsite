@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lems Academy — Practical Software &amp; Tech Training</title>
+  <meta name="description" content="Hands-on software engineering, mobile apps, UI/UX design, cloud, and AI training in Abuja and online by Lems Technologies." />
+  <link rel="shortcut icon" href="668525e68e9b4ae1b28c228f/6685262b8b513b6f694a4b9e_Favicon.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=22" />
+  <style>
+    /* Academy-specific editorial touches */
+    .acad-logo-dark { display: block; height: 34px; width: auto; }
+    .acad-logo-white { display: none; height: 34px; width: auto; }
+    .site-header.scrolled .acad-logo-dark { display: none; }
+    .site-header.scrolled .acad-logo-white { display: block; }
+
+    .acad-hero {
+      padding: clamp(7.5rem, 13vw, 10.5rem) 0 clamp(4rem, 7vw, 6rem);
+      background:
+        radial-gradient(circle at 82% 20%, rgba(0, 118, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 12% 78%, rgba(16, 208, 127, 0.08) 0%, transparent 40%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .acad-hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+    }
+    .acad-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 6vw, 5.2rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin: 0.9rem 0 1.4rem;
+    }
+    .acad-hero__title span { color: var(--blue); }
+    .acad-hero__sub {
+      font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+      line-height: 1.62;
+      color: var(--ink-2);
+      max-width: 48ch;
+      margin-bottom: 2rem;
+    }
+    .acad-hero__card {
+      background: var(--navy-deep);
+      color: var(--white);
+      border-radius: 20px;
+      padding: clamp(1.75rem, 3vw, 2.35rem);
+      display: grid;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .acad-hero__card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(0, 118, 255, 0.3), transparent 55%);
+      pointer-events: none;
+    }
+    .acad-hero__card > * { position: relative; z-index: 1; }
+    .acad-stats-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.25rem;
+    }
+    .acad-stats-mini b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .acad-stats-mini span {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Programs Grid */
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .prog-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform var(--fast) var(--ease), border-color var(--fast);
+    }
+    .prog-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 118, 255, 0.38);
+    }
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+    }
+    .prog-meta .dur {
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .prog-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .prog-card p {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .prog-list {
+      list-style: none;
+      display: grid;
+      gap: 0.38rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+    .prog-list li::before {
+      content: "→ ";
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .prog-foot {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* 4-Step Learning Strip */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .step-cell {
+      padding: 1.85rem 1.6rem;
+      border-right: 1px solid var(--line);
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
+    }
+    .step-cell:last-child { border-right: 0; }
+    .step-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+    }
+    .step-cell h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .step-cell p {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* Dark Campus Band */
+    .campus-band {
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+    }
+    .campus-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .campus-points {
+      display: grid;
+      gap: 1rem;
+    }
+    .campus-point {
+      padding: 1.25rem 1.4rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .campus-point b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .campus-point span {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Apply Grid */
+    .apply-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+    .apply-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(1.65rem, 3vw, 2.5rem);
+    }
+
+    @media (max-width: 1020px) {
+      .acad-hero__grid,
+      .campus-grid,
+      .apply-grid { grid-template-columns: 1fr; }
+      .prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step-cell:nth-child(2) { border-right: 0; }
+      .step-cell:nth-child(1),
+      .step-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 640px) {
+      .prog-grid,
+      .steps-strip { grid-template-columns: 1fr; }
+      .step-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+      .step-cell:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/academy" class="brand-logo" aria-label="Lems Academy Home">
+        <img src="images/academy/logo-dark.png" alt="Lems Academy" class="acad-logo-dark" />
+        <img src="images/academy/logo-white.png" alt="Lems Academy" class="acad-logo-white" />
+      </a>
+
+      <nav class="main-nav" aria-label="Academy Navigation">
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#method" class="nav-link">How it works</a>
+        <a href="#campus" class="nav-link">Campus</a>
+        <a href="#apply" class="nav-link">Apply</a>
+        <a href="/" class="nav-link">← Lems Technologies</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#apply" class="btn btn-primary btn-header-cta">
+          Apply for next cohort
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9h16M10 15h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__head">
+        <a href="/academy" class="brand-logo"><img src="images/academy/logo-white.png" alt="Lems Academy" /></a>
+        <button type="button" class="menu-toggle" id="menuClose" style="display:inline-flex;" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer__links">
+        <a href="#programs">Programs <span>→</span></a>
+        <a href="#method">How it works <span>→</span></a>
+        <a href="#campus">Campus <span>→</span></a>
+        <a href="#apply">Apply <span>→</span></a>
+        <a href="/">Main website <span>→</span></a>
+      </div>
+    </div>
+    <div class="mobile-drawer__actions">
+      <a href="#apply" class="btn btn-primary">Apply for next cohort</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= 01 HERO ================= -->
+    <section class="acad-hero">
+      <div class="container acad-hero__grid">
+        <div>
+          <span class="eyebrow"><b style="color:var(--blue);">01</b> Lems Academy</span>
+          <h1 class="acad-hero__title">Build real software.<br /><span>Launch your career.</span></h1>
+          <p class="acad-hero__sub">
+            Practical, mentor-led engineering, design, cloud and AI cohorts taught by the same team shipping enterprise platforms across Africa and beyond.
+          </p>
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+            <a href="#programs" class="btn btn-dark">Explore programs →</a>
+            <a href="#apply" class="btn btn-outline">Apply for next cohort</a>
+          </div>
+        </div>
+
+        <div class="acad-hero__card">
+          <img src="images/academy/logo-white.png" alt="Lems Academy" style="height:40px; width:auto;" />
+          <p style="font-size:0.96rem; line-height:1.6; color:rgba(255,255,255,0.78);">
+            No endless slides. Every cohort ships real portfolio projects, reviews production code, and learns directly in Abuja or live online.
+          </p>
+          <div class="acad-stats-mini">
+            <div>
+              <b>6 Tracks</b>
+              <span>Career-focused paths</span>
+            </div>
+            <div>
+              <b>Hybrid</b>
+              <span>Abuja campus &amp; online</span>
+            </div>
+            <div>
+              <b>8–16 wks</b>
+              <span>Hands-on cohort format</span>
+            </div>
+            <div>
+              <b>Certified</b>
+              <span>Portfolio &amp; completion cert</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 PROGRAMS ================= -->
+    <section class="section" id="programs">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__left">
+            <span class="eyebrow"><b style="color:var(--blue);">02</b> Programs</span>
+            <h2 class="h-xl">Choose your track.</h2>
+          </div>
+          <div class="section-head__right">
+            <p class="lead">Small, focused cohorts built around real-world workflows, live code reviews, and deployable projects.</p>
+          </div>
+        </div>
+
+        <div class="prog-grid">
+          <article class="prog-card reveal">
+            <div class="prog-meta"><span>Track 01</span><span class="dur">16 Weeks</span></div>
+            <h3>Full-Stack Web Engineering</h3>
+            <p>Master modern frontend and backend engineering by building and deploying complete web applications.</p>
+            <ul class="prog-list">
+              <li>HTML, CSS, JavaScript &amp; React / Next.js</li>
+              <li>Node.js, REST APIs &amp; PostgreSQL / Firebase</li>
+              <li>Git, testing &amp; cloud deployment</li>
+            </ul>
+            <div class="prog-foot">
+              <span class="muted">Beginner → Job-ready</span>
+              <a href="#apply" class="hover-line" data-track="Full-Stack Web Engineering" style="color:var(--blue);">Apply →</a>
+            </div>
+          </article>
+
+          <article class="prog-card reveal">
+            <div class="prog-meta"><span>Track 02</span><span class="dur">14 Weeks</span></div>
+            <h3>Mobile App Development</h3>
+            <p>Design, build, and publish fast iOS and Android apps ready for the App Store and Google Play.</p>
+            <ul class="prog-list">
+              <li>Flutter / React Native cross-platform apps</li>
+              <li>Authentication, push notifications &amp; payments</li>
+              <li>Store submission &amp; live analytics</li>
+            </ul>
+            <div class="prog-foot">
+              <span class="muted">Beginner → Intermediate</span>
+              <a href="#apply" class="hover-line" data-track="Mobile App Development" style="color:var(--blue);">Apply →</a>
+            </div>
+          </article>
+
+          <article class="prog-card reveal">
+            <div class="prog-meta"><span>Track 03</span><span class="dur">10 Weeks</span></div>
+            <h3>Product Design (UI/UX)</h3>
+            <p>Learn how to research users, craft clean interfaces, build design systems, and hand off to engineers.</p>
+            <ul class="prog-list">
+              <li>User research, wireframing &amp; prototyping</li>
+              <li>Figma components, tokens &amp; auto-layout</li>
+              <li>Portfolio case studies &amp; usability testing</li>
+            </ul>
+            <div class="prog-foot">
+              <span class="muted">No coding required</span>
+              <a href="#apply" class="hover-line" data-track="Product Design (UI/UX)" style="color:var(--blue);">Apply →</a>
+            </div>
+          </article>
+
+          <article class="prog-card reveal">
+            <div class="prog-meta"><span>Track 04</span><span class="dur">12 Weeks</span></div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Deploy, secure, and scale production applications with modern infrastructure and CI/CD pipelines.</p>
+            <ul class="prog-list">
+              <li>Linux, Docker &amp; container orchestration</li>
+              <li>CI/CD automation &amp; GitHub Actions</li>
+              <li>AWS / Cloudflare monitoring &amp; reliability</li>
+            </ul>
+            <div class="prog-foot">
+              <span class="muted">Intermediate</span>
+              <a href="#apply" class="hover-line" data-track="Cloud & DevOps" style="color:var(--blue);">Apply →</a>
+            </div>
+          </article>
+
+          <article class="prog-card reveal">
+            <div class="prog-meta"><span>Track 05</span><span class="dur">12 Weeks</span></div>
+            <h3>Data &amp; AI Engineering</h3>
+            <p>Turn raw data into insights and ship practical AI-powered automations, dashboards, and assistants.</p>
+            <ul class="prog-list">
+              <li>Python, SQL &amp; data visualization</li>
+              <li>LLM APIs, RAG &amp; workflow automation</li>
+              <li>Evaluation &amp; production integration</li>
+            </ul>
+            <div class="prog-foot">
+              <span class="muted">Beginner → Intermediate</span>
+              <a href="#apply" class="hover-line" data-track="Data & AI Engineering" style="color:var(--blue);">Apply →</a>
+            </div>
+          </article>
+
+          <article class="prog-card reveal">
+            <div class="prog-meta"><span>Track 06</span><span class="dur">8 Weeks</span></div>
+            <h3>Cybersecurity Essentials</h3>
+            <p>Understand how real systems get targeted and learn practical defense for web apps and teams.</p>
+            <ul class="prog-list">
+              <li>Network fundamentals &amp; threat modeling</li>
+              <li>Web security (OWASP Top 10) &amp; hardening</li>
+              <li>Incident response &amp; access control</li>
+            </ul>
+            <div class="prog-foot">
+              <span class="muted">Beginner-friendly</span>
+              <a href="#apply" class="hover-line" data-track="Cybersecurity Essentials" style="color:var(--blue);">Apply →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 HOW IT WORKS ================= -->
+    <section class="section" id="method" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__left">
+            <span class="eyebrow"><b style="color:var(--blue);">03</b> Methodology</span>
+            <h2 class="h-xl">How you learn.</h2>
+          </div>
+        </div>
+
+        <div class="steps-strip reveal">
+          <div class="step-cell">
+            <span class="step-num">01</span>
+            <h3>Learn from active builders</h3>
+            <p>Every instructor actively designs and ships production software at Lems Technologies.</p>
+          </div>
+          <div class="step-cell">
+            <span class="step-num">02</span>
+            <h3>Build real products</h3>
+            <p>Replace toy exercises with live web apps, mobile builds, and enterprise-style capstones.</p>
+          </div>
+          <div class="step-cell">
+            <span class="step-num">03</span>
+            <h3>Weekly code reviews</h3>
+            <p>Get direct feedback from mentors on architecture, clean code, UI polish, and debugging.</p>
+          </div>
+          <div class="step-cell">
+            <span class="step-num">04</span>
+            <h3>Graduate portfolio-ready</h3>
+            <p>Leave with shipped projects, a verified certificate, and guidance for jobs or freelancing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 CAMPUS & FORMAT ================= -->
+    <section class="campus-band" id="campus">
+      <div class="container campus-grid">
+        <div>
+          <span class="eyebrow" style="color:var(--mint);"><b>04</b> Campus &amp; Access</span>
+          <h2 class="h-xl" style="color:var(--white); margin-top:0.75rem;">Learn in Abuja or from anywhere.</h2>
+          <p class="lead" style="color:rgba(255,255,255,0.72); margin-top:1.1rem;">
+            Join in-person sessions at our Gwarimpa studio for hands-on collaboration, or tune into our live interactive online cohorts from anywhere in Africa.
+          </p>
+        </div>
+
+        <div class="campus-points">
+          <div class="campus-point">
+            <b>Abuja Studio Campus</b>
+            <span>97 Michael Jackson Street, Gwarimpa, Abuja</span>
+          </div>
+          <div class="campus-point">
+            <b>Flexible Tuition Plans</b>
+            <span>Installment payment options available across all tracks so you can start without delay.</span>
+          </div>
+          <div class="campus-point">
+            <b>Corporate &amp; Team Training</b>
+            <span>Need custom upskilling for your company or ministry team? Tell us in the form below.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 APPLY ================= -->
+    <section class="section" id="apply">
+      <div class="container apply-grid">
+        <div>
+          <span class="eyebrow"><b style="color:var(--blue);">05</b> Apply</span>
+          <h2 class="h-xl" style="margin-top:0.65rem;">Reserve your seat.</h2>
+          <p class="lead" style="margin-top:1rem;">
+            Fill out the quick form and our admissions team will reach out with the cohort start date, syllabus, and tuition options.
+          </p>
+          <div style="margin-top:2rem; display:grid; gap:0.65rem; font-size:0.94rem; color:var(--ink-2);">
+            <div><strong style="color:var(--ink);">Email:</strong> <a href="mailto:hi@lemstechnologies.com.ng" class="hover-line">hi@lemstechnologies.com.ng</a></div>
+            <div><strong style="color:var(--ink);">Abuja:</strong> 97 Michael Jackson Street, Gwarimpa, Abuja</div>
+          </div>
+        </div>
+
+        <div class="apply-card">
+          <form class="cf" data-cform data-endpoint="/send.php" data-to="ile.achimugu@gmail.com" action="/send.php" method="POST" novalidate>
+            <input type="hidden" name="organisation" value="Lems Academy Applicant" />
+            <input type="hidden" name="country" value="Nigeria" />
+            <input type="hidden" name="sector" value="Education" />
+
+            <div class="cf__row">
+              <label class="cf__field">
+                <span class="cf__lbl">Full name *</span>
+                <input name="name" required autocomplete="name" />
+                <em data-err="name">Please enter your name.</em>
+              </label>
+              <label class="cf__field">
+                <span class="cf__lbl">Email address *</span>
+                <input name="email" type="email" required autocomplete="email" />
+                <em data-err="email">Please enter a valid email.</em>
+              </label>
+            </div>
+
+            <div class="cf__row">
+              <label class="cf__field">
+                <span class="cf__lbl">Phone / WhatsApp *</span>
+                <input name="phone" type="tel" required autocomplete="tel" />
+                <em data-err="phone">Please enter a phone number.</em>
+              </label>
+              <label class="cf__field">
+                <span class="cf__lbl">Learning format *</span>
+                <select name="method" required>
+                  <option value="" disabled selected>Choose one</option>
+                  <option>In-person (Abuja Campus)</option>
+                  <option>Live Online</option>
+                  <option>Corporate / Team Training</option>
+                </select>
+                <em data-err="method">Please choose a format.</em>
+              </label>
+            </div>
+
+            <label class="cf__field">
+              <span class="cf__lbl">Program track *</span>
+              <select name="enquiry" id="academyTrackSelect" required>
+                <option value="" disabled selected>Choose your track</option>
+                <option>Full-Stack Web Engineering</option>
+                <option>Mobile App Development</option>
+                <option>Product Design (UI/UX)</option>
+                <option>Cloud &amp; DevOps</option>
+                <option>Data &amp; AI Engineering</option>
+                <option>Cybersecurity Essentials</option>
+              </select>
+              <em data-err="enquiry">Please choose a program track.</em>
+            </label>
+
+            <label class="cf__field">
+              <span class="cf__lbl">Tell us about your goal *</span>
+              <textarea name="message" rows="3" required placeholder="Current experience level and what you hope to build or achieve..."></textarea>
+              <em data-err="message">Please share a sentence or two.</em>
+            </label>
+
+            <div class="cf__end">
+              <label class="cf__consent">
+                <input type="checkbox" name="consent" required />
+                <span>I agree to receive cohort details and admissions updates from Lems Academy.</span>
+              </label>
+              <em data-err="consent">Please confirm so we can reply.</em>
+              <button type="submit" class="btn btn-primary cf__send">Submit application →</button>
+              <p class="cf__status" role="status" aria-live="polite" data-status></p>
+            </div>
+
+            <div class="cf__done" data-done hidden tabindex="-1">
+              <p class="cx__label">Application received</p>
+              <h2 class="h-md">Thank you.</h2>
+              <p class="muted" data-done-note>We’ve received your application and will share the syllabus and next cohort dates shortly.</p>
+              <div class="cf__done-actions">
+                <a href="/" class="btn btn-dark">Explore Lems Technologies →</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/academy" class="brand-logo"><img src="images/academy/logo-white.png" alt="Lems Academy" style="height:30px; width:auto;" /></a>
+          <p>Practical software engineering, design, cloud and AI training by Lems Technologies Ltd.</p>
+        </div>
+        <div class="footer-col"><p class="mono">Academy</p><ul><li><a href="#programs" class="hover-line">Programs</a></li><li><a href="#method" class="hover-line">How it works</a></li><li><a href="#campus" class="hover-line">Campus</a></li><li><a href="#apply" class="hover-line">Apply</a></li></ul></div>
+        <div class="footer-col"><p class="mono">Lems</p><ul><li><a href="/" class="hover-line">Main website</a></li><li><a href="/services" class="hover-line">Services</a></li><li><a href="/insights" class="hover-line">Insights</a></li><li><a href="/partners" class="hover-line highlight">Partners Portal ↗</a></li></ul></div>
+        <div class="footer-col"><p class="mono">Connect</p><ul><li><a href="mailto:hi@lemstechnologies.com.ng" class="hover-line">hi@lemstechnologies.com.ng</a></li><li><a href="https://calendly.com/lemstech/30min" target="_blank" rel="noopener" class="hover-line">Book a call</a></li><li><a href="https://www.linkedin.com/company/lemstech" target="_blank" rel="noopener" class="hover-line">LinkedIn</a></li></ul></div>
+        <div class="footer-col"><p class="mono">Offices</p><ul><li><span style="font-size:0.9rem;color:rgba(255,255,255,0.72);">Lagos, Nigeria</span></li><li><span style="font-size:0.9rem;color:rgba(255,255,255,0.72);">97 Michael Jackson Street, Gwarimpa, Abuja</span></li></ul></div>
+      </div>
+      <div class="footer-base">
+        <ul class="footer-social mono">
+          <li><a class="hover-line" href="https://www.linkedin.com/company/lemstech" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="hover-line" href="https://www.instagram.com/lems_technologies" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="hover-line" href="https://www.facebook.com/lemstech" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <p class="mono" style="color: rgba(255,255,255,0.48);">© 2019–2027 Lems Technologies Ltd</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js?v=20"></script>
+  <script>
+    // Pre-select program track when clicking "Apply ->" inside a program card
+    document.querySelectorAll("[data-track]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const sel = document.getElementById("academyTrackSelect");
+        if (sel) sel.value = link.getAttribute("data-track");
+      });
+    });
+  </script>
+</body>
+</html>
