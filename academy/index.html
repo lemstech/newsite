@@ -760,6 +760,87 @@
       .wf-node:not(:last-child)::after { display: none; }
     }
 
+    /* Playful, Stylish Editorial Hero Upgrades */
+    .play-wrap {
+      position: relative;
+      display: inline-block;
+      color: var(--blue);
+    }
+    .play-underline {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: -0.14em;
+      width: 104%;
+      height: 0.28em;
+      pointer-events: none;
+    }
+    .play-sticker {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px -22px rgba(0, 11, 57, 0.26);
+      font-size: 0.78rem;
+      text-align: left;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .play-sticker b { display: block; font-family: var(--font-display); font-size: 0.84rem; color: var(--ink); line-height: 1.2; }
+    .play-sticker span { display: block; font-size: 0.7rem; color: var(--ink-3); line-height: 1.2; }
+    .play-sticker .stk-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .play-sticker--l {
+      top: 118px;
+      left: clamp(0.5rem, 3vw, 2.5rem);
+      transform: rotate(-4deg);
+      animation: floatL 6s ease-in-out infinite;
+    }
+    .play-sticker--r {
+      top: 146px;
+      right: clamp(0.5rem, 3vw, 2.5rem);
+      transform: rotate(3.5deg);
+      animation: floatR 6.5s ease-in-out infinite;
+    }
+    @keyframes floatL {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(-2.5deg) translateY(-9px); }
+    }
+    @keyframes floatR {
+      0%, 100% { transform: rotate(3.5deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(9px); }
+    }
+    .play-tag {
+      display: inline-block;
+      margin-bottom: 1.15rem;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      background: #e8f2ff;
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(-1.5deg);
+      border: 1px solid rgba(0, 118, 255, 0.22);
+    }
+    @media (max-width: 1120px) {
+      .play-sticker { display: none; }
+    }
+
     /* Modal */
     .modal-bg {
       position: fixed;
@@ -828,8 +909,25 @@
 
   <!-- HERO -->
   <header class="hero" id="top">
-    <div class="wrap">
-      <h1>Master AI automations.<br /><span>Earn from home.</span></h1>
+    <div class="wrap" style="position:relative;">
+      <!-- Playful floating micro-cards (desktop only) -->
+      <div class="play-sticker play-sticker--l" aria-hidden="true">
+        <div class="stk-dot" style="background:var(--mint-soft); color:var(--mint-dark);">✓</div>
+        <div>
+          <b>WhatsApp bot replied</b>
+          <span>11:42 PM · Lead qualified in 2s</span>
+        </div>
+      </div>
+      <div class="play-sticker play-sticker--r" aria-hidden="true">
+        <div class="stk-dot" style="background:var(--blue-soft); color:var(--blue);">₦</div>
+        <div>
+          <b>₦250,000 received</b>
+          <span>Monthly retainer · Paystack</span>
+        </div>
+      </div>
+
+      <span class="play-tag">No coding needed</span>
+      <h1>Master AI automations.<br />Earn <span class="play-wrap">from home.<svg class="play-underline" viewBox="0 0 260 22" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15.5C68 4.5 190 2.5 256 14" stroke="#10d07f" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
       <p class="lead">
         Learn practical AI agents, WhatsApp sales bots, Make/n8n workflows, and AI websites that real businesses pay for every month — built for earning in today’s economy.
       </p>
